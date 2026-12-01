@@ -1,0 +1,9 @@
+[
+ {"q":"Which chart best shows how riding changed month by month?","exp":"Line charts show change over ordered time.","o":[["A line chart",1],["A pie chart",0],["A box plot",0],["A scatter plot",0]]},
+ {"q":"Why sort the bars in a bar chart?","exp":"Sorted bars show the ranking instantly.","o":[["So the order shows the ranking at a glance",1],["matplotlib needs sorted data",0],["It makes the bars start at zero",0],["It changes the numbers",0]]},
+ {"q":"In a box plot, what does the box show?","exp":"The box runs from the 25% to the 75% quartile, with the median as the line inside.","o":[["The middle half of the values, with the median as a line",1],["Every value",0],["The mean plus and minus one",0],["Only the outliers",0]]},
+ {"q":"When is a pie chart a reasonable choice?","exp":"With two or three parts, and a point like 'about a third'. Otherwise use bars.","o":[["Two or three parts of a whole",1],["Twenty stations",0],["Change over time",0],["Two numbers that aren't parts of a whole",0]]},
+ {"q":"What does rolling(7).mean() do to a daily line?","exp":"It replaces each day with the average of the 7 days up to it, smoothing out the jumps.","o":[["Smooths it by averaging each 7-day window",1],["Keeps only every 7th day",0],["Multiplies by 7",0],["Removes weekends",0]]},
+ {"q":"A bar chart's axis starts at 14, not 0. Weekend bars look twice as tall as weekday bars, but the numbers are 16.2 and 14.9. What's wrong?","exp":"We judge bars by length, so bars must start at zero. The real difference is about 9%.","o":[["The cut-off axis exaggerates a 9% difference",1],["Nothing: the numbers are right",0],["The bars should be pie slices",0],["The title is too long",0]]},
+ {"q":"Which title is better?","exp":"A title that states the finding tells the reader what to see.","o":[["Southgate starts the fewest trips of any suburb",1],["Trips by suburb",0],["Chart 3",0],["Data",0]]}
+]

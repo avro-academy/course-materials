@@ -1,0 +1,49 @@
+<h2>Data science is a loop, not a straight line</h2>
+<p>You've now got the pieces: kinds of data, ethics, statistics, databases, cleaning and charts. Real projects put them together in a cycle that data scientists call the <strong>data science lifecycle</strong>. Different teams draw it differently, but it always has these stages:</p>
+<ol>
+<li><strong>Ask.</strong> Agree the question and what decision it feeds.</li>
+<li><strong>Capture.</strong> Find, collect or request the data.</li>
+<li><strong>Prepare.</strong> Clean it and get it into shape.</li>
+<li><strong>Analyse.</strong> Explore with statistics and charts; maybe build a model.</li>
+<li><strong>Communicate.</strong> Explain the findings so someone can act.</li>
+<li><strong>Act and maintain.</strong> The decision gets made, and you check whether it worked.</li>
+</ol>
+<p>It loops because answers raise new questions, and because what you find at one stage often sends you back to an earlier one. In this course, cleaning (prepare) showed that 12 bikes went missing: a new question for the scheme. Analysing rain and riding raised a question you couldn't answer with the data you had.</p>
+<h2>Stage 1: Ask, and ask properly</h2>
+<p>The council's question is "where should the next three stations go, and is the scheme worth growing?" That's a good start, but before any analysis a data scientist would pin down:</p>
+<table>
+<thead><tr><th>Ask</th><th>Why it matters</th><th>For Harbour City</th></tr></thead>
+<tbody>
+<tr><td>What decision will this feed?</td><td>Sets what "useful" means</td><td>Next year's budget: three stations at about $50,000 to $80,000 each</td></tr>
+<tr><td>What counts as a good station?</td><td>Different goals lead to different answers</td><td>Most trips? Fixing full docks? Reaching suburbs with no service?</td></tr>
+<tr><td>What are the limits?</td><td>Rules out answers early</td><td>Budget, sites the council already owns, the eight candidate sites</td></tr>
+<tr><td>Who's affected?</td><td>Ethics and fairness (Module 2)</td><td>Riders, people who don't ride yet, residents near new docks</td></tr>
+<tr><td>When is it needed?</td><td>Sets how deep you can go</td><td>A one-page report for the next council meeting</td></tr>
+</tbody>
+</table>
+<p>"What counts as a good station?" is the big one. Put a station where trips are already high and you serve today's riders. Put one where nobody rides yet and you might create new riders, or waste the money. Data can inform that choice, but it's a choice about values, and the council should make it knowingly.</p>
+<h2>Stage 2: Capture, and what's missing</h2>
+<p>You have trips, stations, weather, feedback and candidate sites. Look at what you <strong>don't</strong> have:</p>
+<ul>
+<li>Trips people gave up on because a dock was full or a station was empty</li>
+<li>Anyone who would ride but lives too far from a station</li>
+<li>More than one year, so you can't see whether the scheme is growing</li>
+<li>How many bikes were at each station through the day</li>
+</ul>
+<p>Saying what's missing is part of the job. Sometimes the right answer is "we need to collect this first", for example a short survey near the candidate sites.</p>
+<h2>Stages 3 to 6</h2>
+<p>You did <strong>prepare</strong> in Module 5. The next two lessons cover <strong>analyse</strong> (finding the story in the data) and <strong>communicate</strong> (telling it to someone who decides). <strong>Act and maintain</strong> happens after you hand over: once the new stations open, the scheme should check their trips against what you expected. That check starts the loop again.</p>
+<h2>Roles in a data team</h2>
+<p>On bigger projects, different people own different stages:</p>
+<ul>
+<li><strong>Data engineers</strong> build the pipelines that capture and store data</li>
+<li><strong>Data analysts</strong> prepare, analyse and report on it</li>
+<li><strong>Data scientists</strong> do deeper analysis and build models</li>
+<li><strong>Machine learning engineers</strong> put models into real apps and keep them running</li>
+</ul>
+<p>In a small organisation, one person often does all of it. Everyone in the team benefits from understanding the whole loop.</p>
+<h3>Try it</h3>
+<ol>
+<li>Write the council's question as one sentence that says what "best" means to you. Example: "Which three sites would add the most new trips for the money?"</li>
+<li>List one more piece of data you'd want before you answered it, and how you'd get it.</li>
+</ol>

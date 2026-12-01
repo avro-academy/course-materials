@@ -1,0 +1,21 @@
+station_id,name,suburb,docks,latitude,longitude,opened
+HC01,Harbour Wharf,Harbourside,24,-34.4012,150.9021,2021-03-01
+HC02,Ferry Terminal,Harbourside,20,-34.3988,150.8984,2021-03-01
+HC03,Town Hall,Old Town,18,-34.4061,150.8932,2021-03-01
+HC04,Market Square,Old Town,16,-34.4079,150.8967,2021-03-01
+HC05,Library Lane,Old Town,12,-34.4096,150.8911,2022-08-15
+HC06,Uni Main Gate,University,20,-34.4174,150.879,2021-03-01
+HC07,Science Park,University,14,-34.4202,150.8752,2022-08-15
+HC08,Student Village,University,16,-34.4231,150.8811,2021-03-01
+HC09,Northbank Station,Northbank,18,-34.3921,150.8902,2021-03-01
+HC10,Riverside Park,Northbank,12,-34.3897,150.896,2022-08-15
+HC11,Eastport Beach,Eastport,16,-34.4055,150.915,2021-03-01
+HC12,Surf Club,Eastport,10,-34.411,150.9178,2023-11-01
+HC13,Hillcrest Shops,Hillcrest,10,-34.4249,150.8962,2022-08-15
+HC14,Hillcrest Pool,Hillcrest,8,-34.4281,150.9001,2023-11-01
+HC15,Southgate Mall,Southgate,14,-34.4302,150.8893,2022-08-15
+HC16,Southgate Oval,Southgate,10,-34.4335,150.885,2023-11-01
+HC17,Tech Quarter,Old Town,16,-34.4041,150.888,2022-08-15
+HC18,Art Gallery,Harbourside,12,-34.403,150.906,2022-08-15
+HC19,Botanic Gardens,Northbank,12,-34.394,150.9035,2022-08-15
+HC20,Bay Road,Eastport,10,-34.415,150.911,2023-11-01

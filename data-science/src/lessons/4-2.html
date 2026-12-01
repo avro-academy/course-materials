@@ -1,0 +1,37 @@
+<h2>Not all data fits in a table</h2>
+<p>Riders leave comments in the Harbour City app. Some name a station, some give their age group, some ask for a new station, and a few got a reply from the team. If you forced that into a table, most cells would be empty. Data like this is often stored as <strong>documents</strong> instead.</p>
+<h2>JSON documents</h2>
+<p><strong>JSON</strong> (JavaScript Object Notation) is the most common format for semi-structured data. Websites and apps send data to each other in JSON all day. It uses two building blocks:</p>
+<ul>
+<li><strong>Objects</strong> in curly brackets <code>{ }</code>: labelled values, like <code>"rating": 2</code></li>
+<li><strong>Lists</strong> in square brackets <code>[ ]</code>: several values in order, like <code>["dock full"]</code></li>
+</ul>
+<p>They can sit inside each other. Python reads JSON into dictionaries and lists, which work the same way. The first cell loads the 300 comments and prints one:</p>
+{{cell:4.2a}}
+<p>This comment has a <code>station</code>, a <code>tags</code> list, a <code>rider</code> object <strong>nested</strong> inside it, and a <code>reply</code>. Now another:</p>
+{{cell:4.2b}}
+<p>No station, no age group, no reply, but a <code>requested_site</code> the first one didn't have. Each document carries only the fields it needs. Let's count how many have each optional field:</p>
+{{cell:4.2c}}
+<h2>Non-relational databases</h2>
+<p>Databases built for this kind of data are called <strong>non-relational</strong>, or <strong>NoSQL</strong>. The main kinds:</p>
+<table>
+<thead><tr><th>Kind</th><th>Stores</th><th>Good for</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td><strong>Document</strong></td><td>JSON-like documents</td><td>Records that vary, like comments or product listings</td><td>MongoDB, Firestore</td></tr>
+<tr><td><strong>Key-value</strong></td><td>A value looked up by a key</td><td>Very fast lookups: shopping carts, sessions</td><td>Redis</td></tr>
+<tr><td><strong>Graph</strong></td><td>Things and the links between them</td><td>Social networks, routes</td><td>Neo4j</td></tr>
+<tr><td><strong>Column</strong></td><td>Huge tables stored column by column</td><td>Analysing billions of rows</td><td>Cassandra, BigQuery</td></tr>
+</tbody>
+</table>
+<p>Relational databases are still the most common. Many organisations use both: a relational database for orders and payments, where every row must be right, and a document database for things like comments and app events.</p>
+<h2>Flattening documents into a table</h2>
+<p>To analyse the comments with pandas, <code>json_normalize</code> flattens them into a table. Nested fields become columns with a dot in their name, and missing fields become <code>NaN</code>:</p>
+{{cell:4.2d}}
+<p>Now the comments can be counted like any column. Which sites do riders ask for?</p>
+{{cell:4.2e}}
+<p>Harbour City Hospital, Southgate Train Station and the Central Bus Interchange lead. Remember lesson 2.1, though: this only counts people who wrote in. It's evidence, not a vote.</p>
+<h3>Try it</h3>
+<ol>
+<li>Which stations get the most "dock full" complaints? <code>tags</code> is a list, so first use <code>fb.explode("tags")</code> to get one row per tag, then keep the rows where the tag is <code>"dock full"</code> and count the stations.</li>
+<li>Find the average <code>rating</code> for each <code>rider.type</code>.</li>
+</ol>

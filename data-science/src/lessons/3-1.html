@@ -1,0 +1,37 @@
+<h2>Summing up a column in one or two numbers</h2>
+<p>5,600 trip lengths are too many to read. <strong>Descriptive statistics</strong> sum them up: what's typical, and how much they vary. Open <a href="{{colab:3}}" rel="noopener noreferrer">the Module 3 notebook in Colab</a> and run the first cell:</p>
+{{cell:3.1a}}
+<h2>Mean and median</h2>
+<ul>
+<li>The <strong>mean</strong> is the average: add them all up and divide by how many. The mean trip is 22.7 minutes.</li>
+<li>The <strong>median</strong> is the middle value: sort them all and take the one in the middle. Half the trips are shorter than 18 minutes and half are longer.</li>
+</ul>
+<p>Why are they different? The mean is pulled by extreme values; the median isn't. If one trip lasts 30 hours, it drags the mean up but barely moves the median. When the mean is a lot bigger than the median, look for a few very large values.</p>
+<h2>Spread: how different are the values?</h2>
+<p><code>describe()</code> gives several statistics in one go:</p>
+{{cell:3.1b}}
+<table>
+<thead><tr><th>Line</th><th>Means</th></tr></thead>
+<tbody>
+<tr><td><code>count</code></td><td>How many values (5,589: 12 trips have no length at all)</td></tr>
+<tr><td><code>std</code></td><td><strong>Standard deviation</strong>: roughly, how far a typical value is from the mean. Small = values bunched together; large = spread out</td></tr>
+<tr><td><code>min</code>, <code>max</code></td><td>The smallest and largest: the <strong>range</strong> runs between them</td></tr>
+<tr><td><code>25%</code>, <code>50%</code>, <code>75%</code></td><td>The <strong>quartiles</strong>. A quarter of trips are under 12 minutes, half under 18 (the median), three quarters under 27</td></tr>
+</tbody>
+</table>
+<p>The middle half of trips take 12 to 27 minutes. That gap (15 minutes) is the <strong>interquartile range</strong>, a measure of spread that, like the median, ignores the extremes.</p>
+<h2>Something's wrong</h2>
+<p>A standard deviation of 47 minutes is huge when the median is 18. And look at the minimum: <strong>-23 minutes</strong>. The maximum is 1,760 minutes, more than 29 hours. Let's see the longest trips:</p>
+{{cell:3.1c}}
+<p>These aren't real rides. Most likely the bikes weren't docked properly and the clock kept running until someone found them. Statistics are only as good as the data, and <code>describe()</code> is one of the fastest ways to spot trouble. Let's keep only trips between 0 and 240 minutes (4 hours) and look again:</p>
+{{cell:3.1d}}
+<p>The mean dropped from 22.7 to 21.1. The median didn't move at all. That's why the median is often the safer "typical value" for things like trip times, house prices and incomes, where a few huge values are common.</p>
+<h2>Comparing groups</h2>
+<p><code>groupby</code> splits the rows into groups and works out a statistic for each one. Module 5 covers it properly.</p>
+{{cell:3.1e}}
+<p>A typical casual trip is almost twice as long as a member trip: 27 minutes against 14. Members are mostly commuting; casual riders are often sightseeing. Also notice there's a <code>Casual</code> with a capital C as well as <code>casual</code>. To pandas they're different words. You'll fix that in Module 5.</p>
+<h3>Try it</h3>
+<ol>
+<li>Find the mean, median and standard deviation of <code>distance_km</code> with <code>trips["distance_km"].agg(["mean", "median", "std"])</code>. Which is bigger, the mean or the median? What does that suggest?</li>
+<li>Run <code>weather["max_temp_c"].describe()</code>. What was the hottest day of the year, and what was a typical one?</li>
+</ol>

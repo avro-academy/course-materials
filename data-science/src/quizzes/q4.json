@@ -1,0 +1,9 @@
+[
+ {"q":"In the trips table, start_station points to station_id in the stations table. start_station is a…","exp":"A foreign key points at another table's primary key.","o":[["Foreign key",1],["Primary key",0],["Index",0],["Duplicate",0]]},
+ {"q":"Why store station details in their own table instead of on every trip?","exp":"Each fact is stored once, so a change is made in one place.","o":[["Each detail is stored once, so a change is made in one place",1],["SQL can't read long tables",0],["It makes the trips file bigger",0],["Stations change every day",0]]},
+ {"q":"Which SQL clause gives one row per station when counting trips?","exp":"GROUP BY start_station makes one group, and one COUNT(*), per station.","o":[["GROUP BY start_station",1],["ORDER BY start_station",0],["LIMIT 5",0],["WHERE start_station",0]]},
+ {"q":"What does a JOIN do?","exp":"It matches rows from two tables using a key, so you can bring in station names.","o":[["Matches rows in two tables using a shared key",1],["Stacks two tables on top of each other",0],["Deletes duplicate rows",0],["Sorts a table",0]]},
+ {"q":"In JSON, what are square brackets [ ] used for?","exp":"Square brackets hold a list; curly brackets hold labelled values.","o":[["A list of values",1],["Labelled values",0],["Comments",0],["Numbers only",0]]},
+ {"q":"What does pd.json_normalize do with a nested field like rider.type?","exp":"It flattens nested objects into columns named with a dot, and fills missing fields with NaN.","o":[["Makes it a column called rider.type, with NaN where it's missing",1],["Deletes it",0],["Turns the whole document into one text cell",0],["Sends it to a database",0]]},
+ {"q":"Which kind of database suits records that vary in shape, like app comments?","exp":"Document databases store JSON-like documents with their own fields.","o":[["A document database",1],["Only a relational database",0],["A spreadsheet",0],["A graph database",0]]}
+]

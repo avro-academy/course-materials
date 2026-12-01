@@ -1,0 +1,34 @@
+<h2>Why databases?</h2>
+<p>A CSV file is fine for 5,600 trips. A real bike scheme records millions, many people and apps read and write them at once, and the data must never get mixed up. That's the job of a <strong>database</strong>.</p>
+<p>The most common kind is a <strong>relational database</strong>. It stores data in tables, like DataFrames, and you ask it questions in <strong>SQL</strong> (Structured Query Language). PostgreSQL, MySQL, SQL Server, Oracle and SQLite are all relational databases, and they all speak nearly the same SQL.</p>
+<h2>Tables and keys</h2>
+<p>A relational database splits data into tables that don't repeat themselves. Instead of writing "Harbour Wharf, Harbourside, 24 docks" on every one of 421 trips, the trips table stores just <code>HC01</code>, and the stations table holds the details once.</p>
+<ul>
+<li>A <strong>primary key</strong> is a column that's unique for every row: <code>station_id</code> in stations, <code>trip_id</code> in trips.</li>
+<li>A <strong>foreign key</strong> is a column that points at another table's primary key: <code>start_station</code> and <code>end_station</code> in trips point at <code>station_id</code>.</li>
+</ul>
+<p>If the Harbour Wharf station gets more docks, you change one row in stations, not 421 trips. That's the big idea.</p>
+<h2>A database inside your notebook</h2>
+<p><strong>SQLite</strong> is a small database that comes built into Python, so there's nothing to set up. Open <a href="{{colab:4}}" rel="noopener noreferrer">the Module 4 notebook in Colab</a>. The first cell loads the CSV files, then copies the trips and stations into a SQLite database held in memory:</p>
+{{cell:4.1a}}
+<p>Now ask a question in SQL: which stations start the most trips?</p>
+{{cell:4.1b}}
+<p>Read it top to bottom:</p>
+<ul>
+<li><code>SELECT</code> the columns you want, including <code>COUNT(*)</code>, the number of rows, named <code>trips</code> with <code>AS</code></li>
+<li><code>FROM</code> the trips table</li>
+<li><code>GROUP BY</code> start station, so there's one count per station</li>
+<li><code>ORDER BY trips DESC</code> to put the biggest first, and <code>LIMIT 5</code> to show only five</li>
+</ul>
+<p><code>pd.read_sql</code> runs the query and gives the answer back as a DataFrame.</p>
+<h2>Joining tables</h2>
+<p><code>HC08</code> doesn't mean much to the council. A <strong>JOIN</strong> uses the keys to bring the station names in:</p>
+{{cell:4.1c}}
+<p><code>JOIN stations s ON t.start_station = s.station_id</code> matches each trip to its station. <code>t</code> and <code>s</code> are short nicknames for the two tables. Student Village and Harbour Wharf are the two busiest starts: a student area and the waterfront.</p>
+<h2>SQL or pandas?</h2>
+<p>Both can filter, group and join. In practice: data that lives in a database is usually pulled out with SQL, then explored and charted in pandas. Data analyst job ads ask for SQL more than almost any other skill, so it's worth learning properly. Our free <a href="/learn/sql-for-data-analysts">SQL for Data Analysts</a> course teaches it in depth, and <a href="/learn/sqlite-in-practice">SQLite in Practice</a> shows you how to build your own database.</p>
+<h3>Try it</h3>
+<ol>
+<li>Change the query to count trips per <strong>suburb</strong> instead of per station. Which suburb comes first?</li>
+<li>Change it again to find the five most common <strong>end</strong> stations. Are they the same as the start stations? (Lesson 7.2 explains why the difference matters.)</li>
+</ol>

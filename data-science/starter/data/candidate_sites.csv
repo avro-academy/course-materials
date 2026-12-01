@@ -1,0 +1,9 @@
+site_id,site,suburb,residents_within_500m,jobs_within_500m,nearest_station_km,install_cost_aud
+S1,Harbour City Hospital,Hillcrest,2600,3900,1.4,68000
+S2,Southgate Train Station,Southgate,3100,1200,0.9,61000
+S3,Central Bus Interchange,Old Town,1900,5200,0.4,72000
+S4,Eastport Marina,Eastport,1400,600,0.7,58000
+S5,Uni Sports Centre,University,900,700,0.5,52000
+S6,Northbank High School,Northbank,2200,300,0.8,55000
+S7,Lighthouse Lookout,Eastport,300,50,1.6,64000
+S8,Westside Industrial Estate,Westside,400,2800,3.2,79000

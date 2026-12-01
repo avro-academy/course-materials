@@ -1,0 +1,24 @@
+<h2>Probability: how likely is it?</h2>
+<p>A <strong>probability</strong> is a number from 0 (never happens) to 1 (always happens). 0.5 means half the time. You can estimate a probability from data by counting: if 35 trips out of 100 are on e-bikes, the chance a trip is on an e-bike is about 0.35.</p>
+<p>In pandas, comparing a column to a value gives a column of <code>True</code> and <code>False</code>. The mean of that column is the share that's <code>True</code>: a quick way to get a probability.</p>
+{{cell:3.2a}}
+<p>About 35% of trips are on e-bikes, and about a quarter of days in Harbour City are wet.</p>
+<h2>Independent or not?</h2>
+<p>Two events are <strong>independent</strong> if one doesn't change the chance of the other. Coin flips are independent. For independent events, the chance of both happening is the two chances multiplied together:</p>
+{{cell:3.2d}}
+<p>So, if days were independent, two wet days in a row would happen about 6% of the time. Real weather isn't independent: a wet day is more likely to be followed by another wet day, because weather systems last several days. Multiplying chances that aren't independent gives the wrong answer, and it's a very common mistake. Always ask: does one thing affect the other?</p>
+<h2>Distributions: the shape of the data</h2>
+<p>A <strong>distribution</strong> describes how often each value turns up. The easiest way to see one is a <strong>histogram</strong>: it sorts values into ranges (called <strong>bins</strong>) and draws a bar for how many fall in each.</p>
+{{cell:3.2b|Histogram of daily top temperatures: most days fall between 13 and 28 degrees, with fewer very cold or very hot days}}
+<p>Top temperatures spread from about 9°C to 33°C, with most days in the middle and fewer at the ends. Many measurements look roughly like this: a hump in the middle, tailing off on both sides. The perfectly smooth version of that shape is called the <strong>normal distribution</strong>, or bell curve. Heights of people, errors in measurements and test scores are often close to normal.</p>
+<p>Not everything is. Here's rain:</p>
+{{cell:3.2c|Histogram of daily rain: almost 290 days had no rain at all, and a long thin tail of wet days stretches out to 25 mm}}
+<p>Most days have no rain at all, and a few have a lot. This is a <strong>skewed</strong> distribution, with a long tail to the right. Trip lengths, incomes and house prices are skewed the same way. For skewed data, the mean is pulled towards the tail, so the median is usually a better "typical" value: exactly what you saw with trip lengths in lesson 3.1.</p>
+<h2>Samples and the whole picture</h2>
+<p>Our data covers every trip in one year. Often you only have a <strong>sample</strong>: a survey of 500 people, not the whole city. Statistics from a sample are estimates, and smaller samples give shakier estimates. If only 4 riders over 65 left feedback, their average rating tells you very little. Data scientists report how many values a statistic is based on for exactly this reason.</p>
+<h3>Try it</h3>
+<ol>
+<li>What's the chance a day is hotter than 25°C? Hint: <code>(weather["max_temp_c"] > 25).mean()</code>.</li>
+<li>What's the chance a day is both hotter than 25°C and wet? Use <code>&amp;</code> to combine two conditions, each in brackets. Is it close to the two chances multiplied together?</li>
+<li>Draw a histogram of <code>trips["distance_km"]</code>. Is it normal-looking or skewed?</li>
+</ol>

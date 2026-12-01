@@ -1,0 +1,28 @@
+<h2>Seeing the spread</h2>
+<p>An average hides a lot. Two groups can have the same average and look nothing alike. To see how values are spread out, draw their <strong>distribution</strong>.</p>
+<h2>Histograms</h2>
+<p><em>Question: how long do trips usually take?</em></p>
+{{cell:6.2a|Histogram of trip lengths: a tall peak between about 8 and 25 minutes and a long tail to the right that thins out by 80 minutes}}
+<p>You met histograms in Module 3. The tall part shows where most trips are; the long tail to the right shows the few long ones. <code>bins=40</code> sets how many bars. Too few hide the shape; too many make it noisy. Try 10 and 100 to see the difference. <code>edgecolor="white"</code> draws a thin gap between bars so they're easier to read.</p>
+<h2>Box plots</h2>
+<p><em>Question: do members and casual riders take different lengths of trip?</em></p>
+<p>A <strong>box plot</strong> squeezes a distribution into one shape, so it's great for comparing groups side by side:</p>
+<ul>
+<li>The <strong>box</strong> runs from the 25% quartile to the 75% quartile: the middle half of the values</li>
+<li>The <strong>line in the box</strong> is the median</li>
+<li>The <strong>whiskers</strong> reach out to the furthest values that aren't unusually far away</li>
+<li>The <strong>circles</strong> are <strong>outliers</strong>: values unusually far from the rest</li>
+</ul>
+{{cell:6.2b|Box plots of trip length for members and casual riders: the member box sits around 10 to 19 minutes, and the casual box is higher and taller, around 18 to 37 minutes, with many outliers up to 105}}
+<p>Casual trips are longer (median 27 minutes against 14) and much more varied: their box is taller and they have more outliers. That fits: members ride a known route to work, while casual riders stop for photos and coffee. The outliers aren't errors any more (Module 5 removed those); they're people taking the long way.</p>
+<h2>Which one?</h2>
+<ul>
+<li><strong>Histogram</strong>: one group, when the shape matters (one hump or two? a long tail?)</li>
+<li><strong>Box plot</strong>: comparing several groups quickly</li>
+</ul>
+<p>Box plots hide shape: a distribution with two humps can look like an ordinary box. When in doubt, draw a histogram of each group too.</p>
+<h3>Try it</h3>
+<ol>
+<li>Draw two histograms of <code>distance_km</code> on one chart, one for classic bikes and one for electric. Use <code>alpha=0.5</code> to make them see-through, <code>label=</code> for each and <code>plt.legend()</code>.</li>
+<li>Draw a box plot comparing trip lengths on classic and electric bikes. Do e-bike trips take less time?</li>
+</ol>

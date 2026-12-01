@@ -1,0 +1,18 @@
+{"modules": [
+ {"title": "Module 1: What data science is", "description": "What data scientists do, the kinds of data you'll meet, and your first notebook with the Harbour City Bike Share data.",
+  "lessons": [["1-1", "What data scientists do", 10, true], ["1-2", "Kinds of data", 12, true], ["1-3", "Meet Harbour City Bike Share and your first notebook", 20, true]]},
+ {"title": "Module 2: Using data fairly", "description": "Consent, privacy and bias, and why a member with no name in the data still isn't anonymous.",
+  "lessons": [["2-1", "Consent, privacy and bias", 15, false], ["2-2", "What should a bike share collect?", 20, false]]},
+ {"title": "Module 3: Statistics you'll actually use", "description": "Mean and median, spread, probability, distributions and correlation, and why correlation isn't causation.",
+  "lessons": [["3-1", "Averages and spread", 20, false], ["3-2", "Probability and distributions", 20, false], ["3-3", "Correlation is not causation", 20, false]]},
+ {"title": "Module 4: Where data lives", "description": "Tables, keys and SQL with SQLite, and JSON documents and non-relational databases.",
+  "lessons": [["4-1", "Tables, keys and SQL", 25, false], ["4-2", "Documents and JSON", 20, false]]},
+ {"title": "Module 5: Getting data ready", "description": "The pandas moves you'll use most, then cleaning duplicates, gaps, messy text, dates and impossible values.",
+  "lessons": [["5-1", "pandas in one lesson", 25, false], ["5-2", "Cleaning messy data", 30, false]]},
+ {"title": "Module 6: Charts that answer questions", "description": "Bar, line, histogram, box, pie, stacked bar and scatter charts, and how to keep them honest.",
+  "lessons": [["6-1", "Comparing amounts: bar and line charts", 20, false], ["6-2", "Spread: histograms and box plots", 15, false], ["6-3", "Parts of a whole: pies and stacked bars", 15, false], ["6-4", "Relationships: scatter plots and trends", 15, false], ["6-5", "Honest, readable charts", 20, false]]},
+ {"title": "Module 7: The data science lifecycle", "description": "From question to decision: asking well, exploring with a purpose, scoring options and telling the story.",
+  "lessons": [["7-1", "From question to decision: the lifecycle", 15, false], ["7-2", "Exploring and analysing", 30, false], ["7-3", "Telling the story", 20, false]]},
+ {"title": "Module 8: Data science out there", "description": "Free cloud tools, data science at work, your Harbour City report, and where to go next.",
+  "lessons": [["8-1", "Free cloud tools for data science", 15, false], ["8-2", "Data science at work", 15, false], ["8-3", "Practice project: the Harbour City report", 90, false], ["8-4", "Next steps, credits and licence", 10, false]]}
+]}

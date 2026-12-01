@@ -1,0 +1,40 @@
+<h2>The pandas moves you'll use most</h2>
+<p>You've already used pandas to load files and get quick summaries. This lesson covers the handful of moves that do most of the work in any analysis: choosing columns, filtering rows, sorting, adding columns and grouping. Open <a href="{{colab:5}}" rel="noopener noreferrer">the Module 5 notebook in Colab</a>.</p>
+<h2>Choose columns</h2>
+<p>One column name in square brackets gives a single column (a <strong>Series</strong>). A list of names, in double square brackets, gives a smaller DataFrame:</p>
+{{cell:5.1a}}
+<h2>Filter rows</h2>
+<p>Put a condition in the square brackets to keep only the rows where it's true. Combine conditions with <code>&amp;</code> (and) or <code>|</code> (or), with each condition in its own round brackets:</p>
+{{cell:5.1b}}
+<p>Common conditions: <code>==</code> equals, <code>!=</code> doesn't equal, <code>&gt;</code> and <code>&lt;</code>, <code>.isin([...])</code> for "one of these", and <code>.isna()</code> for empty cells.</p>
+<h2>Sort</h2>
+{{cell:5.1c}}
+<p>The three longest trips all start and end at the same station: people out for a ride who brought the bike back where they started.</p>
+<h2>Add a column</h2>
+<p>Do maths on whole columns at once. Speed is distance divided by hours:</p>
+{{cell:5.1d}}
+<p><code>groupby("bike_type")</code> then works out the median speed for each bike type. E-bike trips are about 2.7 km/h faster. (These speeds include stops at lights, which is why they look slow.)</p>
+<h2>Group and summarise</h2>
+<p>Grouping is the heart of most analysis: <strong>split</strong> the rows into groups, <strong>apply</strong> a calculation to each group, <strong>combine</strong> the answers into a table. <code>agg</code> lets you do several calculations at once and name the results:</p>
+{{cell:5.1e}}
+<p>That's the same busiest-stations answer as the SQL in Module 4, with average distance added. SQL's <code>GROUP BY</code> and pandas' <code>groupby</code> are the same idea.</p>
+<h2>Cheat sheet</h2>
+<table>
+<thead><tr><th>To…</th><th>pandas</th></tr></thead>
+<tbody>
+<tr><td>Read a CSV file</td><td><code>pd.read_csv("file.csv")</code></td></tr>
+<tr><td>First rows, size, column types</td><td><code>df.head()</code>, <code>df.shape</code>, <code>df.dtypes</code></td></tr>
+<tr><td>Choose columns</td><td><code>df["a"]</code>, <code>df[["a", "b"]]</code></td></tr>
+<tr><td>Filter rows</td><td><code>df[df["a"] &gt; 5]</code>, <code>df[(cond1) &amp; (cond2)]</code></td></tr>
+<tr><td>Sort</td><td><code>df.sort_values("a", ascending=False)</code></td></tr>
+<tr><td>New column</td><td><code>df["c"] = df["a"] / df["b"]</code></td></tr>
+<tr><td>Count each value</td><td><code>df["a"].value_counts()</code></td></tr>
+<tr><td>Group</td><td><code>df.groupby("a")["b"].mean()</code></td></tr>
+</tbody>
+</table>
+<p>That's enough pandas for this course. Our free <a href="/learn/python-for-data">Python for Data</a> course goes much further: Excel files, merging tables, pivot tables and automating reports.</p>
+<h3>Try it</h3>
+<ol>
+<li>Find the median trip distance for each <code>rider_type</code>. Spot anything odd in the groups?</li>
+<li>How many trips start and end at the same station? Hint: <code>trips["start_station"] == trips["end_station"]</code>.</li>
+</ol>

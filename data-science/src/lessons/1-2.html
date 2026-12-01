@@ -1,0 +1,34 @@
+<h2>Data is recorded observations</h2>
+<p><strong>Data</strong> is anything recorded about the world: a temperature reading, a sale, a survey answer, a photo, a post. One piece of data on its own doesn't say much. Lots of it, organised well, can answer questions.</p>
+<h2>Numbers and categories</h2>
+<p>The first thing to ask about any piece of data is what kind it is, because that decides what you can do with it.</p>
+<table>
+<thead><tr><th>Kind</th><th>What it is</th><th>Bike share examples</th><th>You can…</th></tr></thead>
+<tbody>
+<tr><td><strong>Quantitative</strong> (numbers)</td><td>Amounts you can measure or count</td><td>Trip distance, minutes, rain in mm, docks at a station</td><td>Add, average, find the biggest</td></tr>
+<tr><td><strong>Categorical</strong> (groups)</td><td>Labels that put things into groups</td><td>Rider type (member or casual), bike type, suburb</td><td>Count, compare groups</td></tr>
+<tr><td><strong>Ordinal</strong> (ordered groups)</td><td>Groups with a natural order</td><td>A rating from 1 to 5, an age group like 25-34</td><td>Count, sort, find the middle</td></tr>
+<tr><td><strong>Date and time</strong></td><td>When something happened</td><td>Trip start time, the date of a rainy day</td><td>Group by day, month or hour, find gaps</td></tr>
+<tr><td><strong>Text</strong></td><td>Free writing</td><td>Rider comments</td><td>Search, count words, read</td></tr>
+</tbody>
+</table>
+<p>A trap to watch for: some things look like numbers but aren't quantities. A station ID like <code>HC07</code> or a postcode like <code>2500</code> is a label. Averaging postcodes gives a meaningless answer.</p>
+<h2>Structured, semi-structured and unstructured</h2>
+<p>Data also differs in how it's organised.</p>
+<ul>
+<li><strong>Structured</strong> data sits in tables: rows and columns, every row with the same columns. A spreadsheet of trips is structured. It's the easiest to analyse, and it's what this course mostly uses.</li>
+<li><strong>Semi-structured</strong> data has labels but not a fixed shape. One rider comment might include a station and an age group; another might have neither. JSON files, which you'll meet in Module 4, are semi-structured.</li>
+<li><strong>Unstructured</strong> data has no labels: photos, videos, audio, long documents. Most of the world's data is unstructured, and working with it usually needs machine learning.</li>
+</ul>
+<h2>Where data comes from</h2>
+<ul>
+<li><strong>Collected on purpose</strong>: surveys, sensors, experiments. You decide what's recorded, so it fits your question, but it costs time and money.</li>
+<li><strong>Collected as a side effect</strong>: every bike hire, card payment and website visit leaves a record. There's a lot of it and it's cheap, but it was made for another reason, so it may not record what you need.</li>
+<li><strong>Open data</strong> published by governments and organisations, free to use. In Australia, <a href="https://data.gov.au" rel="noopener noreferrer">data.gov.au</a> and the Australian Bureau of Statistics publish thousands of datasets.</li>
+</ul>
+<p>The Harbour City trips are a side effect: the bikes record each hire so the scheme can charge riders. The scheme never planned to use them to choose new stations. That's normal, and it's why you'll check carefully what the data can and can't tell you.</p>
+<h3>Try it</h3>
+<ol>
+<li>Look at a receipt, a bank statement or a sports scoreboard. List each piece of data on it and say what kind it is.</li>
+<li>Find one thing on it that looks like a number but is really a label.</li>
+</ol>

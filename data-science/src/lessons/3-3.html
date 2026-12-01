@@ -1,0 +1,36 @@
+<h2>Do rainy days really mean fewer rides?</h2>
+<p>To answer that, we need one row per day: the weather and the number of trips. The first cell turns each start time into a date (Module 5 explains <code>pd.to_datetime</code>), counts trips per day and lines them up with the weather:</p>
+{{cell:3.3a}}
+<p><code>join</code> matches rows by date. <code>fillna(0)</code> puts 0 for any day with no trips at all.</p>
+<h2>Correlation</h2>
+<p><strong>Correlation</strong> measures how closely two columns move together, as a number from -1 to 1:</p>
+<ul>
+<li><strong>Close to 1</strong>: when one goes up, the other goes up</li>
+<li><strong>Close to -1</strong>: when one goes up, the other goes down</li>
+<li><strong>Close to 0</strong>: no straight-line link</li>
+</ul>
+{{cell:3.3b}}
+<p>Read across the <code>trips</code> row: rain has a correlation of <strong>-0.63</strong> with trips (more rain, fewer trips) and temperature <strong>0.57</strong> (warmer, more trips). Both are fairly strong. The 1.00s are each column compared with itself.</p>
+<p>Always look at a chart as well as the number. A <strong>scatter plot</strong> puts one dot per day:</p>
+{{cell:3.3c|Scatter plot of rain against trips: dry days spread from 0 to 32 trips, and days with more rain mostly have fewer than 10}}
+<p>The dots at 0 mm (dry days) range from almost no trips to over 30. Once it rains more than a few millimetres, trips fall away. A simpler summary:</p>
+{{cell:3.3d}}
+<p>Wet days average 7.9 trips; dry days average 17.9. Rain more than halves the riding.</p>
+<h2>Correlation is not causation</h2>
+<p>Here's where careful thinking matters more than code. Two things moving together doesn't prove one <strong>causes</strong> the other. Three things to check:</p>
+<table>
+<thead><tr><th>Check</th><th>Question</th><th>Our example</th></tr></thead>
+<tbody>
+<tr><td><strong>A third factor</strong></td><td>Could something else drive both?</td><td>Warm days have more trips. But warm days also fall in summer holidays, when visitors are in town. Is it the warmth, or the visitors? This data alone can't separate them.</td></tr>
+<tr><td><strong>Which way round</strong></td><td>Could the effect cause the "cause"?</td><td>Rain can't be caused by fewer bike trips, so here the direction is clear. Often it isn't: do happy staff make good sales, or do good sales make staff happy?</td></tr>
+<tr><td><strong>Coincidence</strong></td><td>Is there a believable reason?</td><td>If you compare hundreds of columns, some will correlate by pure chance.</td></tr>
+</tbody>
+</table>
+<p>Also notice that rain and temperature are linked to each other (-0.31): wet days tend to be cooler. So some of the "temperature effect" may really be a rain effect. One famous example of a third factor: ice cream sales and drownings rise together. Ice cream doesn't cause drowning; hot weather drives both.</p>
+<p>For rain and riding, the explanation makes sense: people don't like getting wet. That's a reasonable conclusion. But it's still a conclusion from <strong>observing</strong> data. The only way to prove cause is an <strong>experiment</strong>, where you change one thing and hold everything else steady. Real organisations do this all the time, for example by trying a new price at half the stations first.</p>
+<blockquote><strong>How to say it:</strong> "Wet days have about half the trips of dry days" (what the data shows), not "rain halves trips" (a claim about cause), unless you've ruled out the other explanations.</blockquote>
+<h3>Try it</h3>
+<ol>
+<li>Make a scatter plot of <code>max_temp_c</code> against <code>trips</code>. Does it match the correlation of 0.57?</li>
+<li>Think of one more possible third factor behind "warm days have more trips". How could the bike share test it?</li>
+</ol>

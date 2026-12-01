@@ -1,0 +1,51 @@
+<h2>Real data is messy</h2>
+<p>You've already met some problems in the trips: impossible trip times, <code>Casual</code> next to <code>casual</code>, dates read as text. Real data always has problems like these. People mistype, systems glitch, apps send the same record twice, and two systems write dates differently. <strong>Cleaning</strong> means finding them and deciding what to do about each one, before anyone trusts the numbers.</p>
+<p>Cleaning starts from the raw file, so the first cell reloads it.</p>
+<h2>1. Duplicates</h2>
+{{cell:5.2a}}
+<p>35 rows were exact copies: same trip ID, same everything. The app had sent them twice. <code>drop_duplicates()</code> keeps one of each. Left in, they'd have counted 35 trips that never happened.</p>
+<h2>2. Missing values</h2>
+<p><code>isna().sum()</code> counts the empty cells in each column:</p>
+{{cell:5.2b}}
+<p>Each gap needs its own decision:</p>
+<ul>
+<li><code>member_id</code>: 2,335 empty, but that's expected, because casual riders don't have one. Not a problem.</li>
+<li><code>end_time</code>, <code>end_station</code>, <code>distance_km</code>, <code>duration_min</code>: the same 12 trips. The bike was never docked. These trips have no length or destination, so we can't use them for trip-length analysis, but they're worth reporting: 12 bikes went missing.</li>
+<li><code>rider_type</code>: 64 empty. We could guess, but a guess could be wrong. Better to label them <code>unknown</code> and keep them.</li>
+</ul>
+<p>There's no single rule. You can <strong>remove</strong> rows, <strong>fill</strong> them with a value, or <strong>keep</strong> them and label them, depending on what the gap means and what you're trying to answer. Write down what you decided and why.</p>
+<h2>3. Inconsistent text</h2>
+{{cell:5.2c}}
+{{cell:5.2d}}
+<p><code>str.lower()</code> makes every value lowercase, so <code>Casual</code> joins <code>casual</code>. <code>fillna("unknown")</code> fills the gaps. The same fix works for extra spaces (<code>str.strip()</code>) and other text that should match but doesn't.</p>
+<h2>4. Dates</h2>
+<p>Times are stored as text. To work with hours, days and months, pandas needs real dates. The usual tool is <code>pd.to_datetime</code>, but here it fails:</p>
+{{cell:5.2e}}
+<p>The first rows look like <code>2025-01-01 05:48</code>, but row 37 is <code>03/01/2025 08:07</code>. An old kiosk wrote some dates day-first, the Australian way. Is <code>03/01</code> the 3rd of January or the 1st of March? It sits among early January trips, so it's the 3rd of January. Australian data is day-first, so we tell pandas to work out each date separately (<code>format="mixed"</code>) and read day-first:</p>
+{{cell:5.2f}}
+<p><code>datetime64</code> means they're real dates now. Never let a program guess day-first or month-first: <code>03/01</code> means different things in Australia and the US.</p>
+<h2>5. Impossible values</h2>
+<p>With real dates we can work out each trip's length ourselves, then look for values that can't be right:</p>
+{{cell:5.2g}}
+<p>11 trips had a length of zero or less, or more than 4 hours. Why 4 hours? Once the glitches are gone, the longest trip left is under two hours, so 4 hours leaves plenty of room for a long, slow ride. Choosing a cut-off is a judgement call, so say what you chose.</p>
+<h2>6. Save the clean data</h2>
+{{cell:5.2h}}
+<p><code>~</code> means "not", so this keeps trips that were returned and aren't impossible. In Colab, the saved file appears in the <strong>Files</strong> panel on the left; right-click it to download. You don't need to: <code>trips_clean.csv</code> is also in the course data, made by exactly this code, and Modules 6 to 8 load it from there.</p>
+<h2>Your cleaning log</h2>
+<table>
+<thead><tr><th>Problem</th><th>Rows</th><th>What we did</th></tr></thead>
+<tbody>
+<tr><td>Exact duplicates</td><td>35</td><td>Removed</td></tr>
+<tr><td>Rider type missing</td><td>64</td><td>Labelled <code>unknown</code></td></tr>
+<tr><td><code>Casual</code> in capitals</td><td>6</td><td>Made lowercase</td></tr>
+<tr><td>Dates written day-first</td><td>about 130</td><td>Read with <code>format="mixed", dayfirst=True</code></td></tr>
+<tr><td>Bike never returned</td><td>12</td><td>Removed from the clean file; reported</td></tr>
+<tr><td>Impossible trip lengths</td><td>11</td><td>Removed</td></tr>
+</tbody>
+</table>
+<p>From 5,601 rows to 5,543. Less than 1% of the data, but it changes the answers: the standard deviation of trip length falls from 47 minutes to under 13.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>clean["duration_min"].describe()</code>. Are the minimum and maximum believable now?</li>
+<li>Check <code>clean["distance_km"].describe()</code> too. Do you see any distances you'd question?</li>
+</ol>

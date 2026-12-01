@@ -230,6 +230,13 @@
    "category": "Coding & software",
    "level": "beginner",
    "mark": "Gen"
+  },
+  {
+   "id": 42,
+   "title": "Data Science for Beginners: Ask Better Questions, Find Answers in Data",
+   "category": "Coding & software",
+   "level": "beginner",
+   "mark": "DS"
   }
  ],
  "pathways": [

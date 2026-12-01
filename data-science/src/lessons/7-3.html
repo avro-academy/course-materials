@@ -1,0 +1,39 @@
+<h2>The analysis isn't done until someone understands it</h2>
+<p>A brilliant analysis that the council doesn't read, or doesn't believe, changes nothing. Communicating is a skill of its own, and in many data jobs it's the one that gets you noticed.</p>
+<h2>Know your audience</h2>
+<table>
+<thead><tr><th>Audience</th><th>Wants</th><th>Give them</th></tr></thead>
+<tbody>
+<tr><td>Council members</td><td>A decision they can defend</td><td>The recommendation first, the cost, the main evidence, the risks</td></tr>
+<tr><td>Bike share managers</td><td>What to change on the ground</td><td>Which stations need trucks or more docks, and when</td></tr>
+<tr><td>Other analysts</td><td>To check your work</td><td>Your data, code, cleaning log and assumptions</td></tr>
+</tbody>
+</table>
+<p>The council doesn't need to know what a DataFrame is. They do need to know how sure you are.</p>
+<h2>Lead with the answer</h2>
+<p>School essays build up to a conclusion. Work reports do the opposite: the answer first, then the reasons, then the detail. A busy reader who stops after one paragraph should still know what you recommend. A simple shape for the opening:</p>
+<blockquote><strong>Recommendation:</strong> build the next three stations at Harbour City Hospital, Southgate Train Station and the Central Bus Interchange, for about $201,000.<br><strong>Why:</strong> they serve the most residents and workers of the eight sites and are the three that riders asked for most (55 of 85 requests).<br><strong>Watch:</strong> one year of data can't show whether the scheme is growing; review trips at the new stations after six months.</blockquote>
+<h2>One chart, one message</h2>
+<p>Pick the single chart that best supports your recommendation, and make it impossible to misread:</p>
+{{cell:7.3a|Horizontal bar chart of rider requests for each candidate site, with the top three, Harbour City Hospital, Southgate Train Station and Central Bus Interchange, in orange and the rest in grey}}
+<p>The sites are in score order and the three recommended ones are highlighted, so the chart makes one point: the sites that scored best are also what riders ask for. <code>invert_yaxis()</code> puts the first row at the top. Everything from lesson 6.5 applies: a title that says the finding, labels, and colour only where it matters.</p>
+<h2>Be honest about uncertainty</h2>
+<p>Saying what you don't know makes people trust what you do know. Useful phrases:</p>
+<ul>
+<li>"This is based on one year of data, so…"</li>
+<li>"Requests only come from current riders, so suburbs with no station are under-counted."</li>
+<li>"Changing how we weight jobs and residents doesn't change the top three." (Your sensitivity check from 7.2.)</li>
+<li>"We'd be more confident with…"</li>
+</ul>
+<p>Avoid the opposite trap too: a report so full of "maybe" that nobody can act on it. Give a clear recommendation, then its limits.</p>
+<h2>Words that help</h2>
+<ul>
+<li>Round numbers: "about 5,500 trips", not "5,543 trips", unless the exact number matters.</li>
+<li>Compare to something familiar: "about 15 trips a day" or "a third of trips".</li>
+<li>Avoid jargon. Not "negative net flow of -45"; say "45 more bikes left Northbank Station than arrived, so it often runs out".</li>
+</ul>
+<h3>Try it</h3>
+<ol>
+<li>Write three sentences for the council: what you recommend, the strongest evidence, and one thing you're unsure about.</li>
+<li>Read them aloud. Would someone who's never seen the data understand them? Cut any word they'd have to look up.</li>
+</ol>

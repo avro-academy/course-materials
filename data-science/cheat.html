@@ -1,0 +1,82 @@
+<style>body{font-size:7.1pt} pre{font-size:6.3pt;line-height:1.25} h2{margin-top:4px} td{padding-top:1px;padding-bottom:1px} td code{white-space:normal;word-break:break-word}</style>
+<section><h2>The words</h2><table>
+<tr><td>Mean</td><td>The average: add up, divide by how many</td></tr>
+<tr><td>Median</td><td>The middle value. Not pulled by extremes</td></tr>
+<tr><td>Quartiles</td><td>25%, 50%, 75% points. Middle half = IQR</td></tr>
+<tr><td>Std deviation</td><td>How far values typically sit from the mean</td></tr>
+<tr><td>Outlier</td><td>A value unusually far from the rest</td></tr>
+<tr><td>Probability</td><td>0 = never, 1 = always. Share of True = <code>.mean()</code></td></tr>
+<tr><td>Independent</td><td>One event doesn't change the other's chance</td></tr>
+<tr><td>Distribution</td><td>How often each value turns up</td></tr>
+<tr><td>Normal</td><td>Bell-shaped: hump in the middle</td></tr>
+<tr><td>Skewed</td><td>Long tail on one side: use the median</td></tr>
+<tr><td>Correlation</td><td>-1 to 1: how closely two columns move together</td></tr>
+<tr><td>Causation</td><td>One thing makes another happen. Needs an experiment</td></tr>
+<tr><td>Sample</td><td>Part of the whole; small samples are shaky</td></tr>
+</table></section>
+<section class="coral"><h2>pandas moves</h2><table>
+<tr><td>Load</td><td><code>df = pd.read_csv(DATA + "trips.csv")</code></td></tr>
+<tr><td>Look</td><td><code>df.head()</code> <code>df.shape</code> <code>df.dtypes</code> <code>df.describe()</code></td></tr>
+<tr><td>Columns</td><td><code>df["a"]</code> <code>df[["a", "b"]]</code></td></tr>
+<tr><td>Filter</td><td><code>df[df["a"] &gt; 5]</code> <code>df[(c1) &amp; (c2)]</code> <code>df[(c1) | (c2)]</code></td></tr>
+<tr><td>One of</td><td><code>df[df["a"].isin(["x", "y"])]</code></td></tr>
+<tr><td>Sort</td><td><code>df.sort_values("a", ascending=False)</code></td></tr>
+<tr><td>New column</td><td><code>df["c"] = df["a"] / df["b"]</code></td></tr>
+<tr><td>Count</td><td><code>df["a"].value_counts()</code></td></tr>
+<tr><td>Group</td><td><code>df.groupby("a")["b"].median()</code></td></tr>
+<tr><td>Several stats</td><td><code>df.groupby("a").agg(n=("id", "count"), avg=("b", "mean"))</code></td></tr>
+<tr><td>Cross-count</td><td><code>pd.crosstab(df["a"], df["b"], normalize="index")</code></td></tr>
+<tr><td>Join</td><td><code>df.merge(other, left_on="a", right_on="b")</code></td></tr>
+<tr><td>JSON</td><td><code>pd.json_normalize(docs)</code></td></tr>
+<tr><td>Save</td><td><code>df.to_csv("out.csv", index=False)</code></td></tr>
+</table></section>
+<section class="amber"><h2>Cleaning checklist</h2><table>
+<tr><td>Duplicates</td><td><code>df.duplicated().sum()</code> then <code>df.drop_duplicates()</code></td></tr>
+<tr><td>Gaps</td><td><code>df.isna().sum()</code>: remove, fill or label. Write down why</td></tr>
+<tr><td>Text</td><td><code>.str.lower()</code> <code>.str.strip()</code> <code>.fillna("unknown")</code></td></tr>
+<tr><td>Dates</td><td><code>pd.to_datetime(col, format="mixed", dayfirst=True)</code></td></tr>
+<tr><td>Date parts</td><td><code>.dt.hour</code> <code>.dt.month</code> <code>.dt.day_name()</code> <code>.dt.dayofweek</code></td></tr>
+<tr><td>Impossible</td><td>Check <code>describe()</code> min and max; set a cut-off and say why</td></tr>
+<tr><td>Log it</td><td>Problem · rows · what you did</td></tr>
+</table></section>
+<section><h2>Which chart?</h2><table>
+<tr><td>Compare amounts</td><td>Bar (<code>.plot.barh()</code>), sorted, from zero</td></tr>
+<tr><td>Change over time</td><td>Line (<code>.plot()</code>); <code>.rolling(7).mean()</code> to smooth</td></tr>
+<tr><td>Spread, one group</td><td>Histogram (<code>.plot.hist(bins=30)</code>)</td></tr>
+<tr><td>Spread, compare groups</td><td>Box plot (<code>plt.boxplot([a, b])</code>)</td></tr>
+<tr><td>Parts of a whole</td><td>Pie for 2–3 parts; else stacked bar (<code>stacked=True</code>)</td></tr>
+<tr><td>Two numbers</td><td>Scatter (<code>.plot.scatter(x=, y=)</code>), <code>alpha</code> for crowds</td></tr>
+</table></section>
+<section class="coral"><h2>Honest chart check</h2><table>
+<tr><td>1</td><td>Title says the finding</td></tr>
+<tr><td>2</td><td>Axes labelled, with units</td></tr>
+<tr><td>3</td><td>Bars start at zero</td></tr>
+<tr><td>4</td><td>Fair time period, stated</td></tr>
+<tr><td>5</td><td>Grey for most, one colour for what matters</td></tr>
+<tr><td>6</td><td>Rates, not totals, when group sizes differ</td></tr>
+</table></section>
+<section class="amber"><h2>SQL in one query</h2>
+<pre>SELECT s.suburb, COUNT(*) AS trips
+FROM trips t
+JOIN stations s
+  ON t.start_station = s.station_id
+WHERE t.bike_type = 'electric'
+GROUP BY s.suburb
+ORDER BY trips DESC
+LIMIT 5</pre>
+<p>Run it: <code>pd.read_sql(query, con)</code></p></section>
+<section><h2>Using data fairly</h2><table>
+<tr><td>Consent</td><td>Would people be surprised by this use?</td></tr>
+<tr><td>Privacy</td><td>No name ≠ anonymous. Drop IDs, blur times and places</td></tr>
+<tr><td>Small groups</td><td>Don't publish groups of fewer than ~10</td></tr>
+<tr><td>Bias</td><td>Who's missing from the data?</td></tr>
+<tr><td>Honesty</td><td>Say what the data can't tell you</td></tr>
+</table></section>
+<section class="coral"><h2>The lifecycle</h2><table>
+<tr><td>Ask</td><td>What decision does it feed? What counts as good?</td></tr>
+<tr><td>Capture</td><td>What data, and what's missing?</td></tr>
+<tr><td>Prepare</td><td>Clean and log</td></tr>
+<tr><td>Analyse</td><td>Explore, check sources against each other</td></tr>
+<tr><td>Communicate</td><td>Answer first, one chart, limits</td></tr>
+<tr><td>Act</td><td>Check it worked, then loop</td></tr>
+</table></section>

@@ -1,0 +1,22 @@
+<h2>How do two things relate?</h2>
+<p>In Module 3 you found that warm days have more trips and wet days have fewer. A single chart can show both at once.</p>
+<h2>Scatter plots with groups</h2>
+<p><em>Question: how do temperature and rain together affect riding?</em></p>
+{{cell:6.4a|Scatter plot of top temperature against trips per day, with dry days and wet days in different colours: dry days sit higher and rise with temperature, wet days sit lower across all temperatures}}
+<p>Drawing the dry days and wet days as two separate <code>plt.scatter</code> calls gives each its own colour and a place in the legend. <code>alpha=0.6</code> makes dots slightly see-through, so you can see where they pile up.</p>
+<p>The chart shows two things together: the cloud rises from left to right (warmer, more trips), and the wet days sit below the dry days at every temperature. On a warm day, rain still costs about half the trips. Colour adds a third variable to a two-variable chart; use it for a category with only a few groups.</p>
+<h2>Trends over time</h2>
+<p><em>Question: what does riding look like across the whole year?</em></p>
+{{cell:6.4b|Line chart of trips per day through 2025: a jagged pale line jumping between 0 and 30, with a smoother 7-day average line that falls from about 20 in January to about 10 in July and climbs back to about 17 in December}}
+<p>The daily line is so jumpy that the pattern is hard to see, because every rainy day pulls it down. A <strong>rolling average</strong> smooths it: <code>rolling(7).mean()</code> replaces each day with the average of the 7 days up to it. Now the seasons stand out: high in summer, low from June to September, rising in spring. Showing the raw data faintly behind the smooth line keeps the reader honest: they can see how much the days vary.</p>
+<h2>Watch out for</h2>
+<ul>
+<li><strong>Too many dots.</strong> With thousands of points, they turn into a solid blob. Use <code>alpha</code>, smaller dots (<code>s=5</code>) or a sample.</li>
+<li><strong>Straight-line thinking.</strong> Correlation measures straight-line links. A relationship can be strong but curved, with a correlation near 0. Always look at the scatter plot.</li>
+<li><strong>Causation</strong> (Module 3.3): a scatter plot shows that two things move together, not why.</li>
+</ul>
+<h3>Try it</h3>
+<ol>
+<li>Make a scatter plot of <code>distance_km</code> against <code>duration_min</code> for all trips. Do longer trips always take longer? Why are some short trips so slow?</li>
+<li>Change the rolling window to 28 days. What do you gain and what do you lose?</li>
+</ol>

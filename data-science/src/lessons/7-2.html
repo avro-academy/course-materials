@@ -1,0 +1,36 @@
+<h2>Exploring with a purpose</h2>
+<p><strong>Exploratory data analysis</strong> (EDA) means looking at the data from many angles to find patterns, surprises and problems. It works best when every chart is aimed at part of your question. For the council, three smaller questions help:</p>
+<ol>
+<li>When do people ride?</li>
+<li>Which stations are under pressure?</li>
+<li>Which candidate sites look strongest?</li>
+</ol>
+<p>Open <a href="{{colab:7}}" rel="noopener noreferrer">the Module 7 notebook in Colab</a>.</p>
+<h2>1. When do people ride?</h2>
+{{cell:7.2a|Line chart of trips by starting hour: weekdays have two sharp peaks at 8am and 5pm, weekends rise to one gentle peak around 1pm}}
+<p>Weekdays have two rush hours, 7 to 8am and 4 to 5pm: commuters. Weekends have one gentle hump around lunchtime: leisure riding. So the scheme has two quite different jobs, and a new station could serve either one. A station at a train station would serve commuters; one at a lookout would serve weekend riders.</p>
+<h2>2. Which stations are under pressure?</h2>
+<p>A station fills up when more bikes arrive than leave. <strong>Net flow</strong> is arrivals minus departures over the year:</p>
+{{cell:7.2b}}
+<p>Harbour Wharf gains 80 bikes more than it loses over the year, and Art Gallery gains 72 with only 12 docks. People ride down to the water and don't ride back up. The scheme must move bikes back by truck, and riders find full docks. Now check that against what riders say:</p>
+{{cell:7.2c}}
+<p>Harbour Wharf tops the "dock full" complaints too: two different sources agree, which makes the finding much stronger. Uni Main Gate is a surprise: the second most complaints, yet over the year more bikes leave it than arrive. The two sources disagree. Maybe it fills at certain times of day and empties at others, maybe a few riders complain a lot. This data can't tell, and a whole-year total can easily hide a pattern that happens within a day. When sources disagree, say so, and say what data would settle it: here, a count of docked bikes through the day.</p>
+<h2>3. Which candidate sites look strongest?</h2>
+<p>The council's eight candidate sites, with the number of riders who asked for each one in the feedback added:</p>
+{{cell:7.2d}}
+<p>Each site is strong on something different. The Bus Interchange has the most jobs nearby; Southgate Train Station the most residents; the Hospital the most requests. To combine them, a simple approach is to <strong>rank</strong> each site on each measure (1 = best) and add up the ranks:</p>
+{{cell:7.2e}}
+<p>Hospital, Southgate Train Station and Central Bus Interchange come out on top. But don't trust a score just because a computer worked it out. Question it:</p>
+<ul>
+<li><strong>Weights.</strong> Every measure counts the same. Are rider requests really as important as 5,200 jobs?</li>
+<li><strong>Ranks lose size.</strong> 23 requests against 18 is a gap of one rank, the same as 6 against 5.</li>
+<li><strong>Direction.</strong> We counted "far from an existing station" as good, because it fills a gap. That's why Westside Industrial Estate, 3.2 km from the nearest station, comes fourth. But a station that far out may not connect to the rest of the network.</li>
+<li><strong>Cost is ignored.</strong> The Bus Interchange costs $72,000; the Train Station $61,000.</li>
+<li><strong>Bias.</strong> Requests come from current riders (Module 2.1). Nobody at Westside rides yet, so nobody asked.</li>
+</ul>
+<p>None of that makes the score useless. It makes it a starting point for discussion, with its assumptions written down where the council can see them. If you change a reasonable assumption and the answer stays the same, you can be more confident in it. That's called a <strong>sensitivity check</strong>, and the Try it below is one.</p>
+<h3>Try it</h3>
+<ol>
+<li>Change the score so jobs count twice as much as residents. Does the top three change?</li>
+<li>Find the net flow for weekday mornings only (start hour 6 to 9). Which stations fill up as people arrive for work and study?</li>
+</ol>

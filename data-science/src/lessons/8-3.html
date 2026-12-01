@@ -1,0 +1,47 @@
+<h2>Your brief</h2>
+<p>The Harbour City council meets next month. They've asked you for a <strong>one-page report</strong> answering two questions:</p>
+<ol>
+<li><strong>Where should the next three bike stations go?</strong> Choose from the eight sites in <code>candidate_sites.csv</code>.</li>
+<li><strong>Is the scheme worth growing?</strong></li>
+</ol>
+<p>You've already done much of the work in Modules 6 and 7. Now you make your own decisions and write them up. There's no single right answer: a good report is one where every claim is backed by evidence, and the limits are clear.</p>
+<p>Open <a href="{{colab:8}}" rel="noopener noreferrer">the Module 8 notebook in Colab</a>. The first cell loads everything:</p>
+{{cell:8.3a}}
+<h2>Step 1: Is the scheme worth growing?</h2>
+<p>Compare trips month by month, alongside each month's rain and temperature. Then think hard about what one year can and can't show. A drop from January to July is mostly weather (Module 3). To see real growth, you'd compare the same month in different years. What would you tell the council, and what data would you ask them for?</p>
+<p>Other evidence that helps: how often stations run full (demand the scheme couldn't meet), and how many members ride often.</p>
+<h2>Step 2: Which stations are under pressure?</h2>
+<p>Use net flow and the "dock full" comments, as in lesson 7.2. Could adding docks at an existing station be better value than a new one? It's fine to say so in your report.</p>
+<h2>Step 3: Choose and defend three sites</h2>
+<p>Score the eight sites your own way. You could:</p>
+<ul>
+<li>Weight the measures that match the council's goal (commuters? new riders? fairness for suburbs with little service?)</li>
+<li>Work out cost per resident or worker within 500 m</li>
+<li>Look at which suburbs start fewest trips <strong>per station</strong> (Module 6.5's Try it)</li>
+</ul>
+<p>Then do a sensitivity check: change one reasonable assumption. If your top three survives, say so. If it doesn't, say which site depends on which assumption.</p>
+<h2>Step 4: Make your best chart</h2>
+<p>One chart that supports your recommendation, passing the checklist from lesson 6.5: a title that says the finding, labelled axes with units, bars from zero, colour only for what matters.</p>
+<h2>Step 5: Write the page</h2>
+<p>Use this outline. Aim for about 300 words plus your chart.</p>
+<table>
+<thead><tr><th>Section</th><th>What goes in it</th><th>Length</th></tr></thead>
+<tbody>
+<tr><td><strong>Recommendation</strong></td><td>The three sites, the total cost, and your answer on growing the scheme</td><td>2 to 3 sentences</td></tr>
+<tr><td><strong>Evidence</strong></td><td>Your chart and the three strongest facts behind it, with numbers</td><td>A chart and 3 bullet points</td></tr>
+<tr><td><strong>How we worked it out</strong></td><td>The data used, how it was cleaned (one line), how sites were scored</td><td>3 to 4 sentences</td></tr>
+<tr><td><strong>Limits and next steps</strong></td><td>What the data can't tell you, and what you'd collect next</td><td>2 to 3 bullet points</td></tr>
+</tbody>
+</table>
+<p>Write it in a Google Doc or as text cells at the end of your notebook.</p>
+<h2>Check before you hand it in</h2>
+<ul>
+<li>Does the first paragraph answer both questions?</li>
+<li>Is every number in the report one you can point to in your notebook?</li>
+<li>Have you shared only summaries, with no member IDs or individual trips?</li>
+<li>Have you named at least one group that the data under-counts?</li>
+<li>Could a council member with no data background follow it?</li>
+</ul>
+<p>Stuck? The answers notebook for Module 8, in the starter files, shows one way to do steps 1 to 3. Do your own first: your reasoning is the point, not matching ours.</p>
+<h2>Make it part of your portfolio</h2>
+<p>Save your notebook to GitHub or Kaggle, with the report at the top. Say clearly that the data is made up for a course. A short project that's clearly explained shows employers more than a long one that isn't.</p>

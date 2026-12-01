@@ -1,0 +1,4143 @@
+[
+ {
+  "id": "F0001",
+  "date": "2025-01-01",
+  "rating": 4,
+  "comment": "E-bikes make the hill to Hillcrest easy!",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0002",
+  "date": "2025-01-03",
+  "rating": 5,
+  "comment": "Ride along the harbour was beautiful.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0003",
+  "date": "2025-01-05",
+  "rating": 1,
+  "comment": "Payment failed twice in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0004",
+  "date": "2025-01-07",
+  "station": "HC19",
+  "rating": 3,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0005",
+  "date": "2025-01-07",
+  "station": "HC11",
+  "rating": 5,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0006",
+  "date": "2025-01-08",
+  "rating": 5,
+  "comment": "We need bikes at Harbour City Hospital!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0007",
+  "date": "2025-01-10",
+  "rating": 5,
+  "comment": "Please put a station at Lighthouse Lookout. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  },
+  "requested_site": "Lighthouse Lookout"
+ },
+ {
+  "id": "F0008",
+  "date": "2025-01-10",
+  "rating": 3,
+  "comment": "We need bikes at Southgate Train Station!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "35-44"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0009",
+  "date": "2025-01-10",
+  "rating": 3,
+  "comment": "We need bikes at Southgate Train Station!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0010",
+  "date": "2025-01-11",
+  "rating": 4,
+  "comment": "Would love a dock near Eastport Marina.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  },
+  "requested_site": "Eastport Marina"
+ },
+ {
+  "id": "F0011",
+  "date": "2025-01-11",
+  "rating": 4,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0012",
+  "date": "2025-01-12",
+  "station": "HC12",
+  "rating": 4,
+  "comment": "Chain came off halfway.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0013",
+  "date": "2025-01-12",
+  "rating": 5,
+  "comment": "We need bikes at Central Bus Interchange!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0014",
+  "date": "2025-01-14",
+  "rating": 4,
+  "comment": "A station at Southgate Train Station would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0015",
+  "date": "2025-01-15",
+  "rating": 5,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0016",
+  "date": "2025-01-17",
+  "rating": 3,
+  "comment": "A station at Eastport Marina would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "requested_site": "Eastport Marina"
+ },
+ {
+  "id": "F0017",
+  "date": "2025-01-18",
+  "rating": 3,
+  "comment": "We need bikes at Lighthouse Lookout!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Lighthouse Lookout"
+ },
+ {
+  "id": "F0018",
+  "date": "2025-01-18",
+  "rating": 3,
+  "comment": "A station at Southgate Train Station would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0019",
+  "date": "2025-01-19",
+  "rating": 5,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0020",
+  "date": "2025-01-19",
+  "rating": 4,
+  "comment": "We need bikes at Southgate Train Station!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0021",
+  "date": "2025-01-20",
+  "station": "HC13",
+  "rating": 2,
+  "comment": "Empty station at Hillcrest Shops. Had to walk.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0022",
+  "date": "2025-01-20",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "Uni Main Gate was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0023",
+  "date": "2025-01-20",
+  "station": "HC08",
+  "rating": 2,
+  "comment": "E-bike battery was nearly flat.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0024",
+  "date": "2025-01-21",
+  "station": "HC13",
+  "rating": 2,
+  "comment": "No bikes at Hillcrest Shops at 8am, again.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0025",
+  "date": "2025-01-24",
+  "station": "HC11",
+  "rating": 5,
+  "comment": "Love it, so much easier than driving.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0026",
+  "date": "2025-01-27",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "Full dock at Uni Main Gate at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0027",
+  "date": "2025-01-28",
+  "station": "HC19",
+  "rating": 5,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual"
+  }
+ },
+ {
+  "id": "F0028",
+  "date": "2025-01-28",
+  "station": "HC11",
+  "rating": 5,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0029",
+  "date": "2025-01-30",
+  "rating": 5,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0030",
+  "date": "2025-01-30",
+  "rating": 1,
+  "comment": "Unlocking took ages in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0031",
+  "date": "2025-01-30",
+  "station": "HC08",
+  "rating": 2,
+  "comment": "Student Village was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0032",
+  "date": "2025-01-31",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "Full dock at Uni Main Gate at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0033",
+  "date": "2025-01-31",
+  "rating": 4,
+  "comment": "Would love a dock near Harbour City Hospital.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0034",
+  "date": "2025-02-01",
+  "rating": 1,
+  "comment": "The app logged me out mid-ride.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0035",
+  "date": "2025-02-03",
+  "rating": 3,
+  "comment": "Any plans for Uni Sports Centre? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  },
+  "requested_site": "Uni Sports Centre"
+ },
+ {
+  "id": "F0036",
+  "date": "2025-02-04",
+  "station": "HC10",
+  "rating": 3,
+  "comment": "Flat tyre on the bike I got at Riverside Park.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0037",
+  "date": "2025-02-04",
+  "station": "HC13",
+  "rating": 5,
+  "comment": "Ride along the harbour was beautiful.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0038",
+  "date": "2025-02-05",
+  "rating": 1,
+  "comment": "The app logged me out mid-ride.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0039",
+  "date": "2025-02-05",
+  "rating": 4,
+  "comment": "Love it, so much easier than driving.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0040",
+  "date": "2025-02-07",
+  "station": "HC06",
+  "rating": 3,
+  "comment": "Empty station at Uni Main Gate. Had to walk.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0041",
+  "date": "2025-02-08",
+  "rating": 2,
+  "comment": "App map showed bikes that weren't there.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0042",
+  "date": "2025-02-12",
+  "station": "HC13",
+  "rating": 1,
+  "comment": "Empty station at Hillcrest Shops. Had to walk.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0043",
+  "date": "2025-02-13",
+  "station": "HC08",
+  "rating": 3,
+  "comment": "Empty station at Student Village. Had to walk.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0044",
+  "date": "2025-02-14",
+  "station": "HC10",
+  "rating": 5,
+  "comment": "Ride along the harbour was beautiful.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0045",
+  "date": "2025-02-14",
+  "rating": 3,
+  "comment": "We need bikes at Eastport Marina!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  },
+  "requested_site": "Eastport Marina"
+ },
+ {
+  "id": "F0046",
+  "date": "2025-02-14",
+  "rating": 4,
+  "comment": "A station at Harbour City Hospital would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0047",
+  "date": "2025-02-16",
+  "station": "HC08",
+  "rating": 1,
+  "comment": "Student Village was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0048",
+  "date": "2025-02-17",
+  "station": "HC04",
+  "rating": 3,
+  "comment": "Flat tyre on the bike I got at Market Square.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0049",
+  "date": "2025-02-18",
+  "rating": 3,
+  "comment": "Unlocking took ages in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0050",
+  "date": "2025-02-19",
+  "rating": 4,
+  "comment": "We need bikes at Southgate Train Station!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0051",
+  "date": "2025-02-19",
+  "station": "HC08",
+  "rating": 4,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0052",
+  "date": "2025-02-22",
+  "rating": 4,
+  "comment": "Please put a station at Central Bus Interchange. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "55-64"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0053",
+  "date": "2025-02-23",
+  "rating": 3,
+  "comment": "Any plans for Central Bus Interchange? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0054",
+  "date": "2025-02-23",
+  "rating": 4,
+  "comment": "Please put a station at Southgate Train Station. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0055",
+  "date": "2025-02-26",
+  "station": "HC09",
+  "rating": 2,
+  "comment": "Northbank Station was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0056",
+  "date": "2025-02-27",
+  "station": "HC06",
+  "rating": 1,
+  "comment": "Couldn't dock at Uni Main Gate, every spot taken. Added 10 minutes to my trip.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "55-64"
+  }
+ },
+ {
+  "id": "F0057",
+  "date": "2025-03-03",
+  "rating": 2,
+  "comment": "Unlocking took ages in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "55-64"
+  }
+ },
+ {
+  "id": "F0058",
+  "date": "2025-03-04",
+  "rating": 4,
+  "comment": "Please put a station at Eastport Marina. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "65+"
+  },
+  "requested_site": "Eastport Marina"
+ },
+ {
+  "id": "F0059",
+  "date": "2025-03-04",
+  "station": "HC09",
+  "rating": 3,
+  "comment": "E-bike battery was nearly flat.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0060",
+  "date": "2025-03-05",
+  "station": "HC08",
+  "rating": 3,
+  "comment": "No bikes at Student Village at 8am, again.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0061",
+  "date": "2025-03-06",
+  "rating": 5,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0062",
+  "date": "2025-03-06",
+  "station": "HC15",
+  "rating": 2,
+  "comment": "No bikes at Southgate Mall at 8am, again.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0063",
+  "date": "2025-03-07",
+  "station": "HC15",
+  "rating": 4,
+  "comment": "E-bike battery was nearly flat.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0064",
+  "date": "2025-03-09",
+  "rating": 5,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "65+"
+  }
+ },
+ {
+  "id": "F0065",
+  "date": "2025-03-10",
+  "rating": 5,
+  "comment": "We need bikes at Central Bus Interchange!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0066",
+  "date": "2025-03-11",
+  "station": "HC10",
+  "rating": 5,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0067",
+  "date": "2025-03-11",
+  "station": "HC17",
+  "rating": 5,
+  "comment": "E-bikes make the hill to Hillcrest easy!",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0068",
+  "date": "2025-03-12",
+  "station": "HC09",
+  "rating": 2,
+  "comment": "No bikes at Northbank Station at 8am, again.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0069",
+  "date": "2025-03-14",
+  "rating": 2,
+  "comment": "App map showed bikes that weren't there.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0070",
+  "date": "2025-03-14",
+  "station": "HC13",
+  "rating": 4,
+  "comment": "Seat wouldn't stay up.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0071",
+  "date": "2025-03-16",
+  "station": "HC13",
+  "rating": 2,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0072",
+  "date": "2025-03-17",
+  "rating": 4,
+  "comment": "Would love a dock near Eastport Marina.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "55-64"
+  },
+  "requested_site": "Eastport Marina"
+ },
+ {
+  "id": "F0073",
+  "date": "2025-03-18",
+  "station": "HC14",
+  "rating": 3,
+  "comment": "Chain came off halfway.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0074",
+  "date": "2025-03-19",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "Full dock at Uni Main Gate at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "55-64"
+  }
+ },
+ {
+  "id": "F0075",
+  "date": "2025-03-20",
+  "station": "HC20",
+  "rating": 2,
+  "comment": "Flat tyre on the bike I got at Bay Road.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0076",
+  "date": "2025-03-20",
+  "station": "HC03",
+  "rating": 5,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0077",
+  "date": "2025-03-20",
+  "rating": 5,
+  "comment": "Any plans for Harbour City Hospital? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "55-64"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0078",
+  "date": "2025-03-22",
+  "station": "HC13",
+  "rating": 2,
+  "comment": "No bikes at Hillcrest Shops at 8am, again.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0079",
+  "date": "2025-03-25",
+  "rating": 5,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0080",
+  "date": "2025-03-25",
+  "rating": 1,
+  "comment": "App map showed bikes that weren't there.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0081",
+  "date": "2025-03-27",
+  "station": "HC18",
+  "rating": 3,
+  "comment": "Flat tyre on the bike I got at Art Gallery.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0082",
+  "date": "2025-03-28",
+  "station": "HC11",
+  "rating": 3,
+  "comment": "Full dock at Eastport Beach at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0083",
+  "date": "2025-03-29",
+  "rating": 4,
+  "comment": "Please put a station at Harbour City Hospital. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0084",
+  "date": "2025-03-30",
+  "rating": 5,
+  "comment": "Love it, so much easier than driving.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0085",
+  "date": "2025-03-30",
+  "rating": 3,
+  "comment": "We need bikes at Central Bus Interchange!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0086",
+  "date": "2025-03-31",
+  "rating": 4,
+  "comment": "We need bikes at Harbour City Hospital!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0087",
+  "date": "2025-04-01",
+  "station": "HC15",
+  "rating": 2,
+  "comment": "Southgate Mall was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0088",
+  "date": "2025-04-02",
+  "station": "HC03",
+  "rating": 4,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0089",
+  "date": "2025-04-03",
+  "rating": 3,
+  "comment": "The app logged me out mid-ride.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0090",
+  "date": "2025-04-04",
+  "rating": 5,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0091",
+  "date": "2025-04-06",
+  "rating": 4,
+  "comment": "Would love a dock near Harbour City Hospital.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0092",
+  "date": "2025-04-08",
+  "station": "HC01",
+  "rating": 2,
+  "comment": "Full dock at Harbour Wharf at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0093",
+  "date": "2025-04-08",
+  "station": "HC01",
+  "rating": 1,
+  "comment": "Harbour Wharf is always full on weekends.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "casual"
+  }
+ },
+ {
+  "id": "F0094",
+  "date": "2025-04-10",
+  "rating": 5,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0095",
+  "date": "2025-04-10",
+  "rating": 3,
+  "comment": "A station at Southgate Train Station would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0096",
+  "date": "2025-04-10",
+  "rating": 4,
+  "comment": "A station at Harbour City Hospital would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0097",
+  "date": "2025-04-13",
+  "station": "HC09",
+  "rating": 4,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0098",
+  "date": "2025-04-16",
+  "rating": 4,
+  "comment": "We need bikes at Harbour City Hospital!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0099",
+  "date": "2025-04-16",
+  "rating": 5,
+  "comment": "Would love a dock near Northbank High School.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  },
+  "requested_site": "Northbank High School"
+ },
+ {
+  "id": "F0100",
+  "date": "2025-04-19",
+  "rating": 4,
+  "comment": "Any plans for Southgate Train Station? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "65+"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0101",
+  "date": "2025-04-21",
+  "rating": 5,
+  "comment": "Please put a station at Harbour City Hospital. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0102",
+  "date": "2025-04-21",
+  "rating": 5,
+  "comment": "Would love a dock near Harbour City Hospital.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0103",
+  "date": "2025-04-29",
+  "station": "HC04",
+  "rating": 4,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0104",
+  "date": "2025-05-02",
+  "rating": 5,
+  "comment": "Love it, so much easier than driving.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "55-64"
+  }
+ },
+ {
+  "id": "F0105",
+  "date": "2025-05-02",
+  "rating": 5,
+  "comment": "E-bikes make the hill to Hillcrest easy!",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual"
+  }
+ },
+ {
+  "id": "F0106",
+  "date": "2025-05-04",
+  "station": "HC16",
+  "rating": 3,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0107",
+  "date": "2025-05-04",
+  "station": "HC06",
+  "rating": 1,
+  "comment": "Full dock at Uni Main Gate at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  }
+ },
+ {
+  "id": "F0108",
+  "date": "2025-05-04",
+  "station": "HC01",
+  "rating": 3,
+  "comment": "Harbour Wharf is always full on weekends.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0109",
+  "date": "2025-05-05",
+  "station": "HC02",
+  "rating": 4,
+  "comment": "E-bike battery was nearly flat.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0110",
+  "date": "2025-05-06",
+  "station": "HC10",
+  "rating": 2,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0111",
+  "date": "2025-05-09",
+  "station": "HC19",
+  "rating": 2,
+  "comment": "Seat wouldn't stay up.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0112",
+  "date": "2025-05-09",
+  "station": "HC07",
+  "rating": 4,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0113",
+  "date": "2025-05-09",
+  "station": "HC08",
+  "rating": 3,
+  "comment": "No bikes at Student Village at 8am, again.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0114",
+  "date": "2025-05-11",
+  "rating": 1,
+  "comment": "App map showed bikes that weren't there.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0115",
+  "date": "2025-05-13",
+  "station": "HC06",
+  "rating": 1,
+  "comment": "Uni Main Gate was full again, had to ride to another station to drop the bike.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0116",
+  "date": "2025-05-14",
+  "rating": 5,
+  "comment": "Any plans for Southgate Train Station? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0117",
+  "date": "2025-05-17",
+  "rating": 4,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0118",
+  "date": "2025-05-21",
+  "rating": 1,
+  "comment": "Unlocking took ages in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0119",
+  "date": "2025-05-21",
+  "rating": 3,
+  "comment": "Unlocking took ages in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0120",
+  "date": "2025-05-23",
+  "rating": 5,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0121",
+  "date": "2025-05-23",
+  "rating": 4,
+  "comment": "We need bikes at Westside Industrial Estate!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "55-64"
+  },
+  "requested_site": "Westside Industrial Estate"
+ },
+ {
+  "id": "F0122",
+  "date": "2025-05-29",
+  "rating": 4,
+  "comment": "Please put a station at Central Bus Interchange. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0123",
+  "date": "2025-05-30",
+  "rating": 4,
+  "comment": "Please put a station at Uni Sports Centre. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member"
+  },
+  "requested_site": "Uni Sports Centre"
+ },
+ {
+  "id": "F0124",
+  "date": "2025-06-01",
+  "rating": 4,
+  "comment": "Love it, so much easier than driving.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0125",
+  "date": "2025-06-01",
+  "rating": 5,
+  "comment": "E-bikes make the hill to Hillcrest easy!",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0126",
+  "date": "2025-06-02",
+  "station": "HC09",
+  "rating": 1,
+  "comment": "Couldn't dock at Northbank Station, every spot taken. Added 10 minutes to my trip.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "55-64"
+  }
+ },
+ {
+  "id": "F0127",
+  "date": "2025-06-07",
+  "station": "HC01",
+  "rating": 2,
+  "comment": "Harbour Wharf was full again, had to ride to another station to drop the bike.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0128",
+  "date": "2025-06-07",
+  "rating": 5,
+  "comment": "E-bikes make the hill to Hillcrest easy!",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0129",
+  "date": "2025-06-07",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "No bikes at Uni Main Gate at 8am, again.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0130",
+  "date": "2025-06-10",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "Couldn't dock at Uni Main Gate, every spot taken. Added 10 minutes to my trip.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "casual"
+  }
+ },
+ {
+  "id": "F0131",
+  "date": "2025-06-11",
+  "station": "HC04",
+  "rating": 3,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0132",
+  "date": "2025-06-11",
+  "rating": 4,
+  "comment": "Please put a station at Westside Industrial Estate. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  },
+  "requested_site": "Westside Industrial Estate"
+ },
+ {
+  "id": "F0133",
+  "date": "2025-06-12",
+  "station": "HC10",
+  "rating": 5,
+  "comment": "E-bikes make the hill to Hillcrest easy!",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0134",
+  "date": "2025-06-17",
+  "station": "HC02",
+  "rating": 3,
+  "comment": "E-bike battery was nearly flat.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  }
+ },
+ {
+  "id": "F0135",
+  "date": "2025-06-18",
+  "station": "HC09",
+  "rating": 1,
+  "comment": "Northbank Station was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0136",
+  "date": "2025-06-19",
+  "rating": 4,
+  "comment": "We need bikes at Uni Sports Centre!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "55-64"
+  },
+  "requested_site": "Uni Sports Centre"
+ },
+ {
+  "id": "F0137",
+  "date": "2025-06-19",
+  "station": "HC13",
+  "rating": 3,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual"
+  }
+ },
+ {
+  "id": "F0138",
+  "date": "2025-06-19",
+  "station": "HC05",
+  "rating": 4,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual"
+  }
+ },
+ {
+  "id": "F0139",
+  "date": "2025-06-22",
+  "station": "HC08",
+  "rating": 2,
+  "comment": "Chain came off halfway.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0140",
+  "date": "2025-06-25",
+  "rating": 4,
+  "comment": "We need bikes at Uni Sports Centre!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  },
+  "requested_site": "Uni Sports Centre"
+ },
+ {
+  "id": "F0141",
+  "date": "2025-06-28",
+  "station": "HC07",
+  "rating": 2,
+  "comment": "E-bike battery was nearly flat.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0142",
+  "date": "2025-06-28",
+  "station": "HC12",
+  "rating": 4,
+  "comment": "Ride along the harbour was beautiful.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0143",
+  "date": "2025-06-30",
+  "rating": 3,
+  "comment": "Payment failed twice in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0144",
+  "date": "2025-07-01",
+  "station": "HC09",
+  "rating": 2,
+  "comment": "Northbank Station is always full on weekends.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0145",
+  "date": "2025-07-04",
+  "station": "HC19",
+  "rating": 5,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0146",
+  "date": "2025-07-05",
+  "station": "HC12",
+  "rating": 4,
+  "comment": "E-bike battery was nearly flat.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0147",
+  "date": "2025-07-07",
+  "rating": 5,
+  "comment": "A station at Harbour City Hospital would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0148",
+  "date": "2025-07-09",
+  "station": "HC05",
+  "rating": 3,
+  "comment": "Chain came off halfway.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0149",
+  "date": "2025-07-10",
+  "station": "HC13",
+  "rating": 1,
+  "comment": "Hillcrest Shops was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0150",
+  "date": "2025-07-10",
+  "station": "HC01",
+  "rating": 3,
+  "comment": "Couldn't dock at Harbour Wharf, every spot taken. Added 10 minutes to my trip.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0151",
+  "date": "2025-07-10",
+  "station": "HC09",
+  "rating": 2,
+  "comment": "No bikes at Northbank Station at 8am, again.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0152",
+  "date": "2025-07-11",
+  "rating": 5,
+  "comment": "Please put a station at Southgate Train Station. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0153",
+  "date": "2025-07-12",
+  "station": "HC09",
+  "rating": 3,
+  "comment": "Northbank Station was full again, had to ride to another station to drop the bike.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0154",
+  "date": "2025-07-13",
+  "station": "HC08",
+  "rating": 2,
+  "comment": "Student Village was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0155",
+  "date": "2025-07-15",
+  "rating": 2,
+  "comment": "The app logged me out mid-ride.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0156",
+  "date": "2025-07-16",
+  "rating": 4,
+  "comment": "Please put a station at Harbour City Hospital. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "55-64"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0157",
+  "date": "2025-07-18",
+  "station": "HC11",
+  "rating": 3,
+  "comment": "Flat tyre on the bike I got at Eastport Beach.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0158",
+  "date": "2025-07-19",
+  "rating": 1,
+  "comment": "The app logged me out mid-ride.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0159",
+  "date": "2025-07-26",
+  "station": "HC06",
+  "rating": 1,
+  "comment": "Full dock at Uni Main Gate at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0160",
+  "date": "2025-07-26",
+  "station": "HC01",
+  "rating": 3,
+  "comment": "E-bike battery was nearly flat.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0161",
+  "date": "2025-07-27",
+  "rating": 4,
+  "comment": "A station at Northbank High School would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "requested_site": "Northbank High School"
+ },
+ {
+  "id": "F0162",
+  "date": "2025-07-27",
+  "station": "HC17",
+  "rating": 5,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0163",
+  "date": "2025-07-31",
+  "station": "HC19",
+  "rating": 3,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0164",
+  "date": "2025-08-04",
+  "station": "HC02",
+  "rating": 4,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0165",
+  "date": "2025-08-04",
+  "rating": 5,
+  "comment": "A station at Lighthouse Lookout would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  },
+  "requested_site": "Lighthouse Lookout"
+ },
+ {
+  "id": "F0166",
+  "date": "2025-08-05",
+  "station": "HC04",
+  "rating": 2,
+  "comment": "Chain came off halfway.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0167",
+  "date": "2025-08-05",
+  "rating": 4,
+  "comment": "Would love a dock near Eastport Marina.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  },
+  "requested_site": "Eastport Marina"
+ },
+ {
+  "id": "F0168",
+  "date": "2025-08-05",
+  "station": "HC09",
+  "rating": 1,
+  "comment": "No bikes at Northbank Station at 8am, again.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0169",
+  "date": "2025-08-05",
+  "rating": 5,
+  "comment": "A station at Lighthouse Lookout would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  },
+  "requested_site": "Lighthouse Lookout"
+ },
+ {
+  "id": "F0170",
+  "date": "2025-08-06",
+  "rating": 5,
+  "comment": "Would love a dock near Westside Industrial Estate.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual"
+  },
+  "requested_site": "Westside Industrial Estate"
+ },
+ {
+  "id": "F0171",
+  "date": "2025-08-07",
+  "rating": 2,
+  "comment": "Unlocking took ages in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "65+"
+  }
+ },
+ {
+  "id": "F0172",
+  "date": "2025-08-12",
+  "station": "HC17",
+  "rating": 2,
+  "comment": "E-bike battery was nearly flat.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0173",
+  "date": "2025-08-14",
+  "rating": 5,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0174",
+  "date": "2025-08-16",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "Full dock at Uni Main Gate at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0175",
+  "date": "2025-08-17",
+  "station": "HC07",
+  "rating": 3,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0176",
+  "date": "2025-08-17",
+  "rating": 1,
+  "comment": "App map showed bikes that weren't there.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0177",
+  "date": "2025-08-18",
+  "rating": 3,
+  "comment": "Would love a dock near Uni Sports Centre.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member"
+  },
+  "requested_site": "Uni Sports Centre"
+ },
+ {
+  "id": "F0178",
+  "date": "2025-08-19",
+  "rating": 1,
+  "comment": "Unlocking took ages in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0179",
+  "date": "2025-08-19",
+  "rating": 5,
+  "comment": "Ride along the harbour was beautiful.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0180",
+  "date": "2025-08-20",
+  "station": "HC06",
+  "rating": 3,
+  "comment": "Uni Main Gate was full again, had to ride to another station to drop the bike.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0181",
+  "date": "2025-08-23",
+  "rating": 4,
+  "comment": "Any plans for Southgate Train Station? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0182",
+  "date": "2025-08-23",
+  "rating": 3,
+  "comment": "Any plans for Eastport Marina? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "requested_site": "Eastport Marina"
+ },
+ {
+  "id": "F0183",
+  "date": "2025-08-24",
+  "station": "HC01",
+  "rating": 2,
+  "comment": "Couldn't dock at Harbour Wharf, every spot taken. Added 10 minutes to my trip.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0184",
+  "date": "2025-08-24",
+  "rating": 4,
+  "comment": "A station at Southgate Train Station would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0185",
+  "date": "2025-08-24",
+  "station": "HC01",
+  "rating": 5,
+  "comment": "Love it, so much easier than driving.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0186",
+  "date": "2025-08-25",
+  "rating": 3,
+  "comment": "Any plans for Harbour City Hospital? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0187",
+  "date": "2025-08-26",
+  "station": "HC09",
+  "rating": 4,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0188",
+  "date": "2025-08-27",
+  "station": "HC06",
+  "rating": 5,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0189",
+  "date": "2025-08-27",
+  "station": "HC09",
+  "rating": 5,
+  "comment": "Love it, so much easier than driving.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0190",
+  "date": "2025-08-28",
+  "station": "HC01",
+  "rating": 2,
+  "comment": "Couldn't dock at Harbour Wharf, every spot taken. Added 10 minutes to my trip.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0191",
+  "date": "2025-08-29",
+  "rating": 5,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0192",
+  "date": "2025-08-29",
+  "station": "HC08",
+  "rating": 2,
+  "comment": "Empty station at Student Village. Had to walk.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0193",
+  "date": "2025-08-30",
+  "station": "HC11",
+  "rating": 4,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "55-64"
+  }
+ },
+ {
+  "id": "F0194",
+  "date": "2025-08-30",
+  "station": "HC10",
+  "rating": 4,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0195",
+  "date": "2025-08-30",
+  "rating": 4,
+  "comment": "Any plans for Central Bus Interchange? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0196",
+  "date": "2025-08-31",
+  "station": "HC01",
+  "rating": 2,
+  "comment": "Harbour Wharf was full again, had to ride to another station to drop the bike.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0197",
+  "date": "2025-09-02",
+  "rating": 5,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0198",
+  "date": "2025-09-03",
+  "rating": 5,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0199",
+  "date": "2025-09-04",
+  "station": "HC11",
+  "rating": 5,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  }
+ },
+ {
+  "id": "F0200",
+  "date": "2025-09-04",
+  "station": "HC20",
+  "rating": 5,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "55-64"
+  }
+ },
+ {
+  "id": "F0201",
+  "date": "2025-09-05",
+  "station": "HC01",
+  "rating": 4,
+  "comment": "Flat tyre on the bike I got at Harbour Wharf.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0202",
+  "date": "2025-09-05",
+  "rating": 4,
+  "comment": "Would love a dock near Central Bus Interchange.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0203",
+  "date": "2025-09-07",
+  "rating": 4,
+  "comment": "We need bikes at Eastport Marina!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  },
+  "requested_site": "Eastport Marina"
+ },
+ {
+  "id": "F0204",
+  "date": "2025-09-09",
+  "station": "HC18",
+  "rating": 3,
+  "comment": "Seat wouldn't stay up.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0205",
+  "date": "2025-09-10",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "Couldn't dock at Uni Main Gate, every spot taken. Added 10 minutes to my trip.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0206",
+  "date": "2025-09-10",
+  "rating": 5,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0207",
+  "date": "2025-09-10",
+  "rating": 1,
+  "comment": "Unlocking took ages in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0208",
+  "date": "2025-09-12",
+  "station": "HC08",
+  "rating": 4,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "55-64"
+  }
+ },
+ {
+  "id": "F0209",
+  "date": "2025-09-13",
+  "station": "HC06",
+  "rating": 1,
+  "comment": "Uni Main Gate was full again, had to ride to another station to drop the bike.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0210",
+  "date": "2025-09-13",
+  "rating": 4,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0211",
+  "date": "2025-09-13",
+  "station": "HC12",
+  "rating": 4,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0212",
+  "date": "2025-09-13",
+  "station": "HC01",
+  "rating": 1,
+  "comment": "Couldn't dock at Harbour Wharf, every spot taken. Added 10 minutes to my trip.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0213",
+  "date": "2025-09-16",
+  "station": "HC01",
+  "rating": 2,
+  "comment": "Harbour Wharf is always full on weekends.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0214",
+  "date": "2025-09-17",
+  "station": "HC09",
+  "rating": 1,
+  "comment": "Full dock at Northbank Station at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0215",
+  "date": "2025-09-19",
+  "rating": 5,
+  "comment": "Would love a dock near Central Bus Interchange.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0216",
+  "date": "2025-09-20",
+  "station": "HC12",
+  "rating": 2,
+  "comment": "Flat tyre on the bike I got at Surf Club.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0217",
+  "date": "2025-09-21",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "Uni Main Gate is always full on weekends.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0218",
+  "date": "2025-09-24",
+  "rating": 4,
+  "comment": "Please put a station at Central Bus Interchange. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0219",
+  "date": "2025-09-24",
+  "station": "HC02",
+  "rating": 4,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "55-64"
+  }
+ },
+ {
+  "id": "F0220",
+  "date": "2025-09-25",
+  "rating": 3,
+  "comment": "App map showed bikes that weren't there.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0221",
+  "date": "2025-09-26",
+  "rating": 5,
+  "comment": "A station at Northbank High School would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  },
+  "requested_site": "Northbank High School"
+ },
+ {
+  "id": "F0222",
+  "date": "2025-09-27",
+  "rating": 3,
+  "comment": "Would love a dock near Northbank High School.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "55-64"
+  },
+  "requested_site": "Northbank High School"
+ },
+ {
+  "id": "F0223",
+  "date": "2025-09-28",
+  "rating": 4,
+  "comment": "We need bikes at Eastport Marina!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Eastport Marina"
+ },
+ {
+  "id": "F0224",
+  "date": "2025-09-29",
+  "rating": 4,
+  "comment": "We need bikes at Southgate Train Station!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0225",
+  "date": "2025-09-30",
+  "rating": 4,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0226",
+  "date": "2025-10-01",
+  "rating": 5,
+  "comment": "We need bikes at Lighthouse Lookout!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "55-64"
+  },
+  "requested_site": "Lighthouse Lookout"
+ },
+ {
+  "id": "F0227",
+  "date": "2025-10-01",
+  "station": "HC09",
+  "rating": 2,
+  "comment": "Full dock at Northbank Station at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0228",
+  "date": "2025-10-01",
+  "station": "HC11",
+  "rating": 1,
+  "comment": "Couldn't dock at Eastport Beach, every spot taken. Added 10 minutes to my trip.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0229",
+  "date": "2025-10-03",
+  "station": "HC01",
+  "rating": 2,
+  "comment": "Full dock at Harbour Wharf at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0230",
+  "date": "2025-10-03",
+  "rating": 4,
+  "comment": "A station at Southgate Train Station would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0231",
+  "date": "2025-10-05",
+  "station": "HC01",
+  "rating": 1,
+  "comment": "Full dock at Harbour Wharf at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "casual"
+  }
+ },
+ {
+  "id": "F0232",
+  "date": "2025-10-07",
+  "station": "HC01",
+  "rating": 2,
+  "comment": "Harbour Wharf is always full on weekends.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0233",
+  "date": "2025-10-07",
+  "rating": 3,
+  "comment": "Any plans for Central Bus Interchange? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0234",
+  "date": "2025-10-07",
+  "station": "HC03",
+  "rating": 3,
+  "comment": "Full dock at Town Hall at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  }
+ },
+ {
+  "id": "F0235",
+  "date": "2025-10-08",
+  "rating": 4,
+  "comment": "A station at Harbour City Hospital would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0236",
+  "date": "2025-10-09",
+  "rating": 4,
+  "comment": "Please put a station at Central Bus Interchange. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0237",
+  "date": "2025-10-09",
+  "station": "HC08",
+  "rating": 1,
+  "comment": "Student Village was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0238",
+  "date": "2025-10-10",
+  "rating": 5,
+  "comment": "Any plans for Lighthouse Lookout? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  },
+  "requested_site": "Lighthouse Lookout"
+ },
+ {
+  "id": "F0239",
+  "date": "2025-10-13",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "Empty station at Uni Main Gate. Had to walk.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0240",
+  "date": "2025-10-13",
+  "station": "HC09",
+  "rating": 2,
+  "comment": "Northbank Station was full again, had to ride to another station to drop the bike.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0241",
+  "date": "2025-10-14",
+  "rating": 4,
+  "comment": "Any plans for Southgate Train Station? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0242",
+  "date": "2025-10-16",
+  "rating": 3,
+  "comment": "A station at Harbour City Hospital would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0243",
+  "date": "2025-10-19",
+  "station": "HC01",
+  "rating": 3,
+  "comment": "Harbour Wharf was full again, had to ride to another station to drop the bike.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0244",
+  "date": "2025-10-20",
+  "rating": 3,
+  "comment": "App map showed bikes that weren't there.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "casual"
+  }
+ },
+ {
+  "id": "F0245",
+  "date": "2025-10-22",
+  "station": "HC13",
+  "rating": 2,
+  "comment": "Chain came off halfway.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0246",
+  "date": "2025-10-25",
+  "rating": 5,
+  "comment": "Ride along the harbour was beautiful.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0247",
+  "date": "2025-10-26",
+  "station": "HC06",
+  "rating": 1,
+  "comment": "Full dock at Uni Main Gate at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0248",
+  "date": "2025-10-26",
+  "station": "HC16",
+  "rating": 5,
+  "comment": "E-bikes make the hill to Hillcrest easy!",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "55-64"
+  }
+ },
+ {
+  "id": "F0249",
+  "date": "2025-10-27",
+  "rating": 3,
+  "comment": "The app logged me out mid-ride.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0250",
+  "date": "2025-10-30",
+  "rating": 1,
+  "comment": "Payment failed twice in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0251",
+  "date": "2025-10-31",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "Couldn't dock at Uni Main Gate, every spot taken. Added 10 minutes to my trip.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0252",
+  "date": "2025-11-03",
+  "station": "HC08",
+  "rating": 2,
+  "comment": "No bikes at Student Village at 8am, again.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0253",
+  "date": "2025-11-05",
+  "rating": 1,
+  "comment": "App map showed bikes that weren't there.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0254",
+  "date": "2025-11-05",
+  "station": "HC18",
+  "rating": 3,
+  "comment": "Art Gallery was full again, had to ride to another station to drop the bike.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0255",
+  "date": "2025-11-06",
+  "station": "HC08",
+  "rating": 3,
+  "comment": "Student Village was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0256",
+  "date": "2025-11-07",
+  "rating": 5,
+  "comment": "Love it, so much easier than driving.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0257",
+  "date": "2025-11-07",
+  "station": "HC06",
+  "rating": 2,
+  "comment": "Uni Main Gate was full again, had to ride to another station to drop the bike.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0258",
+  "date": "2025-11-10",
+  "station": "HC15",
+  "rating": 2,
+  "comment": "Empty station at Southgate Mall. Had to walk.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0259",
+  "date": "2025-11-10",
+  "station": "HC13",
+  "rating": 2,
+  "comment": "Empty station at Hillcrest Shops. Had to walk.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ },
+ {
+  "id": "F0260",
+  "date": "2025-11-10",
+  "rating": 5,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0261",
+  "date": "2025-11-10",
+  "rating": 3,
+  "comment": "Would love a dock near Central Bus Interchange.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0262",
+  "date": "2025-11-11",
+  "station": "HC06",
+  "rating": 1,
+  "comment": "Uni Main Gate was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0263",
+  "date": "2025-11-12",
+  "station": "HC01",
+  "rating": 3,
+  "comment": "Harbour Wharf is always full on weekends.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0264",
+  "date": "2025-11-13",
+  "rating": 4,
+  "comment": "A station at Central Bus Interchange would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  },
+  "requested_site": "Central Bus Interchange"
+ },
+ {
+  "id": "F0265",
+  "date": "2025-11-13",
+  "station": "HC18",
+  "rating": 2,
+  "comment": "Couldn't dock at Art Gallery, every spot taken. Added 10 minutes to my trip.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0266",
+  "date": "2025-11-14",
+  "rating": 5,
+  "comment": "Would love a dock near Uni Sports Centre.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "requested_site": "Uni Sports Centre"
+ },
+ {
+  "id": "F0267",
+  "date": "2025-11-14",
+  "station": "HC03",
+  "rating": 5,
+  "comment": "Great way to get to work.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0268",
+  "date": "2025-11-14",
+  "rating": 4,
+  "comment": "We need bikes at Harbour City Hospital!",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0269",
+  "date": "2025-11-16",
+  "station": "HC01",
+  "rating": 3,
+  "comment": "Harbour Wharf was full again, had to ride to another station to drop the bike.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0270",
+  "date": "2025-11-18",
+  "rating": 5,
+  "comment": "A station at Southgate Train Station would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0271",
+  "date": "2025-11-19",
+  "rating": 4,
+  "comment": "Best thing the council has done.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0272",
+  "date": "2025-11-20",
+  "rating": 4,
+  "comment": "Please put a station at Harbour City Hospital. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0273",
+  "date": "2025-11-20",
+  "rating": 5,
+  "comment": "E-bikes make the hill to Hillcrest easy!",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0274",
+  "date": "2025-11-21",
+  "station": "HC08",
+  "rating": 1,
+  "comment": "Student Village was empty when I needed a bike for work.",
+  "tags": [
+   "no bikes"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0275",
+  "date": "2025-11-22",
+  "station": "HC14",
+  "rating": 4,
+  "comment": "E-bike battery was nearly flat.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0276",
+  "date": "2025-11-23",
+  "rating": 1,
+  "comment": "Payment failed twice in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0277",
+  "date": "2025-11-23",
+  "station": "HC01",
+  "rating": 1,
+  "comment": "Full dock at Harbour Wharf at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member"
+  }
+ },
+ {
+  "id": "F0278",
+  "date": "2025-11-24",
+  "rating": 3,
+  "comment": "Any plans for Harbour City Hospital? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0279",
+  "date": "2025-11-25",
+  "rating": 3,
+  "comment": "Would love a dock near Uni Sports Centre.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  },
+  "requested_site": "Uni Sports Centre"
+ },
+ {
+  "id": "F0280",
+  "date": "2025-11-30",
+  "rating": 5,
+  "comment": "Would love a dock near Harbour City Hospital.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0281",
+  "date": "2025-12-01",
+  "rating": 4,
+  "comment": "Would love a dock near Northbank High School.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  },
+  "requested_site": "Northbank High School"
+ },
+ {
+  "id": "F0282",
+  "date": "2025-12-01",
+  "station": "HC11",
+  "rating": 2,
+  "comment": "Eastport Beach is always full on weekends.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0283",
+  "date": "2025-12-02",
+  "rating": 2,
+  "comment": "App map showed bikes that weren't there.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "65+"
+  }
+ },
+ {
+  "id": "F0284",
+  "date": "2025-12-04",
+  "station": "HC18",
+  "rating": 3,
+  "comment": "Flat tyre on the bike I got at Art Gallery.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "45-54"
+  }
+ },
+ {
+  "id": "F0285",
+  "date": "2025-12-07",
+  "rating": 4,
+  "comment": "Please put a station at Harbour City Hospital. I'd ride every day if there was one.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0286",
+  "date": "2025-12-08",
+  "rating": 1,
+  "comment": "App map showed bikes that weren't there.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0287",
+  "date": "2025-12-09",
+  "station": "HC19",
+  "rating": 3,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0288",
+  "date": "2025-12-10",
+  "station": "HC20",
+  "rating": 5,
+  "comment": "E-bikes make the hill to Hillcrest easy!",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0289",
+  "date": "2025-12-10",
+  "rating": 4,
+  "comment": "Would love a dock near Harbour City Hospital.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0290",
+  "date": "2025-12-15",
+  "station": "HC19",
+  "rating": 2,
+  "comment": "Chain came off halfway.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0291",
+  "date": "2025-12-17",
+  "rating": 4,
+  "comment": "A station at Southgate Train Station would be great, lots of people there would use it.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "45-54"
+  },
+  "requested_site": "Southgate Train Station"
+ },
+ {
+  "id": "F0292",
+  "date": "2025-12-17",
+  "rating": 5,
+  "comment": "Cheap, quick and fun.",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "16-24"
+  }
+ },
+ {
+  "id": "F0293",
+  "date": "2025-12-18",
+  "rating": 5,
+  "comment": "Any plans for Harbour City Hospital? Nearest dock is too far to walk.",
+  "tags": [
+   "new station"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "25-34"
+  },
+  "requested_site": "Harbour City Hospital"
+ },
+ {
+  "id": "F0294",
+  "date": "2025-12-19",
+  "station": "HC17",
+  "rating": 2,
+  "comment": "Flat tyre on the bike I got at Tech Quarter.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0295",
+  "date": "2025-12-23",
+  "station": "HC02",
+  "rating": 3,
+  "comment": "Brakes on my bike were squeaky.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0296",
+  "date": "2025-12-25",
+  "rating": 4,
+  "comment": "E-bikes make the hill to Hillcrest easy!",
+  "tags": [
+   "praise"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0297",
+  "date": "2025-12-27",
+  "station": "HC01",
+  "rating": 4,
+  "comment": "Seat wouldn't stay up.",
+  "tags": [
+   "bike fault"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "35-44"
+  }
+ },
+ {
+  "id": "F0298",
+  "date": "2025-12-28",
+  "rating": 3,
+  "comment": "Unlocking took ages in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "65+"
+  }
+ },
+ {
+  "id": "F0299",
+  "date": "2025-12-29",
+  "station": "HC01",
+  "rating": 2,
+  "comment": "Full dock at Harbour Wharf at 5pm. Please add more docks.",
+  "tags": [
+   "dock full"
+  ],
+  "rider": {
+   "type": "member",
+   "age_group": "25-34"
+  }
+ },
+ {
+  "id": "F0300",
+  "date": "2025-12-30",
+  "rating": 2,
+  "comment": "Unlocking took ages in the app.",
+  "tags": [
+   "app"
+  ],
+  "rider": {
+   "type": "casual",
+   "age_group": "35-44"
+  },
+  "reply": {
+   "by": "Harbour City Bike Share",
+   "text": "Sorry about that, we've passed this on to the team."
+  }
+ }
+]

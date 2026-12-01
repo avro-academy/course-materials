@@ -1,0 +1,34 @@
+<h2>The bike share asks for your help</h2>
+<p>Harbour City Bike Share wants to share its trip data with the council and with a university research team. Before it does, it's asked you to check: could anyone be identified, and what should be removed?</p>
+<p>Open <a href="{{colab:2}}" rel="noopener noreferrer">the Module 2 notebook in Colab</a>. The first cell loads all three files and counts trips per member, the five most frequent riders first:</p>
+{{cell:2.2a}}
+<p>Member M1297 took 421 trips in a year: more than one every day. Nobody's name is in the file. But let's see what M1297's trips say about them.</p>
+<h2>One member, no name</h2>
+{{cell:2.2b}}
+<p><code>trips[trips["member_id"] == "M1297"]</code> keeps only the rows where the member ID matches: you'll learn this <strong>filtering</strong> properly in Module 5. The two most common start stations are HC08 and HC14, and the most common hours are 7am, 4pm and 5pm. Which stations are those?</p>
+{{cell:2.2c}}
+<p>Put it together: this person rides from Student Village around 7am and back from Hillcrest Pool around 4 or 5pm, almost every weekday. They most likely live near Student Village and work near Hillcrest Pool. Anyone who knows the area could narrow that down to a handful of people. Add a date when they didn't ride, and you know when they were away from home.</p>
+<blockquote><strong>The lesson:</strong> an ID with no name is not anonymous. A pattern of places and times is a fingerprint.</blockquote>
+<h2>Making a safer copy</h2>
+<p>For the council's question (where should new stations go?), nobody needs to know which trips belong to the same person, or the exact minute each trip ended. So we drop the member ID and the end time, and keep only the date of each trip:</p>
+{{cell:2.2d}}
+<p><code>drop(columns=[...])</code> removes columns. <code>str[:10]</code> keeps the first 10 characters of the start time, which is the date. Each row can still show a short trip between two stations, so this isn't perfectly safe. For the council you'd go further and share <strong>summaries</strong>: trips per station per month, for example.</p>
+<h2>What should a bike share collect?</h2>
+<p>A useful way to decide is to write down, for each column, why it's needed and how it could be misused.</p>
+<table>
+<thead><tr><th>Column</th><th>Needed for</th><th>Risk</th><th>Decision for sharing</th></tr></thead>
+<tbody>
+<tr><td>Start and end station</td><td>Planning stations, fixing full docks</td><td>Shows where someone goes</td><td>Keep</td></tr>
+<tr><td>Exact start and end time</td><td>Charging, rush-hour planning</td><td>With a member ID, shows someone's daily routine</td><td>Round to the hour, or the day</td></tr>
+<tr><td>Member ID</td><td>Billing, counting regular riders</td><td>Links all of one person's trips</td><td>Remove</td></tr>
+<tr><td>Rider type, bike type, distance</td><td>Understanding who rides and how</td><td>Low on its own</td><td>Keep</td></tr>
+<tr><td>Age group (in the feedback)</td><td>Checking the scheme serves everyone</td><td>Small groups can identify people</td><td>Keep, but don't publish groups smaller than about 10</td></tr>
+</tbody>
+</table>
+<p>Things the scheme should never collect for this purpose: names on the trip file, live GPS tracks of each ride, phone contacts. If a column isn't needed to answer a question you actually have, leave it out.</p>
+<h3>Try it</h3>
+<ol>
+<li>How many members took more than 50 trips in the year? Use <code>(trips["member_id"].value_counts() > 50).sum()</code>. Each one has a routine someone could read.</li>
+<li>Pick member M1310 and repeat the two steps above. Can you work out their likely home and work stations?</li>
+<li>Write two sentences to the bike share explaining what they should remove before sharing the data, and why.</li>
+</ol>

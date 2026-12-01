@@ -1,0 +1,42 @@
+<h2>A chart can be right and still mislead</h2>
+<p>Every number on a chart can be correct while the picture tells a different story. Sometimes that's deliberate, but usually it's an accident. Either way, the reader walks away believing something that isn't true.</p>
+<h2>The cut-off axis</h2>
+<p><em>Question: are weekends busier than weekdays?</em></p>
+{{cell:6.5a|Two bar charts of the same numbers: on the left the axis starts at 14 and the weekend bar looks more than twice as tall as the weekday bar; on the right the axis starts at 0 and the bars look almost the same}}
+<p>Same numbers: 14.9 trips on an average weekday, 16.2 on an average weekend day. That's about 9% more. On the left, the axis starts at 14, so the weekend bar looks more than twice as tall. On the right, it starts at 0 and you see the truth: a small difference.</p>
+<p><code>plt.subplots(1, 2)</code> makes two charts side by side, called <code>left</code> and <code>right</code>, and <code>ax=</code> tells pandas which one to draw on. <code>set_ylim(14, 17.5)</code> is the line that misleads.</p>
+<p>The rule: <strong>bar charts start at zero</strong>, because we judge bars by their length. Line charts can zoom in, because we read them by their slope, but make the axis numbers clear.</p>
+<h2>Other ways charts mislead</h2>
+<table>
+<thead><tr><th>Trap</th><th>What happens</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Cherry-picked dates</td><td>Show only July to December and riding "grew 60%"</td><td>Show the whole period, or compare the same months</td></tr>
+<tr><td>Totals that ignore size</td><td>A big suburb has more trips just because it has more stations</td><td>Compare rates: trips per station, per dock, per person</td></tr>
+<tr><td>3D and decoration</td><td>Tilted 3D pies make front slices look bigger</td><td>Flat charts, no shadows</td></tr>
+<tr><td>Rainbow colours</td><td>Every bar a different colour, so nothing stands out</td><td>Grey for most, one colour for what matters</td></tr>
+<tr><td>No labels or units</td><td>Is it trips, dollars or percent? Per day or per year?</td><td>Label both axes, with units</td></tr>
+</tbody>
+</table>
+<h2>Making a chart that explains itself</h2>
+<p>Here's the suburb chart from 6.1, made to make one point:</p>
+{{cell:6.5b|Horizontal bar chart of trips by suburb: all bars grey except Southgate in orange, each bar labelled with its number, Southgate lowest at 365}}
+<ul>
+<li><strong>The title states the finding.</strong></li>
+<li><strong>One colour for what matters</strong>, grey for the rest. The list of colours picks orange only for Southgate.</li>
+<li><strong>Numbers on the bars</strong> with <code>plt.text</code>, so nobody has to read them off the axis. <code>plt.xlim</code> leaves room for the labels.</li>
+</ul>
+<p>And an honest caveat to say beside it: Southgate has only two stations. Trips per station would be a fairer comparison, and you'll make it in the practice project.</p>
+<h2>A checklist before you share any chart</h2>
+<ol>
+<li>Does the title say what the chart shows?</li>
+<li>Are both axes labelled, with units?</li>
+<li>Do the bars start at zero?</li>
+<li>Is the time period fair, and stated?</li>
+<li>Does colour point at the one thing that matters?</li>
+<li>Would someone who only sees this chart come away with the right idea?</li>
+</ol>
+<h3>Try it</h3>
+<ol>
+<li>Take any chart you made in this module and run it through the checklist. Fix what fails.</li>
+<li>Make a chart of trips <strong>per station</strong> for each suburb (trips divided by the number of stations). Does Southgate still come last?</li>
+</ol>

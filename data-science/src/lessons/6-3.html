@@ -1,0 +1,27 @@
+<h2>Parts of a whole</h2>
+<p>Some questions are about shares: what fraction of trips are on e-bikes? What share of weekend riders are casual? The answers add up to 100%, and the chart should show that.</p>
+<h2>Pie charts: fine for two or three slices</h2>
+<p><em>Question: how many trips are on e-bikes?</em></p>
+{{cell:6.3a|Pie chart: classic bikes 65% of trips, electric 35%}}
+<p><code>autopct="%1.0f%%"</code> writes each slice's percentage on it, to 0 decimal places. With two slices, a pie works: anyone can see "about a third".</p>
+<p>Now try a pie with too many slices. <em>Question: which station starts the most trips?</em></p>
+{{cell:6.3b|A pie chart of trips by start station with 20 thin slices in repeating colours and crowded labels: impossible to compare}}
+<p>Twenty thin slices, colours that repeat, labels piled on each other. People are bad at comparing angles, so even with perfect labels you couldn't tell which slice is bigger. The same data as a sorted bar chart (lesson 6.1) answers the question instantly.</p>
+<blockquote><strong>Rule of thumb:</strong> a pie chart only when there are two or three parts and the point is "this is about half" or "this is a small share". Otherwise, use bars.</blockquote>
+<h2>Stacked bars: comparing shares between groups</h2>
+<p><em>Question: who rides on weekdays and who rides at weekends?</em></p>
+{{cell:6.3c|Two stacked horizontal bars that each add up to 100%: on weekdays about two thirds of trips are by members, at weekends about 60% are by casual riders}}
+<p>Step by step:</p>
+<ul>
+<li><code>dt.dayofweek</code> numbers the days 0 (Monday) to 6 (Sunday), so <code>&gt;= 5</code> means weekend</li>
+<li><code>pd.crosstab</code> counts trips for every combination of weekend and rider type. <code>normalize="index"</code> turns each row into shares, and <code>* 100</code> makes them percentages</li>
+<li><code>stacked=True</code> piles the parts into one bar per group</li>
+</ul>
+<p>On weekdays 66% of trips are by members; at weekends 61% are by casual riders. Two pies could show this too, but side-by-side bars of the same length make the change much easier to see.</p>
+<h2>Shares can hide the totals</h2>
+<p>A share chart doesn't show how big each group is. "61% casual at weekends" doesn't say whether there are more weekend trips or fewer. When the size matters, show the counts as well, or say them in the title or text.</p>
+<h3>Try it</h3>
+<ol>
+<li>Make a stacked bar of the classic and electric share for each suburb. Hint: <code>pd.crosstab(trips["suburb"], trips["bike_type"], normalize="index")</code>.</li>
+<li>Do hilly Hillcrest riders use more e-bikes? Is the difference big enough to matter?</li>
+</ol>

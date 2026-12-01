@@ -1,0 +1,39 @@
+<h2>Meet Harbour City Bike Share</h2>
+<p>Harbour City Bike Share has 20 stations in seven suburbs. Riders unlock a bike at one station and dock it at another. <strong>Members</strong> pay a yearly fee; <strong>casual</strong> riders pay per trip. About a third of the bikes are electric.</p>
+<p>The council has given you one year of data (2025) and a question: <em>where should the next three stations go, and is the scheme worth growing?</em> Harbour City and all its data are made up for this course, but they behave like the real thing, including the mistakes.</p>
+<table>
+<thead><tr><th>File</th><th>What's in it</th><th>Used in</th></tr></thead>
+<tbody>
+<tr><td><code>trips.csv</code></td><td>Every hire in 2025: about 5,600 rows</td><td>Every module</td></tr>
+<tr><td><code>stations.csv</code></td><td>The 20 stations: name, suburb, docks, location</td><td>Every module</td></tr>
+<tr><td><code>weather.csv</code></td><td>Each day's top temperature and rain</td><td>Modules 3, 6, 7</td></tr>
+<tr><td><code>feedback.json</code></td><td>300 rider comments and ratings</td><td>Modules 4, 7, 8</td></tr>
+<tr><td><code>candidate_sites.csv</code></td><td>Eight places the council could put a new station</td><td>Modules 7, 8</td></tr>
+<tr><td><code>trips_clean.csv</code></td><td>The trips after you clean them in Module 5</td><td>Modules 6, 7, 8</td></tr>
+</tbody>
+</table>
+<h2>Open your first notebook</h2>
+<p>A <strong>notebook</strong> is a page that mixes notes and code. You run the code one block (a <strong>cell</strong>) at a time and the result appears underneath. Data scientists use notebooks because you can see each step and its result together.</p>
+<ol>
+<li>Open <a href="{{colab:1}}" rel="noopener noreferrer">the Module 1 notebook in Google Colab</a> and sign in with a Google account.</li>
+<li>Click <strong>Copy to Drive</strong> at the top, so your changes are saved in your own Google Drive.</li>
+<li>Click in the first grey code cell and press <strong>Shift + Enter</strong> to run it. The first run takes a few seconds while Colab starts.</li>
+</ol>
+<p>Each module has its own notebook, linked in its lessons. There's an answers notebook for each one too, in the starter files download attached to this lesson. The starter files also include all the data, if you'd rather work without an internet connection.</p>
+<h2>Load the trips</h2>
+<p>We use <strong>pandas</strong>, the most popular Python library for tables of data. The first cell loads it, along with <code>matplotlib</code> for charts, then reads the trips file straight from the web:</p>
+{{cell:1.3a}}
+<p>A <strong>DataFrame</strong> is pandas' word for a table. <code>head()</code> shows the first five rows. The bold numbers on the left (0 to 4) are the <strong>index</strong>: pandas' own row numbers. Already you can read a trip: trip T100001 left Science Park (HC07) at 5:48 on New Year's Day and finished at Botanic Gardens (HC19) 29 minutes later. <code>NaN</code> means "nothing here": casual riders have no member ID.</p>
+<h2>How big, and what kinds?</h2>
+{{cell:1.3b}}
+<p>5,601 rows and 10 columns. Now the kind of data in each column:</p>
+{{cell:1.3c}}
+<p><code>float64</code> means numbers with decimals. <code>object</code> usually means text. Look at <code>start_time</code>: pandas has read it as text, not as a date. That matters later. Lesson 1.2's kinds of data show up here: <code>distance_km</code> is quantitative, <code>rider_type</code> and <code>bike_type</code> are categorical, and the times are dates stored as text for now.</p>
+{{cell:1.3d}}
+<p>The <code>start_station</code> column in the trips holds a <code>station_id</code> from this table. That link between two tables is the idea behind databases, in Module 4.</p>
+<h3>Try it</h3>
+<ol>
+<li>Load <code>weather.csv</code> into a variable called <code>weather</code>, then show its first five rows and its shape. How many days does it cover?</li>
+<li>Count the stations in each suburb with <code>stations["suburb"].value_counts()</code>. Which suburb has the most?</li>
+<li>Run <code>trips.tail()</code>. What does it show, and what date is the last trip?</li>
+</ol>

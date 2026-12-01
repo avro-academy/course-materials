@@ -1,0 +1,8 @@
+[
+ {"q":"What makes a question a good data science question?","exp":"If knowing the answer wouldn't change what anyone does, the question needs work.","o":[["Knowing the answer would change a decision someone makes",1],["It needs a lot of data to answer",0],["It can only be answered with machine learning",0],["Nobody has asked it before",0]]},
+ {"q":"Which of these is categorical data?","exp":"Rider type puts trips into groups. The others are amounts you can measure.","o":[["Rider type: member or casual",1],["Trip distance in km",0],["Rain in mm",0],["Number of docks at a station",0]]},
+ {"q":"A station ID like HC07 or a postcode like 2500 is best treated as…","exp":"They look like codes or numbers but they're labels. Averaging postcodes means nothing.","o":[["A label (categorical), even if it contains digits",1],["A quantity you can average",0],["A date",0],["Unstructured data",0]]},
+ {"q":"Rider comments where each one has different optional fields are…","exp":"They have labels but no fixed shape, like JSON documents.","o":[["Semi-structured data",1],["Structured data",0],["Unstructured data",0],["Ordinal data",0]]},
+ {"q":"In pandas, what does trips.shape return for the raw trips file?","exp":"shape gives (rows, columns).","o":[["(5601, 10): rows, then columns",1],["The first five rows",0],["The type of each column",0],["(10, 5601): columns, then rows",0]]},
+ {"q":"Why did the trips file show start_time with the type object?","exp":"pandas reads dates as text unless you tell it otherwise. Module 5 converts them.","o":[["pandas read the times as text, not as dates",1],["The times are wrong",0],["object means a date in pandas",0],["The column is empty",0]]}
+]
