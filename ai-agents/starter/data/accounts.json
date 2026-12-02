@@ -1,0 +1,15 @@
+{
+  "families": [
+    {"family": "Kowalski", "parent": "Anna Kowalski", "students": ["Leo (Year 8)"],
+     "invoices": [
+       {"number": "BT-1042", "term": "Term 4 2026", "amount": 450, "paid": 450, "due": "2026-10-04"},
+       {"number": "BT-1107", "term": "Term 1 2027", "amount": 450, "paid": 0, "due": "2027-01-25"}]},
+    {"family": "Osei", "parent": "Kwame Osei", "students": ["Ama (Year 10)", "Kofi (Year 7)"],
+     "invoices": [
+       {"number": "BT-1051", "term": "Term 4 2026", "amount": 810, "paid": 810, "due": "2026-10-04"},
+       {"number": "BT-1112", "term": "Term 1 2027", "amount": 810, "paid": 400, "due": "2027-01-25"}]},
+    {"family": "Tran", "parent": "Linh Tran", "students": ["Mia (Year 5)"],
+     "invoices": [
+       {"number": "BT-1063", "term": "Term 4 2026", "amount": 850, "paid": 850, "due": "2026-10-04"}]}
+  ]
+}

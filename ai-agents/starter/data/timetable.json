@@ -1,0 +1,18 @@
+{
+  "term": "Term 1 2027",
+  "sessions": [
+    {"id": "M1", "subject": "maths", "years": "3-6", "day": "monday", "time": "4:00 pm", "tutor": "Tom Becker", "places": 4, "taken": 4},
+    {"id": "M2", "subject": "maths", "years": "7-8", "day": "monday", "time": "5:30 pm", "tutor": "Priya Nair", "places": 4, "taken": 4},
+    {"id": "M3", "subject": "maths", "years": "7-8", "day": "wednesday", "time": "4:00 pm", "tutor": "Tom Becker", "places": 4, "taken": 2},
+    {"id": "M4", "subject": "maths", "years": "9-10", "day": "wednesday", "time": "5:30 pm", "tutor": "Priya Nair", "places": 4, "taken": 3},
+    {"id": "M5", "subject": "maths", "years": "11-12", "day": "thursday", "time": "6:00 pm", "tutor": "Priya Nair", "places": 4, "taken": 4},
+    {"id": "M6", "subject": "maths", "years": "7-8", "day": "saturday", "time": "9:30 am", "tutor": "Tom Becker", "places": 4, "taken": 3},
+    {"id": "E1", "subject": "english", "years": "3-6", "day": "tuesday", "time": "4:00 pm", "tutor": "Grace Liu", "places": 4, "taken": 1},
+    {"id": "E2", "subject": "english", "years": "7-8", "day": "tuesday", "time": "5:30 pm", "tutor": "Samir Haddad", "places": 4, "taken": 4},
+    {"id": "E3", "subject": "english", "years": "9-10", "day": "thursday", "time": "4:30 pm", "tutor": "Grace Liu", "places": 4, "taken": 2},
+    {"id": "E4", "subject": "english", "years": "11-12", "day": "saturday", "time": "11:00 am", "tutor": "Samir Haddad", "places": 4, "taken": 3},
+    {"id": "S1", "subject": "science", "years": "7-8", "day": "wednesday", "time": "4:00 pm", "tutor": "Ben Okafor", "places": 4, "taken": 3},
+    {"id": "S2", "subject": "science", "years": "9-10", "day": "monday", "time": "6:00 pm", "tutor": "Ben Okafor", "places": 4, "taken": 0},
+    {"id": "S3", "subject": "science", "years": "11-12", "day": "saturday", "time": "10:00 am", "tutor": "Ben Okafor", "places": 4, "taken": 4}
+  ]
+}
