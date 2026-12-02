@@ -1,0 +1,44 @@
+<h2>Memory that goes stale</h2>
+<p>Memory makes an agent more helpful, and it also gives it a new way to be wrong for a long time. A week after Lesson 6.2, Anna writes again:</p>
+{{run:6-memory-3}}
+<p>Then she asks for a session:</p>
+{{run:6-memory-4}}
+<p>The recommendation is fine this time, but look at <code>state/memory.json</code> at the end:</p>
+<pre><code>{
+ "kowalski": [
+  "Leo is in Year 8 and can only come on Saturdays because of soccer.",
+  "Leo does better with a calm tutor.",
+  "Leo can now attend weekday sessions",
+  "Leo prefers weekday sessions"
+ ]
+}</code></pre>
+<p>Two problems. The old Saturday fact is still there, now <strong>contradicting</strong> the new one, so which one wins depends on the model's mood. And "Leo prefers weekday sessions" is something Anna <strong>never said</strong>: the agent wrote down its own guess, and from now on it will be treated as fact.</p>
+<h2>Four ways context goes wrong</h2>
+<p>Microsoft's course names four common failures. Each one happens to memory, and to long conversations too:</p>
+<table>
+<thead><tr><th>Failure</th><th>What happens</th><th>At Brightside</th></tr></thead>
+<tbody>
+<tr><td><strong>Poisoning</strong></td><td>A wrong fact gets in and is trusted from then on</td><td>"Leo prefers weekday sessions", invented by the agent</td></tr>
+<tr><td><strong>Clash</strong></td><td>Two pieces of context disagree</td><td>"Only Saturdays" and "weekdays are fine" both remembered</td></tr>
+<tr><td><strong>Distraction</strong></td><td>So much context that the model loses the question</td><td>Pasting all 500 policy pages into every call (Lesson 6.1)</td></tr>
+<tr><td><strong>Confusion</strong></td><td>Too many tools or details that don't matter, so it picks the wrong one</td><td>Fifteen tools on one agent (Lesson 5.1)</td></tr>
+</tbody>
+</table>
+<h2>Let the agent forget</h2>
+<p><code>module-6/memory_v2.py</code> numbers the facts, adds a <code>forget_fact(family, number)</code> tool, and adds one rule: <em>"Only save what the parent actually said. If it replaces a fact above, remove the old one with forget_fact first."</em> Starting again from the two facts of Lesson 6.2:</p>
+{{run:6-memory-v2a}}
+{{run:6-memory-v2b}}
+<p>Better: the Saturday fact was removed, not contradicted. But it also took "Leo is in Year 8" with it, because both were saved as <em>one</em> fact. (It still searched Year 8, but that was a lucky guess: nothing left in its context said Leo's year.) And in the second conversation it called Tom Becker "a calm tutor": nothing in Brightside's data says that. It stretched a memory into a claim about a real person.</p>
+<h2>Rules for memory people can trust</h2>
+<ul>
+<li><strong>One fact per entry</strong>, so forgetting one doesn't lose another. Check in code: refuse a fact with "and" joining two ideas, or ask the model to split it.</li>
+<li><strong>Only what the person said.</strong> Store their words, not the agent's conclusions. Better still, save who said it and when.</li>
+<li><strong>Let people see and fix memory.</strong> A parent should be able to ask "What do you remember about us?" and have anything wrong removed. In many places, privacy law says they must be able to.</li>
+<li><strong>Don't let memory turn into claims about others.</strong> "Leo does better with a calm tutor" is Anna's fact about Leo. It says nothing about Tom.</li>
+</ul>
+<h3>Try it</h3>
+<ol>
+<li>Run the four <code>memory_v2.py</code> conversations yourself (delete <code>state</code> first, and start with the Lesson 6.2 message). Is your <code>memory.json</code> the same as ours?</li>
+<li>Add a <code>list_memories()</code> tool so a parent can ask what's remembered. Test it with "What do you know about us?"</li>
+<li>Change <code>brightside.remember()</code> to save the date with each fact, like <code>"2027-02-03: Leo is in Year 8"</code>. How would dates help the agent with a clash?</li>
+</ol>

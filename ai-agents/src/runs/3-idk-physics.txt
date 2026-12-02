@@ -1,0 +1,13 @@
+$ python module-3/quote_agent.py "Can my son do HSC Physics with you?"
+  step 1: search_notes({'query': 'HSC intensive or physics'})
+    -> [prices.md]
+# Prices and payment
+
+| Lesson type | Length | Price |
+| --- | --- | --- |
+| Small group (up to 4 students) | 60 minutes | $45 per lesson |
+| One...
+
+Brightside Tutoring does not currently offer physics as a subject. While we provide HSC Biology and Chemistry for Year 12 students, there is no availability for HSC Physics. 
+
+For more information, you can contact us at 02) 9630 4471.

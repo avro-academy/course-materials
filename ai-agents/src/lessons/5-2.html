@@ -1,0 +1,40 @@
+<h2>Front Desk, Billing and a coordinator</h2>
+<p><code>module-5/team.py</code> has two specialists. Each is just a system prompt and a list of tools, run by the same <code>run_agent</code> loop:</p>
+<pre><code>AGENTS = {
+    "front_desk": {
+        "tools": [search_notes, find_sessions, quote_term],
+        "prompt": "You are Front Desk at Brightside Tutoring. You handle timetables, trials, prices for new "
+                  "enrolments, policies and dates. Use the tools; never guess. Answer in 2 or 3 sentences.",
+    },
+    "billing": {
+        "tools": [check_account, search_notes],
+        "prompt": "You are Billing at Brightside Tutoring. You handle a family's invoices, what they owe, payments "
+                  "and refunds. Use check_account for amounts and search_notes for the refund policy. "
+                  "Never share one family's account with another. Answer in 2 or 3 sentences.",
+    },
+}</code></pre>
+<p>Only Billing has <code>check_account</code>. Front Desk can't see invoices at all.</p>
+<p>The <strong>coordinator</strong> doesn't use tools. It splits the parent's message into separate requests and hands each to an agent, using structured output (Lesson 4.2) so the answer is always a list of hand-offs:</p>
+<pre><code>COORDINATOR = """You are the coordinator for Brightside Tutoring's assistants. Split the parent's message into
+separate requests and give each to one agent:
+- front_desk: timetables, free places, trial lessons, prices for new enrolments, policies, term dates
+- billing: the family's own invoices, money owed, payments, refunds
+- person: complaints, anything urgent, or anything neither agent can do
+Write each task so the agent can do it alone: include names, years and subjects. Reply in JSON."""</code></pre>
+<p>Note the third option, <code>person</code>. A good team always has a way to reach a human. Then the code runs each hand-off, and a final model call combines the answers into one reply. Every message is printed with who said it.</p>
+<h2>A message with three requests</h2>
+{{run:5-team}}
+<p>This is the pattern working well:</p>
+<ul>
+<li>The coordinator split one message into three hand-offs and sent each to the right place.</li>
+<li>Each task was rewritten to stand alone ("Check availability for Ama (Year 10) in maths on a Wednesday"), because the specialist never sees the parent's original message.</li>
+<li>Billing found $410 owing with the invoice number and due date. Front Desk found the Wednesday 5:30 pm session.</li>
+<li>The complaint went to a person, and the reply said so honestly: "will look into it", not a made-up apology or promise.</li>
+</ul>
+<p>Six model calls for one message, though, against two or three for a single agent. That's the price of the team.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-5/team.py</code> with "Can I get a refund if Ama stops after week 5? And when does Term 2 start?" Which agents does the coordinator use?</li>
+<li>Send a message that's only a complaint. Does it go straight to <code>person</code>?</li>
+<li>Add a third specialist, <code>tutors</code>, with a <code>search_notes</code> tool and a prompt about who teaches what. Add it to the coordinator's list and the <code>enum</code> in <code>SCHEMA</code>.</li>
+</ol>

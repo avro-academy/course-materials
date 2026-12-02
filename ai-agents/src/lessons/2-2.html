@@ -1,0 +1,36 @@
+<h2>The loop in four lines of English</h2>
+<ol>
+<li>Send the conversation and the tools to the model.</li>
+<li>If the reply has no tool calls, it's the answer. Stop.</li>
+<li>Otherwise run each tool the model asked for.</li>
+<li>Add the results to the conversation and go back to step 1.</li>
+</ol>
+<p>That loop is the heart of every agent, from Front Desk to the coding agents big companies sell. Frameworks hide it behind classes and settings (Lesson 8.3), but underneath, this is what runs.</p>
+<h2>Front Desk's first agent</h2>
+{{code:module-2/first_agent.py}}
+<p>Look at the four numbered comments: they're the four steps above. Two more lines matter:</p>
+<ul>
+<li><code>messages.append(message)</code> keeps the model's tool request in the conversation. The model has no memory between calls; the <code>messages</code> list <em>is</em> its memory. If you leave the request out, the tool result arrives with no question attached and the model gets confused.</li>
+<li><code>MAX_STEPS</code> stops a confused model from looping forever. The <code>else</code> on the <code>for</code> loop runs only if the loop finished without a <code>break</code>, which here means it never reached an answer.</li>
+</ul>
+<pre><code>python module-2/first_agent.py</code></pre>
+<p><strong>Result</strong>, with the same question that fooled the model in Lesson 1.3:</p>
+{{run:2-first}}
+<p>Two model calls. In the first, the model asked for <code>find_sessions</code> with maths and Year 8. Our code looked up the timetable (the model never saw the JSON file). In the second call the model read three sessions, picked the Wednesday one, and answered with the real time, tutor and number of places.</p>
+<p>Compare it with Lesson 1.3's "Yes, there's a 30-minute session". Same model, same question, but now the answer comes from Brightside's data.</p>
+<h2>A loop you can reuse</h2>
+<p>Every later module needs this same loop, so the starter files keep a tidier copy in <code>loop.py</code>. It's the loop above plus three small extras you'll use later:</p>
+<pre><code>def run_agent(messages, tools, model=MODEL, max_steps=8, before_tool=None, trace=None, quiet=False):
+    """Call the model, run any tools it asks for, and repeat until it answers (or hits max_steps)."""</code></pre>
+<ul>
+<li>If a tool raises an error, or the model asks for a tool that doesn't exist, the error goes back to the model as the result, so it can try again instead of crashing your program.</li>
+<li><code>before_tool</code> lets you check a tool call before it runs (Module 7).</li>
+<li><code>trace</code> records every step, with timings and token counts (Module 8).</li>
+</ul>
+<p>From now on, an agent is a system prompt, a list of tools and one line: <code>run_agent(messages, tools=[...])</code>.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-2/first_agent.py</code> and ask about Year 10 English. Check the answer against <code>data/timetable.json</code> (free places = <code>places</code> minus <code>taken</code>).</li>
+<li>Comment out <code>messages.append(message)</code> and run it again. What goes wrong? Put it back.</li>
+<li>Set <code>MAX_STEPS = 1</code>. What happens, and why?</li>
+</ol>

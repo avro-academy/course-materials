@@ -1,0 +1,27 @@
+<h2>One agent, too many jobs</h2>
+<p>Front Desk is about to take on billing: invoices, what families owe, refunds. You could just add a <code>check_account</code> tool and some billing rules to its prompt. That works for a while. But as an agent grows, three things go wrong:</p>
+<ul>
+<li><strong>Too many tools.</strong> Small models choose well between three or four tools, and badly between fifteen.</li>
+<li><strong>A crowded prompt.</strong> Timetable rules, pricing rules, privacy rules and refund rules all compete for attention, and some get ignored.</li>
+<li><strong>Different permissions.</strong> The agent that tells strangers about trial lessons shouldn't have access to every family's invoices.</li>
+</ul>
+<p>The fix is the same as in a real office: <strong>specialists</strong>. Each agent gets a short prompt, a few tools and only the access its job needs. Something then decides which specialist handles which request.</p>
+<h2>Common patterns</h2>
+<table>
+<thead><tr><th>Pattern</th><th>How it works</th><th>At Brightside</th></tr></thead>
+<tbody>
+<tr><td><strong>Hand-off</strong> (coordinator)</td><td>A coordinator reads each request and passes it to the right specialist, then puts the answers together</td><td>Booking questions to Front Desk, money questions to Billing, complaints to a person (Lesson 5.2)</td></tr>
+<tr><td><strong>Pipeline</strong></td><td>Agents work in a fixed order, each passing its output to the next</td><td>Draft an email, then a reviewer checks it (Lesson 4.3 was a two-agent pipeline)</td></tr>
+<tr><td><strong>Group chat</strong></td><td>Several agents see one shared conversation and take turns, with a manager choosing who speaks next</td><td>A planner, a timetable expert and a pricing expert work out next term's schedule together</td></tr>
+<tr><td><strong>Collaborative filtering</strong></td><td>Several agents each give an opinion from their own angle, and the results are combined</td><td>Three agents score a new subject idea on demand, cost and tutor availability</td></tr>
+</tbody>
+</table>
+<h2>What a team costs</h2>
+<p>Teams aren't free. Every hand-off is another model call (slower, and dearer with paid models), and every message between agents is another place for meaning to get lost. You'll see that happen in Lesson 5.3. Microsoft's course puts it well: you need <strong>visibility</strong> into what agents say to each other, or you can't tell which one went wrong.</p>
+<p>Start with one agent. Split it only when you hit one of the problems above, and split along clear lines: different data, different permissions, different skills.</p>
+<h3>Try it</h3>
+<ol>
+<li>List every kind of message a tutoring centre's inbox might get in a week (at least eight). Group them into two or three specialist agents.</li>
+<li>For each specialist, list its tools and the data it should <em>not</em> be able to see.</li>
+<li>Which messages should never go to an agent at all, but straight to a person?</li>
+</ol>

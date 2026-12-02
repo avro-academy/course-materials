@@ -1,0 +1,77 @@
+<style>body{font-size:7.9pt} pre{font-size:6.7pt;line-height:1.3} td{padding-top:1px;padding-bottom:1px} td code{white-space:normal;word-break:break-word}</style>
+<section><h2>The words</h2><table>
+<tr><td>Agent</td><td>A model + tools + a loop that keeps going until the job is done</td></tr>
+<tr><td>Tool</td><td>A function the model can ask your code to run</td></tr>
+<tr><td>Tool call</td><td>The model's request: a tool name + arguments. It never runs code itself</td></tr>
+<tr><td>Agentic RAG</td><td>Search is a tool: the agent picks what to search for, and searches again</td></tr>
+<tr><td>Plan, then act</td><td>The model writes all the steps first; your code checks and runs them</td></tr>
+<tr><td>Reflection</td><td>Draft, review against a checklist, rewrite, with a cap on rounds</td></tr>
+<tr><td>Hand-off</td><td>A coordinator passes each request to a specialist agent</td></tr>
+<tr><td>Context</td><td>Everything sent in one model call. Nothing else is known</td></tr>
+<tr><td>Prompt injection</td><td>Instructions hidden in text the agent reads</td></tr>
+<tr><td>Least privilege</td><td>Only the access the job needs</td></tr>
+<tr><td>MCP</td><td>A standard way to offer tools and data to any AI app</td></tr>
+<tr><td>A2A</td><td>A standard way for agents to work with other agents</td></tr>
+</table></section>
+<section class="coral"><h2>The agent loop</h2><pre>for step in range(MAX_STEPS):
+    r = ollama.chat(model=M,
+        messages=msgs, tools=TOOLS)
+    msg = r["message"]
+    msgs.append(msg)  # memory
+    if not msg.get("tool_calls"):
+        print(msg["content"])
+        break
+    for call in msg["tool_calls"]:
+        f = call["function"]
+        out = BY_NAME[f["name"]](
+            **f["arguments"])
+        msgs.append({"role": "tool",
+            "content": out,
+            "tool_name": f["name"]})
+else:
+    print("Out of steps")</pre></section>
+<section class="coral"><h2>A good tool</h2><pre>def find_sessions(subject: str,
+                  year: int) -> str:
+    """Find timetable sessions for a
+    subject and school year, with
+    free places.
+
+    Args:
+        subject: maths/english/science
+        year: school year, 3 to 12
+    """</pre>
+<p>Clear name · a description written <strong>for the model</strong> · typed arguments · short, filtered results · rules checked in code · helpful errors · as few tools as you can.</p></section>
+<section class="amber"><h2>Put it in code, not the prompt</h2><table>
+<tr><td>Sums and prices</td><td>A <code>quote_term</code>-style tool</td></tr>
+<tr><td>Business rules</td><td>The tool refuses (full class, wrong year)</td></tr>
+<tr><td>"Look it up first"</td><td>No tool ran? Send it back once</td></tr>
+<tr><td>Plan format</td><td>Check tools, arguments and types before running</td></tr>
+<tr><td>Counting words</td><td>Code. Models can't count</td></tr>
+<tr><td>Who's asking</td><td>From the sign-in, never the conversation</td></tr>
+<tr><td>Risky actions</td><td>A <code>before_tool</code> hook asks a person</td></tr>
+</table></section>
+<section><h2>Structured output</h2><pre>r = ollama.chat(model=M,
+    messages=msgs,
+    format=PLAN_SCHEMA)
+plan = json.loads(
+    r["message"]["content"])</pre>
+<p><code>PLAN_SCHEMA</code> is a JSON schema. It fixes the <strong>shape</strong>, not the meaning. Check values in code; replan at most twice; then stop and hand over.</p></section>
+<section><h2>Memory</h2><table>
+<tr><td>Short-term</td><td>The <code>messages</code> list for this conversation</td></tr>
+<tr><td>Long-term</td><td>Saved facts, loaded into the system prompt</td></tr>
+</table><p>One fact per entry · only what the person said · let people see and fix it · forget what's out of date. Context goes wrong by <strong>poisoning, clash, distraction, confusion</strong>.</p></section>
+<section class="amber"><h2>Safety checklist</h2><table>
+<tr><td>☐</td><td>Smallest set of tools, scoped to the signed-in person</td></tr>
+<tr><td>☐</td><td>Untrusted text (reviews, emails, web pages) kept out where you can</td></tr>
+<tr><td>☐</td><td>A person approves what's hard to undo</td></tr>
+<tr><td>☐</td><td>Step limit and a polite hand-over to a person</td></tr>
+<tr><td>☐</td><td>Replies checked before they're sent (prices, names)</td></tr>
+<tr><td>☐</td><td>Signed, chained receipts of every action</td></tr>
+<tr><td>☐</td><td>A test set run after every change</td></tr>
+</table></section>
+<section><h2>Testing</h2><p><strong>Offline</strong>: a fixed set of questions with known answers, scored before release. <strong>Online</strong>: traces, receipts and feedback from real use. Every real mistake becomes a new test. Track score, seconds and tokens. When a test fails, check the test too.</p></section>
+<section class="coral"><h2>Ollama</h2><table>
+<tr><td><code>ollama pull qwen3:4b-instruct</code></td><td>Good at tools</td></tr>
+<tr><td><code>ollama pull llama3.2</code></td><td>Smaller and faster</td></tr>
+<tr><td><code>MODEL=llama3.2 python ...</code></td><td>Switch model (course files)</td></tr>
+</table></section>

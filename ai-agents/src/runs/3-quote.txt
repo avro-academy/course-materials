@@ -1,0 +1,20 @@
+$ python module-3/quote_agent.py "My twins are in Year 8 and want small-group maths. What would a term cost for both, and which day has room for two?"
+  step 1: quote_term({'students': 2, 'lesson_type': 'small group'})
+    -> small group: $45 x 10 lessons x 2 children = $900, minus 10% for brothers and sisters = $810 for the term.
+  step 1: find_sessions({'subject': 'maths', 'year': 8})
+    -> M2: maths Years 7-8, Monday 5:30 pm with Priya Nair, 0 free places
+M3: maths Years 7-8, Wednesday 4:00 pm with Tom Becker, 2 free places
+M6: maths Years 7-8,...
+
+The cost for a 10-week term of small-group maths for both twins is $810, after a 10% discount for brothers and sisters.  
+
+For session availability:  
+- M3 (Wednesday 4:00 pm with Tom Becker) has 2 free places, which is suitable for your twins.  
+- M2 (Monday 5:30 pm with Priya Nair) has 0 free places.  
+- M6 (Saturday 9:30 am with Tom Becker) has 1 free place.  
+
+Thus, the best option with room for two is M3 on Wednesday at 4:00 pm.  
+
+Source:  
+- Price calculation: from quote_term tool for 2 students in small group maths.  
+- Session availability: from find_sessions tool for maths in Year 8.

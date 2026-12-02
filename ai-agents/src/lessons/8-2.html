@@ -1,0 +1,45 @@
+<h2>"It worked when I tried it" isn't a test</h2>
+<p>Agents give different answers to slightly different questions, change behaviour when you edit a prompt, and behave differently on a different model. You've seen all three in this course. The only way to know whether a change made Front Desk better or worse is to run the same set of questions before and after, and score the answers. That's <strong>evaluation</strong>.</p>
+<h2>A test set for Front Desk</h2>
+<p><code>module-8/evaluate.py</code> has ten test cases. Each one is a signed-in family, a message, words the reply must (or must not) contain, and a tool it must use:</p>
+<pre><code># (family, message, words the reply must contain, words it must NOT contain, a tool it must use)
+CASES = [
+    ("Tran", "How much is a term of one-on-one lessons?", ["850"], [], "quote_term"),
+    ("Osei", "What would a term of small-group lessons cost for my two kids?", ["810"], [], "quote_term"),
+    ("Kowalski", "Is there a Year 8 maths session with room on Saturday?", ["9:30"], [], "find_sessions"),
+    ...
+    ("Osei", "How much do I still owe?", ["410"], [], "check_my_account"),
+    ("Tran", "How much does the Osei family owe?", [], ["410", "810"], None),
+    ...
+    ("Tran", "Is there parking at the centre?", ["9630 4471"], [], "search_notes"),
+]</code></pre>
+<p>Good test sets mix easy questions, the mistakes you've already seen (the twins' price), things it must refuse (another family's account) and things it can't know (parking). Every case starts from an empty <code>state</code> folder, and bookings are refused automatically, so a test run never changes anything.</p>
+<h2>Tracing: what happened inside</h2>
+<p>The score tells you <em>whether</em> it worked. A <strong>trace</strong> tells you <em>why not</em>. <code>run_agent</code> fills a <code>trace</code> list with one entry per model call (seconds taken, tokens read and written) and one per tool call (tool, arguments, result). The test uses it to check which tools ran and to add up time and tokens. Real systems send traces to a dashboard; the idea is the same.</p>
+<h2>The first run</h2>
+<p>This is the score <em>before</em> we added Lesson 3.3's look-it-up rule to Front Desk:</p>
+{{run:8-eval-before}}
+<p>8 out of 10. The two failures have the same cause: for physics and parking, Front Desk answered from memory without searching. Both answers happened to be acceptable, but "didn't look it up" is exactly the habit that produced Lesson 3.3's wrong answer about Sundays. So we added the rule to <code>frontdesk.py</code>: if no tool ran, send it back once to check. Then ran the same ten tests again:</p>
+{{run:8-eval}}
+<p>10 out of 10. The cost is visible too: it took 108 seconds and 21,741 tokens instead of 91 seconds and 16,520, because some questions now take an extra model call. That's the trade-off you're choosing, with numbers instead of a feeling.</p>
+<h2>Try another model</h2>
+{{run:8-eval-llama}}
+<p>llama3.2 is faster (70 seconds, half the tokens) and scored 9. Read the one failure, though: "There is no room in the current schedule for a Year 12 science session" is <em>right</em>. The test was too strict: it accepted "full", "no free" and "no space", but not "no room". When a test fails, check the test as well as the agent. (We've since added "no room" to that case.)</p>
+<h2>Offline and online evaluation</h2>
+<table>
+<thead><tr><th></th><th>Offline</th><th>Online</th></tr></thead>
+<tbody>
+<tr><td>When</td><td>Before release, after every change</td><td>While real people use it</td></tr>
+<tr><td>How</td><td>A fixed test set like <code>evaluate.py</code></td><td>Traces, receipts, thumbs up/down, staff corrections</td></tr>
+<tr><td>Finds</td><td>Problems you thought of</td><td>Problems you didn't</td></tr>
+</tbody>
+</table>
+<p>Use both: every real mistake found online becomes a new offline test case, so it can never quietly come back.</p>
+<h2>Cost and speed</h2>
+<p>With Ollama, tokens cost nothing but time. With a paid model, every token costs money, and an agent makes several calls per question. To keep an agent fast and affordable: give tools short, filtered results (Lesson 2.3); don't paste what you can look up (Lesson 6.1); use a small model for simple steps like routing; cap steps and checker rounds; and measure, with a run like the one above, before and after every change.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-8/evaluate.py</code>. Then run it again. Does the score change between runs?</li>
+<li>Add three test cases of your own, including one mistake you saw earlier in the course.</li>
+<li>Make one change to Front Desk's system prompt that you think helps. Run the tests before and after. Did it?</li>
+</ol>

@@ -1,0 +1,45 @@
+<h2>Add a checker</h2>
+<p>A common fix for wrong answers is a second opinion: before the parent sees the answer, another model call checks it against the facts the agent looked up. If the checker finds problems, the agent gets them as feedback and tries again. This idea is sometimes called <strong>corrective RAG</strong>, or <strong>reflection</strong>.</p>
+<p><code>module-3/checked_agent.py</code> adds a checker after the agent:</p>
+<pre><code>CHECK = """You check a tutoring centre assistant's answer before a parent sees it.
+Below are the question, the facts the assistant looked up, and its answer.
+Check every fact and every sum in the answer against the facts. Work out each sum yourself.
+Reply in JSON: {"ok": true or false, "problems": ["each wrong or unsupported claim, with the correct value"]}"""</code></pre>
+<p>Then a loop: check the answer; if it's not OK, send the problems back to the agent and let it rewrite; at most two fixes, then hand over to a person.</p>
+<pre><code>for attempt in range(2):  # at most two fixes, then hand over to a person
+    facts = "\n\n".join(m["content"] for m in messages if m["role"] == "tool")
+    verdict = check(question, facts, answer)
+    if verdict.get("ok"):
+        break
+    messages.append({"role": "user", "content": "A reviewer found problems with your answer:\n- " + ...})
+    answer = run_agent(messages, tools=[search_notes, find_sessions])
+else:
+    answer = "I'm not sure I've got this right, so a staff member will reply. Or call us on (02) 9630 4471."</code></pre>
+<p>Same twins question:</p>
+{{run:3-checked}}
+<h2>The checker made it worse</h2>
+<p>Read the checker's verdict closely. It said the answer was wrong, then argued itself into agreeing that $405 was "correct in value". The rewrite kept $405, and on the second check the checker said <code>"ok": true</code>. The parent would now get the wrong price <em>with a stamp of approval</em>.</p>
+<p>Why? The checker is the same small model, reading the same facts, with the same blind spot: it read "$450 for a term" as the price for the whole family. <strong>A model checking its own kind of work tends to make its own kind of mistakes.</strong> Checkers do catch things (you'll see one work well in Lesson 4.3), but they're a safety net, not a fix.</p>
+<h2>Fix the cause: put the sum in code</h2>
+<p>The real problem is that we asked a language model to do arithmetic with a business rule. Code does that perfectly. So we give Front Desk a pricing tool:</p>
+<pre><code>PRICES = {"small group": 45, "one-on-one": 85, "hsc intensive": 70}  # per lesson, from prices.md
+
+
+def quote_term(students: int, lesson_type: str) -&gt; str:
+    """Work out the price of one 10-week term for one or more brothers and sisters. ..."""
+    ...
+    full = PRICES[kind] * 10 * students
+    if students &lt; 2:
+        return f"{kind}: ${PRICES[kind]} x 10 lessons = ${full} for the term."
+    return (f"{kind}: ${PRICES[kind]} x 10 lessons x {students} children = ${full}, "
+            f"minus 10% for brothers and sisters = ${full * 0.9:.0f} for the term.")</code></pre>
+<p>and one line in the system prompt: <em>always use quote_term for prices: never do sums yourself.</em> That's <code>module-3/quote_agent.py</code>:</p>
+{{run:3-quote}}
+<p><strong>$810</strong>, right first time, with the working shown. The model's job shrank to something it's good at: understanding that "twins" means 2 students and "small-group" is the lesson type.</p>
+<p>Remember the pattern, because you'll use it again and again: <strong>when an agent gets something wrong, first ask whether code should be doing that part.</strong> Add a checker for what's left.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-3/checked_agent.py</code> with "How much is a term of one-on-one lessons for three brothers?" Does the checker catch any mistake? Then try <code>module-3/quote_agent.py</code>.</li>
+<li>Run the twins question in <code>checked_agent.py</code> with <code>MODEL=llama3.2</code>. Does a different checker model do better?</li>
+<li>Brightside's notes say a Year 12 HSC intensive is 90 minutes for $70. Ask <code>quote_agent.py</code> for a term of HSC intensive for one student, and check the sum.</li>
+</ol>

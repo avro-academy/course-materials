@@ -1,0 +1,14 @@
+$ MODEL=llama3.2 python module-2/bad_tool.py "My daughter is in Year 11. Which maths and science sessions still have a free place?"
+  step 1: get_data({})
+    -> {
+  "term": "Term 1 2027",
+  "sessions": [
+    {"id": "M1", "subject": "maths", "years": "3-6", "day": "monday", "time": "4:00 pm", "tutor": "Tom Becker", "p...
+Based on the available data, the following maths and science sessions still have a free place for your daughter in Year 11:
+
+Maths:
+- M3: maths, years 7-8, Wednesday, 4:00 pm (2 places available)
+
+Science:
+- S2: science, years 9-10, Monday, 6:00 pm (4 places available)
+Tokens sent to the model: 1109

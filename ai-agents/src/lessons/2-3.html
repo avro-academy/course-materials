@@ -1,0 +1,44 @@
+<h2>The same question, two tools</h2>
+<p>A tool's design decides how well the model can use it. To see how much, here's a <em>badly</em> designed tool. It has a vague name, a vague description, and it dumps the whole timetable file on the model:</p>
+<pre><code>def get_data() -&gt; str:
+    """Gets data.
+
+    Returns:
+        The data
+    """
+    return DATA.read_text()  # the whole timetable, raw: the model has to work out free places itself</code></pre>
+<p>The good tool is <code>find_sessions</code> from Lesson 2.1. It takes a subject and year, filters the timetable in code, works out free places in code, and returns only the matching sessions in plain words.</p>
+<p>We asked both versions: <em>"My daughter is in Year 11. Which maths and science sessions still have a free place?"</em> The right answer: none. M5 (maths) and S3 (science) are both full.</p>
+<h3>qwen3:4b-instruct</h3>
+<p><strong>Bad tool:</strong></p>
+{{run:2-bad-qwen}}
+<p><strong>Good tool:</strong></p>
+{{run:2-good-qwen}}
+<p>qwen got the right answer both times. But with the bad tool it had to read all 13 sessions, subtract <code>taken</code> from <code>places</code> itself, and it listed sessions that aren't for Year 11 at all. It also read nearly twice as many tokens.</p>
+<h3>llama3.2</h3>
+<p><strong>Bad tool:</strong></p>
+{{run:2-bad-llama}}
+<p><strong>Good tool:</strong></p>
+{{run:2-good-llama}}
+<p>With the bad tool, the smaller model gave a <strong>wrong answer</strong>: it offered a Year 11 student sessions for Years 7 to 10, and missed that the only Year 11 sessions are full. With the good tool, it was right, using fewer than half the tokens.</p>
+<p>The lesson: <strong>every job you leave to the model is a job it can get wrong.</strong> Filtering, adding up and checking rules are things code does perfectly every time. Do them in the tool, and give the model only what it needs.</p>
+<h2>What makes a good tool</h2>
+<table>
+<thead><tr><th>Do</th><th>Instead of</th></tr></thead>
+<tbody>
+<tr><td>A clear name that says what it does: <code>find_sessions</code></td><td><code>get_data</code>, <code>helper</code>, <code>tool1</code></td></tr>
+<tr><td>A description that says when to use it, and what each argument means</td><td>"Gets data."</td></tr>
+<tr><td>Typed arguments the model can fill from the question: subject, year</td><td>No arguments, or one big "query" for everything</td></tr>
+<tr><td>Short results in plain words, already filtered</td><td>A whole file or database table</td></tr>
+<tr><td>Rules checked in code: no booking a full class, ever</td><td>"Please don't book full classes" in the prompt</td></tr>
+<tr><td>Helpful errors: "Not booked: session M5 is full."</td><td>A crash, or an empty string</td></tr>
+<tr><td>One tool per job, and as few tools as you can</td><td>Twenty overlapping tools the model has to choose between</td></tr>
+</tbody>
+</table>
+<p>Look at <code>tools.py</code> in the starter files. Every tool Front Desk will use follows these rules. Notice <code>book_trial</code>: the model chooses the session, but <code>brightside.add_booking()</code> checks it exists, has a free place and suits the student's year before saving anything.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run both: <code>python module-2/bad_tool.py</code> and <code>python module-2/good_tool.py</code>, with a question of your own. Compare the answers and the token counts.</li>
+<li>In <code>good_tool.py</code>, change the docstring of <code>find_sessions</code> in <code>tools.py</code> to just "Finds sessions." Run the Year 11 question again. Does it still pick the right arguments? Change it back.</li>
+<li>Write the docstring for a new tool, <code>list_tutors(subject)</code>, that returns the tutors for a subject. Don't write the code yet: just the description a model would need.</li>
+</ol>

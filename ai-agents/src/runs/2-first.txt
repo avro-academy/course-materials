@@ -1,0 +1,17 @@
+$ python module-2/first_agent.py "Is there a free place in Year 8 maths on Wednesday afternoon? My son Leo wants a trial."
+step 1: find_sessions({'subject': 'maths', 'year': 8})
+M2: maths Years 7-8, Monday 5:30 pm with Priya Nair, 0 free places
+M3: maths Years 7-8, Wednesday 4:00 pm with Tom Becker, 2 free places
+M6: maths Years 7-8, Saturday 9:30 am with Tom Becker, 1 free place
+
+
+Answer (after 2 model calls):
+Yes, there is a free place in Year 8 maths on Wednesday afternoon. 
+
+Session Details:
+- Day: Wednesday
+- Time: 4:00 pm
+- Instructor: Tom Becker
+- Free Places: 2
+
+Leo can join this session for the trial. Let me know if you need further details!

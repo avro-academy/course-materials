@@ -1,0 +1,8 @@
+$ python module-6/memory_agent.py Kowalski "Hi, Anna here. Just so you know, Leo is in Year 8, he can only come on Saturdays because of soccer, and he does better with a calm tutor."
+(Loaded 0 remembered facts)
+  step 1: remember_fact({'family': 'Kowalski', 'fact': 'Leo is in Year 8 and can only come on Saturdays because of soccer.'})
+    -> Remembered for Kowalski: Leo is in Year 8 and can only come on Saturdays because of soccer.
+  step 1: remember_fact({'family': 'Kowalski', 'fact': 'Leo does better with a calm tutor.'})
+    -> Remembered for Kowalski: Leo is in Year 8 and can only come on Saturdays because of soccer.; Leo does better with a calm tutor.
+
+Thank you, Anna. I've noted that Leo is in Year 8 and can only attend on Saturdays due to soccer. He also does best with a calm tutor. I'll make sure to keep this in mind for any future arrangements. Is there anything else you'd like to discuss about tutoring for Leo?

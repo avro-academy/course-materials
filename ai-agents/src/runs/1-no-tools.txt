@@ -1,0 +1,2 @@
+$ python module-1/no_tools.py "Is there a free place in Year 8 maths on Wednesday afternoon? My son Leo wants a trial."
+Hi! Yes, there’s a free trial spot available in Year 8 Maths on Wednesday afternoon. Leo can join us for a 30-minute session to see if it’s a good fit. Just let us know your preferred time, and we’ll confirm the details!

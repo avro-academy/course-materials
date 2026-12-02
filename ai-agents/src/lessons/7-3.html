@@ -1,0 +1,54 @@
+<h2>"Show me what your agent did"</h2>
+<p>A month after Front Desk goes live, a parent says: "Your assistant booked my son into the wrong class without asking." Priya needs to know exactly what happened: what the agent was asked, which tools it called, what came back, and whether a staff member approved it.</p>
+<p>A normal log file answers that, until someone asks: <em>how do we know nobody edited the log?</em> Anyone with access to the computer can change a line or delete one. For an agent that takes real actions, you want a record that <strong>shows</strong> it's been tampered with.</p>
+<h2>Signed, chained receipts</h2>
+<p><code>module-7/receipts.py</code> writes one <strong>receipt</strong> for every tool call: the tool, its arguments, the result, who approved it, and the time. Three techniques make the record trustworthy:</p>
+<ol>
+<li><strong>A hash.</strong> A hash function (SHA-256) turns any text into a 64-character fingerprint. Change one letter of the text and the fingerprint is completely different.</li>
+<li><strong>A chain.</strong> Each receipt includes the fingerprint of the receipt before it. Remove or change one, and the next receipt's link no longer matches.</li>
+<li><strong>A signature.</strong> Each fingerprint is signed with a secret key using HMAC. Someone who edits a receipt and recalculates its hash still can't make a valid signature without the key, which the agent never sees.</li>
+</ol>
+<pre><code>def add(tool, args, result, approved_by=None):
+    """Append one signed receipt for a tool call."""
+    receipts = _read()
+    body = {"n": len(receipts) + 1, "time": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "tool": tool, "args": args, "result": result, "approved_by": approved_by,
+            "prev": receipts[-1]["hash"] if receipts else "start"}
+    body["hash"] = hashlib.sha256(_canonical(body)).hexdigest()
+    body["sig"] = hmac.new(_key(), body["hash"].encode(), "sha256").hexdigest()
+    ...</code></pre>
+<p><code>_canonical()</code> writes the receipt as JSON with the keys always in the same order, so the same receipt always gives the same hash. Front Desk wraps every tool so each call is signed into the log as it happens (<code>with_receipt</code> in <code>frontdesk.py</code>).</p>
+<p>After the two booking runs in Lesson 7.2, the log has four receipts. Here's the second, Mia's booking:</p>
+<pre><code>{"n": 2, "time": "2026-12-02 20:13:34", "tool": "book_trial",
+ "args": {"student": "Mia", "year": 5, "session_id": "E1"},
+ "result": "Booked Mia (Year 5) into E1: english Years 3-6, Tuesday 4:00 pm with Grace Liu, 2 free places. Type: free trial.",
+ "approved_by": "staff: yes",
+ "prev": "2eb2f486175d8e96e9cffa5a28ebe6bfd5b984872e73fb72c9290476566d7bad",
+ "hash": "150635f12646b4bc7a67a6fe750c3d428831abfb6d11221a6e0099824ee1dcbc",
+ "sig": "6d84e68ea1c9384fd609d22f590c8de1c35da280f04de9afd56b89620e9dd5c1"}</code></pre>
+<h2>Check it, then try to cheat</h2>
+{{run:7-verify}}
+<p><code>module-7/tamper.py</code> plays the cheat: it changes Mia's session in receipt 2 from E1 to E3, and deletes receipt 3 completely. Then it checks again:</p>
+<pre><code>second = json.loads(lines[1])
+second["args"]["session_id"] = "E3"          # pretend Mia was booked into a different session
+lines[1] = json.dumps(second, ensure_ascii=False)
+del lines[2]                                  # and remove the third receipt completely</code></pre>
+{{run:7-tamper}}
+<p>Both changes are caught: receipt 2's contents no longer match its signed hash, and receipt 4's link points to a receipt that's gone.</p>
+<h2>What receipts prove, and what they don't</h2>
+<table>
+<thead><tr><th>Receipts prove</th><th>Receipts don't prove</th></tr></thead>
+<tbody>
+<tr><td>This tool call happened, with these arguments and this result</td><td>That the action was a good idea</td></tr>
+<tr><td>Who approved it</td><td>That the approver read it carefully</td></tr>
+<tr><td>The order things happened in</td><td>That nothing happened outside the agent's tools</td></tr>
+<tr><td>Nobody changed or removed a receipt since (if the key stayed secret)</td><td>Anything at all if the key leaks: guard it like a password</td></tr>
+</tbody>
+</table>
+<p>One step further: with HMAC, checking a receipt needs the same secret key that signs it. Production systems often use a <strong>public-key signature</strong> (such as Ed25519) instead, so an auditor can check receipts with a public key without being able to make new ones. The chain idea is exactly the same.</p>
+<h3>Try it</h3>
+<ol>
+<li>Delete <code>state</code>, run two Front Desk conversations (one with a booking), then run <code>python module-7/receipts.py</code>.</li>
+<li>Open <code>state/receipts.jsonl</code> in an editor, change one character in any result, save, and verify again.</li>
+<li>Delete only the <em>last</em> receipt and verify. Is it caught? Why not, and what could you store somewhere else to catch it? (Hint: the newest hash.)</li>
+</ol>

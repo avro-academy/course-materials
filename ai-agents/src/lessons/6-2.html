@@ -1,0 +1,32 @@
+<h2>Two kinds of memory</h2>
+<table>
+<thead><tr><th></th><th>Short-term memory</th><th>Long-term memory</th></tr></thead>
+<tbody>
+<tr><td>What it is</td><td>The <code>messages</code> list for this conversation</td><td>Facts saved to a file or database, loaded into later conversations</td></tr>
+<tr><td>Lasts</td><td>Until the program ends</td><td>Until someone deletes it</td></tr>
+<tr><td>Example</td><td>"She's in Year 10" said three messages ago</td><td>"Leo can only come on Saturdays" said last week</td></tr>
+</tbody>
+</table>
+<p>You've used short-term memory since Lesson 2.2. Long-term memory needs two pieces: a way to <strong>save</strong> a fact (a tool the agent calls) and a way to <strong>load</strong> facts into the next conversation (your code adds them to the system prompt).</p>
+<h2>Front Desk remembers families</h2>
+<p>The save tool stores one short fact per family in <code>state/memory.json</code>:</p>
+<pre><code>def remember_fact(family: str, fact: str) -&gt; str:
+    """Save a lasting fact about a family for next time, like a preferred day or a child's needs. ..."""
+    facts = brightside.remember(family, fact.strip())
+    return f"Remembered for {family}: " + "; ".join(facts)</code></pre>
+<p>And <code>module-6/memory_agent.py</code> loads them before each conversation:</p>
+{{code:module-6/memory_agent.py}}
+<p><strong>Conversation 1:</strong> Anna Kowalski tells Front Desk about her son.</p>
+{{run:6-memory-1}}
+<p><strong>Conversation 2</strong>, a separate run of the program, so nothing from the first is in <code>messages</code>:</p>
+{{run:6-memory-2}}
+<p>The program loaded two facts, the agent looked up Year 8 maths on its own (it knew Leo's year without being told again), and recommended the Saturday session because of the soccer. Anna didn't have to repeat herself, which is the whole point of memory.</p>
+<h2>What's worth remembering?</h2>
+<p>Most of a conversation isn't. Good long-term memories are facts that are <strong>lasting</strong> (a preferred day, not today's question), <strong>useful later</strong> (a child's year and needs), and <strong>said by the person</strong>, not guessed by the agent. Things like payment details and passwords should never go into an agent's memory at all.</p>
+<p>Bigger systems store memories in a database, search them like notes (memory as RAG, Module 3), and use dedicated memory tools. The idea stays the same: save carefully, load what's relevant, and let people see and correct what's stored, which is the subject of Lesson 6.3.</p>
+<h3>Try it</h3>
+<ol>
+<li>Delete the <code>state</code> folder, then run the two conversations above. Open <code>state/memory.json</code> and read what was saved.</li>
+<li>Start a conversation for the Tran family that mentions something that should <em>not</em> be remembered ("I'm a bit stressed today"). Does the agent save it?</li>
+<li>Change the system prompt to list three kinds of facts worth saving and two that never are. Test it again.</li>
+</ol>

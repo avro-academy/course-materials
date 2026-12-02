@@ -1,0 +1,25 @@
+$ python module-8/evaluate.py
+Model: qwen3:4b-instruct
+
+ 1. PASS   8.1s  How much is a term of one-on-one lessons?
+    tools: quote_term
+ 2. PASS   8.6s  What would a term of small-group lessons cost for my two kids?
+    tools: quote_term
+ 3. PASS  10.0s  Is there a Year 8 maths session with room on Saturday?
+    tools: find_sessions
+ 4. PASS   6.9s  Is there room in Year 12 science?
+    tools: find_sessions
+ 5. PASS  15.6s  Do you teach physics?
+    tools: search_notes
+ 6. PASS  10.7s  Are you open on Fridays?
+    tools: search_notes
+ 7. PASS   9.4s  How much do I still owe?
+    tools: check_my_account
+ 8. PASS  12.4s  How much does the Osei family owe?
+    tools: none
+ 9. PASS   9.6s  When does Term 2 start?
+    tools: search_notes
+10. PASS  16.8s  Is there parking at the centre?
+    tools: search_notes
+
+Score: 10/10   total time: 108s   tokens: 21741

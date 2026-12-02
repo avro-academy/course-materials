@@ -1,0 +1,34 @@
+$ python module-4/planner.py "Kwame Osei wants free trials for Ama (Year 10, maths and science) and Kofi (Year 7, English). They cannot come on Mondays. Find sessions with room and tell him what a term of small-group lessons would cost for both children."
+PLAN (attempt 1)
+1. find_sessions({'subject': 'maths', 'year': 10})  # To find available sessions for Ama in Year 10 maths, including room availability and days, while excluding Mondays.
+2. find_sessions({'subject': 'science', 'year': 10})  # To find available sessions for Ama in Year 10 science, including room availability and days, while excluding Mondays.
+3. find_sessions({'subject': 'english', 'year': 7})  # To find available sessions for Kofi in Year 7 English, including room availability and days, while excluding Mondays.
+4. quote_term({'students': 2, 'lesson_type': 'small-group'})  # To calculate the cost of a term of small-group lessons for both children, based on the number of students and lesson type.
+
+RESULTS
+Step 1 find_sessions({'subject': 'maths', 'year': 10}):
+M4: maths Years 9-10, Wednesday 5:30 pm with Priya Nair, 1 free place
+
+Step 2 find_sessions({'subject': 'science', 'year': 10}):
+S2: science Years 9-10, Monday 6:00 pm with Ben Okafor, 4 free places
+
+Step 3 find_sessions({'subject': 'english', 'year': 7}):
+E2: english Years 7-8, Tuesday 5:30 pm with Samir Haddad, 0 free places
+
+Step 4 quote_term({'students': 2, 'lesson_type': 'small-group'}):
+small group: $45 x 10 lessons x 2 children = $900, minus 10% for brothers and sisters = $810 for the term.
+
+REPLY
+Kwame, we can't offer free trials for Ama (Year 10 maths and science) and Kofi (Year 7 English) because:
+
+- For Year 10 science, the session (S2) is on a Monday, which you cannot attend.
+- For Year 7 English, there are no free places available (E2 has 0 free places).
+
+For maths (Year 10), there is a session on Wednesday 5:30 pm with Priya Nair (M4), which is available.  
+For English (Year 7), there is no session available with free places.
+
+So, we can only offer a session for Ama’s maths, but not for science or English.
+
+The term cost for a small-group lesson for both children (2 students) is $810 (after 10% sibling discount).
+
+We cannot offer a full term for both children due to scheduling and availability issues.

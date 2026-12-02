@@ -237,6 +237,13 @@
    "category": "Coding & software",
    "level": "beginner",
    "mark": "DS"
+  },
+  {
+   "id": 43,
+   "title": "AI Agents for Beginners: Build a Helper That Plans, Acts and Checks Its Work",
+   "category": "Coding & software",
+   "level": "beginner",
+   "mark": "Act"
   }
  ],
  "pathways": [

@@ -1,0 +1,33 @@
+<h2>RAG, then agentic RAG</h2>
+<p><strong>RAG</strong> (retrieval-augmented generation) means: search your own documents for the parts that match a question, paste them into the prompt, and ask the model to answer from them. It's how you get a model to answer about <em>your</em> business instead of guessing.</p>
+<p>Plain RAG does this in a fixed order: one search with the parent's exact words, then one answer. That breaks on questions like <em>"My twins are in Year 8 and want small-group maths. What would a term cost for both, and which day has room for two?"</em> The answer needs a price, the brothers-and-sisters rule and the timetable, and one search with that whole sentence won't find all three.</p>
+<p><strong>Agentic RAG</strong> makes search a tool. The agent decides what to search for, can search several times with different words, and can mix search with other tools like the timetable. It owns the process instead of following a script.</p>
+<h2>Front Desk's search tool</h2>
+<p>Brightside's notes are five short Markdown files. <code>brightside.search()</code> splits them into sections (one per heading) and scores each section by how many of the query's words it contains. It's simple keyword search: no AI, no extra model. The tool wraps it:</p>
+<pre><code>def search_notes(query: str) -&gt; str:
+    """Search Brightside Tutoring's notes: prices, policies, subjects, tutors, opening hours, term dates.
+
+    Args:
+        query: a few words to search for, like "refund policy"
+
+    Returns:
+        The best matching sections, each with its source file
+    """
+    found = brightside.search(query, k=2)
+    if not found:
+        return "Nothing in the notes matches that."
+    return "\n\n".join(f"[{c['source']}]\n{c['text']}" for c in found)</code></pre>
+<p>Each result starts with its file name, like <code>[prices.md]</code>, so the agent can say where a fact came from. Real systems use smarter search (embeddings, which match meaning instead of exact words); our <a href="/learn/rag-in-depth">RAG in Depth</a> course covers that. The agent part works the same either way.</p>
+<h2>The agent</h2>
+{{code:module-3/notes_agent.py}}
+<p>The system prompt tells it to answer only from the tools, to search for each part of a question, and to cite its sources.</p>
+{{run:3-agent}}
+<p>Look at the steps first: they're good. The agent searched for small-group prices and checked the Year 8 maths timetable at the same time (both are "step 1" because the model asked for two tools in one reply). Wednesday has room for two, so that part is right.</p>
+<p>Now check the price. A term of small-group lessons is $450 <em>per child</em>. Two children is $900, less 10% for brothers and sisters: <strong>$810</strong>. Front Desk said <strong>$405</strong>, the price of one child with a discount. It found the right facts and then did the sum wrong, and it sounds completely sure of itself.</p>
+<p>That's typical: agentic RAG fixes the <em>finding</em>, but the model still does the <em>reasoning</em>, and small models slip. Lesson 3.2 is about catching that, and then about stopping it happening at all.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-3/notes_agent.py</code> with "What happens if we cancel a lesson with less than a day's notice?" Check the answer against <code>data/notes/policies.md</code>.</li>
+<li>Ask a question that needs two notes, like "Who teaches HSC Chemistry, and how much is an HSC lesson?" How many searches does it make?</li>
+<li>Run <code>python -c "import brightside; print(brightside.search('refund', k=2))"</code> to see exactly what the search returns.</li>
+</ol>

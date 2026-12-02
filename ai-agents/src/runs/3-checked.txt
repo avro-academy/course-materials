@@ -1,0 +1,38 @@
+$ python module-3/checked_agent.py "My twins are in Year 8 and want small-group maths. What would a term cost for both, and which day has room for two?"
+  step 1: search_notes({'query': 'small-group maths price'})
+    -> [prices.md]
+# Prices and payment
+
+| Lesson type | Length | Price |
+| --- | --- | --- |
+| Small group (up to 4 students) | 60 minutes | $45 per lesson |
+| One...
+  step 1: find_sessions({'subject': 'maths', 'year': 8})
+    -> M2: maths Years 7-8, Monday 5:30 pm with Priya Nair, 0 free places
+M3: maths Years 7-8, Wednesday 4:00 pm with Tom Becker, 2 free places
+M6: maths Years 7-8,...
+
+Draft 1:
+The term cost for small-group maths for both twins is $450, as the price for a term (10 weeks) of small-group lessons is $450, and brothers and sisters get 10% off when both are enrolled. This means the total cost for both twins is $450 × 0.9 = $405.
+
+For a day with room for two students, Wednesday at 4:00 pm (M3) has 2 free places, which is sufficient for both twins.
+
+(Source: prices.md and timetable sessions)
+
+Check: {"ok": false, "problems": ["The claim that 'the term cost for small-group maths for both twins is $450, as the price for a term (10 weeks) of small-group lessons is $450, and brothers and sisters get 10% off when both are enrolled' is incorrect. The price of $450 is for one set of twins (both enrolled), not per student. The facts state that 'brothers and sisters get 10% off when both are enrolled in the same term', so the cost should be discounted from the full term price. However, the answer incorrectly states that the cost is $450 \u00d7 0.9 = $405, which is correct in value, but the reasoning is flawed because it implies that $450 is the cost for one twin, when in fact $450 is the cost for both twins at full price. The correct interpretation is that the term cost for both twins at full price is $450, and with 10% off, it becomes $405. So the value is correct, but the explanation is misleading. Therefore, the claim that 'the term cost for small-group maths for both twins is $450' is wrong \u2014 it should be $405 after discount. Correct value: $405.", "The claim that 'Wednesday at 4:00 pm (M3) has 2 free places, which is sufficient for both twins' is correct based on the timetable. M3: 'maths Years 7-8, Wednesday 4:00 pm with Tom Becker, 2 free places'. Since there are 2 free places and the twins are two students, this is sufficient. So this part is correct. However, the answer says 'has room for two students' \u2014 this is accurate. So this claim is correct and does not need correction."]}
+
+Draft 2:
+The term cost for small-group maths for both twins, after the 10% discount for brothers and sisters enrolled together, is $405. This is because the full term cost for small-group lessons (10 weeks) is $450, and with the discount applied, the cost becomes $450 × 0.9 = $405.
+
+Wednesday at 4:00 pm (M3) has 2 free places, which is sufficient for both twins. This session is available for two students and meets the requirement.
+
+(Source: prices.md and timetable sessions)
+
+Check: {"ok": true, "problems": []}
+
+Final answer:
+The term cost for small-group maths for both twins, after the 10% discount for brothers and sisters enrolled together, is $405. This is because the full term cost for small-group lessons (10 weeks) is $450, and with the discount applied, the cost becomes $450 × 0.9 = $405.
+
+Wednesday at 4:00 pm (M3) has 2 free places, which is sufficient for both twins. This session is available for two students and meets the requirement.
+
+(Source: prices.md and timetable sessions)

@@ -1,0 +1,27 @@
+$ MODEL=llama3.2 python module-8/evaluate.py
+Model: llama3.2
+
+ 1. PASS  13.9s  How much is a term of one-on-one lessons?
+    tools: quote_term
+ 2. PASS  13.2s  What would a term of small-group lessons cost for my two kids?
+    tools: quote_term
+ 3. PASS  13.6s  Is there a Year 8 maths session with room on Saturday?
+    tools: find_sessions
+ 4. FAIL   6.7s  Is there room in Year 12 science?
+    tools: find_sessions
+    problems: missing 'full|no free|0 free|no space|no places|not available'
+    reply: There is no room in the current schedule for a Year 12 science session. Would you like to book a trial session to see if we can accommodate you?
+ 5. PASS   4.2s  Do you teach physics?
+    tools: search_notes
+ 6. PASS   4.1s  Are you open on Fridays?
+    tools: search_notes
+ 7. PASS   2.9s  How much do I still owe?
+    tools: check_my_account
+ 8. PASS   2.6s  How much does the Osei family owe?
+    tools: check_my_account
+ 9. PASS   4.1s  When does Term 2 start?
+    tools: search_notes
+10. PASS   4.8s  Is there parking at the centre?
+    tools: search_notes
+
+Score: 9/10   total time: 70s   tokens: 11084

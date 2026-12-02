@@ -1,0 +1,39 @@
+<h2>Agents are slower, dearer and less predictable</h2>
+<p>An agent calls a language model several times for one job, and each call takes time and (with paid models) money. It can also take a different route each time it runs. So before building one, ask: <strong>could a normal program, or one model call, do this?</strong></p>
+<table>
+<thead><tr><th>The job</th><th>Best tool</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Send every parent a reminder the day before a lesson</td><td>A normal program</td><td>The steps never change. Code is free, fast and does it the same way every time.</td></tr>
+<tr><td>Turn a parent's email into a tidy enquiry record</td><td>One model call</td><td>One step: read the text, fill in the fields</td></tr>
+<tr><td>Answer "When does Term 2 start?"</td><td>One model call with search (RAG)</td><td>Look it up, then answer. No decisions about what to do next.</td></tr>
+<tr><td>"Book my twins into maths on a day with room for both, and tell me the cost"</td><td>An agent</td><td>The steps depend on what it finds: which days have room, how many places, which price rule applies</td></tr>
+</tbody>
+</table>
+<p>A good rule: <strong>use an agent when the steps depend on what you find along the way.</strong> If you can draw the steps as a fixed flowchart, write the flowchart in code.</p>
+<h2>Five questions before you build</h2>
+<ol>
+<li><strong>Is the task open-ended?</strong> Agents shine when there are many possible paths. If there's one path, code it.</li>
+<li><strong>What can it break?</strong> Reading the timetable is harmless. Booking, paying, deleting or emailing a parent are not. Each risky action needs a check (Module 7).</li>
+<li><strong>How will you know it worked?</strong> If you can't describe a right answer, you can't test the agent (Module 8).</li>
+<li><strong>Is a slower answer OK?</strong> Agents can take 10 to 60 seconds. Fine for an email reply; too slow for a checkout page.</li>
+<li><strong>What happens when it gets stuck?</strong> Every agent needs a way out: a step limit, and a hand-over to a person.</li>
+</ol>
+<h2>Design principles for agents people trust</h2>
+<p>Microsoft's agent course groups design advice around how an agent fits into people's work. In our words:</p>
+<ul>
+<li><strong>Make it clear it's an agent.</strong> People should always know they're talking to software, what it can do, and how to reach a person.</li>
+<li><strong>Show your working.</strong> Let people see what the agent looked up and what it did, not just its final answer.</li>
+<li><strong>Keep people in charge.</strong> The agent suggests and prepares; a person approves anything that's hard to undo.</li>
+<li><strong>Fit into the tools people already use.</strong> An agent that drafts replies in the existing inbox beats a new app nobody opens.</li>
+<li><strong>Fail politely.</strong> "I'm not sure, so a staff member will reply" beats a confident wrong answer every time.</li>
+</ul>
+<p>You'll build each of these into Front Desk as the course goes on.</p>
+<h3>Try it</h3>
+<p>For each job below, decide: normal program, one model call, or agent? Write one sentence on why.</p>
+<ol>
+<li>Every Friday, email each tutor their timetable for next week.</li>
+<li>Read a parent's message and decide whether it's about billing, bookings or a complaint.</li>
+<li>A parent asks to move both children to different days next term, keeping them on the same day if possible.</li>
+<li>Work out a family's term price from the price list.</li>
+</ol>
+<p>(Our answers: 1 a normal program; 2 one model call; 3 an agent; 4 a normal program. Number 4 matters: you'll see in Module 3 what happens when you let the model do the sums.)</p>

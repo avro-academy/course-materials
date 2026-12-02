@@ -1,0 +1,14 @@
+$ python module-6/memory_v2.py Kowalski "Can you find Leo a maths session for next term?"
+(Loaded 1 remembered facts)
+  step 1: find_sessions({'subject': 'maths', 'year': 8})
+    -> M2: maths Years 7-8, Monday 5:30 pm with Priya Nair, 0 free places
+M3: maths Years 7-8, Wednesday 4:00 pm with Tom Becker, 2 free places
+M6: maths Years 7-8,...
+
+I found the following maths sessions for Years 7-8 next term:
+
+- **M2**: Monday at 5:30 pm with Priya Nair — 0 free places  
+- **M3**: Wednesday at 4:00 pm with Tom Becker — 2 free places  
+- **M6**: Saturday at 9:30 am with Tom Becker — 1 free place  
+
+Leo does better with a calm tutor, so I recommend **M3 (Wednesday at 4:00 pm with Tom Becker)**, as it has a calm tutor and available spots. Would you like to proceed with that?

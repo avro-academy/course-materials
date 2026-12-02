@@ -1,0 +1,63 @@
+<h2>Tools are described, not handed over</h2>
+<p>To let a model use a tool, you send it a <strong>description</strong> of the tool along with the conversation: its name, what it does, and what information it needs. Models that support tool calling were trained on thousands of these descriptions, so they know how to read them and how to ask for one.</p>
+<p>Here's Front Desk's timetable tool, described by hand in the JSON format models expect:</p>
+<pre><code>FIND_SESSIONS = {
+    "type": "function",
+    "function": {
+        "name": "find_sessions",
+        "description": "Find timetable sessions for a subject and school year, with free places.",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "subject": {"type": "string", "description": "maths, english or science"},
+                "year": {"type": "integer", "description": "the student's school year, 3 to 12"},
+            },
+            "required": ["subject", "year"],
+        },
+    },
+}</code></pre>
+<p>The <strong>description</strong> fields are the only thing the model knows about your tool. It can't see your code. If the description is vague, the model will use the tool badly (Lesson 2.3).</p>
+<h2>The model asks; it doesn't run</h2>
+<p><code>module-2/one_tool_call.py</code> sends one question and that tool description, then prints what comes back:</p>
+<pre><code>response = ollama.chat(model=MODEL, tools=[FIND_SESSIONS], options={"temperature": 0}, messages=[
+    {"role": "user", "content": "Is there a free place in Year 8 maths on Wednesday?"},
+])
+message = response["message"]
+print("Text reply:", repr(message.content))
+print("Tool calls:")
+for call in message.tool_calls or []:
+    print(json.dumps({"name": call.function.name, "arguments": call.function.arguments}, indent=2))</code></pre>
+<p><strong>Result:</strong></p>
+{{run:2-one-call}}
+<p>The text reply is <strong>empty</strong>. Instead of answering, the model sent back a <strong>tool call</strong>: the tool's name and the arguments it chose. It turned "Year 8 maths" into <code>subject: "maths"</code> and <code>year: 8</code>, a whole number, as the description asked. Nothing has been looked up yet. Running the tool is our job.</p>
+<h2>Four kinds of message</h2>
+<p>A conversation with a model is a list of messages, each with a <strong>role</strong>:</p>
+<table>
+<thead><tr><th>Role</th><th>Who writes it</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>system</code></td><td>You, the developer</td><td>"You are Front Desk. Never guess days or times."</td></tr>
+<tr><td><code>user</code></td><td>The person using it</td><td>"Is there room in Year 8 maths?"</td></tr>
+<tr><td><code>assistant</code></td><td>The model</td><td>A reply, or a request to call a tool</td></tr>
+<tr><td><code>tool</code></td><td>Your code</td><td>The result of running the tool, sent back to the model</td></tr>
+</tbody>
+</table>
+<p>Tool calling is a back-and-forth: the model asks (<code>assistant</code>), your code answers (<code>tool</code>), the model reads the answer and either asks for another tool or writes its reply.</p>
+<h2>Let Python write the description</h2>
+<p>Writing JSON by hand is tedious. The ollama library can build it from an ordinary Python function: the name, the type hints (<code>str</code>, <code>int</code>) and the docstring become the description.</p>
+<pre><code>def find_sessions(subject: str, year: int) -&gt; str:
+    """Find timetable sessions for a subject and school year, with free places.
+
+    Args:
+        subject: maths, english or science
+        year: the student's school year, 3 to 12
+
+    Returns:
+        Each matching session: id, day, time, tutor and free places
+    """</code></pre>
+<p>Pass the function itself, <code>tools=[find_sessions]</code>, and the library does the rest. From now on, every Front Desk tool is a Python function like this one, and <strong>its docstring is written for the model</strong>, not just for programmers.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-2/one_tool_call.py</code>.</li>
+<li>Change the question to "What's the capital of France?" What does the model do now: call the tool, or answer in text?</li>
+<li>Change the question to "Is there room in science for my Year 11 daughter?" Check the arguments it picks.</li>
+</ol>

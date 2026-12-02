@@ -1,0 +1,2 @@
+$ python module-7/receipts.py
+4 receipts checked: all good

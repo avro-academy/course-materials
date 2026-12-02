@@ -1,0 +1,5 @@
+$ python module-7/tamper.py
+Edited receipt 2 and deleted receipt 3.
+3 receipts checked: PROBLEMS
+- receipt 2: contents changed after signing
+- receipt 4: chain broken (a receipt before it was removed or changed)

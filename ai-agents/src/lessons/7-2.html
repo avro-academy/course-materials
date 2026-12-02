@@ -1,0 +1,46 @@
+<h2>The finished Front Desk</h2>
+<p><code>module-7/frontdesk.py</code> brings everything together: the tools from Modules 2 and 3, memory from Module 6, and three new safeguards. Run it with the family who's "signed in" and a message:</p>
+<pre><code>python module-7/frontdesk.py Tran "Hi, can Mia have a free English trial?"</code></pre>
+<h2>Safeguard 1: only this family's data</h2>
+<p>In Lesson 5.3 Billing would look up any family by name. Front Desk's account and memory tools are built <em>for one signed-in family</em>, so the model can't even name another one:</p>
+<pre><code>def make_tools(family):
+    """Tools for one signed-in family. Account and memory tools only ever see THIS family."""
+
+    def check_my_account() -&gt; str:
+        """Look up this family's invoices and what they still owe. ..."""
+        return tools.check_account(family)
+    ...
+    return [tools.search_notes, tools.find_sessions, tools.quote_term, tools.book_trial,
+            check_my_account, remember_fact, forget_fact]</code></pre>
+<p><code>check_my_account</code> takes no arguments. The family comes from the sign-in (here, the command line), never from the conversation. This is called <strong>least privilege</strong>: give each agent the smallest access that does the job.</p>
+<h2>Safeguard 2: a person approves risky actions</h2>
+<p>Looking things up is harmless. Booking is not: it uses a real place in a real class. So bookings need a staff member's yes. <code>run_agent</code> has had a <code>before_tool</code> hook since Module 2; this is what it's for. It runs before every tool call, and if it returns a message, the tool doesn't run and the model gets the message instead:</p>
+<pre><code>RISKY = {"book_trial"}  # actions a staff member must approve first
+
+    def guard(name, args):
+        """Runs before every tool call. Returning a string stops the call."""
+        if name in RISKY:
+            if not staff_approves(name, args):
+                receipts.add(name, args, "not run: staff said no", approved_by="staff: no")
+                return "A staff member did not approve this. Tell the parent staff will be in touch."
+            approved[name] = "staff: yes"
+        return None</code></pre>
+<p><code>staff_approves()</code> asks at the keyboard: <em>Front Desk wants to run book_trial(...). Allow? y/n</em>. In a real centre it would be a button on a staff screen. (Setting <code>APPROVE=yes</code> or <code>APPROVE=no</code> answers automatically; the tests in Module 8 use that.) When a staff member says yes:</p>
+{{run:7-book-yes}}
+<p>And when they say no:</p>
+{{run:7-book-no}}
+<p>The agent found a session and asked to book it, the staff member said no, nothing was booked, and the parent was told plainly. (The phone number lost its bracket again: small slips like this are why replies deserve a check before they're sent.)</p>
+<h2>Safeguard 3: limits</h2>
+<ul>
+<li><strong>A step limit</strong>: <code>max_steps=8</code> in <code>run_agent</code>, and a polite hand-over to a person if it runs out.</li>
+<li><strong>Rules in code</strong>: <code>book_trial</code> refuses full sessions, wrong years and double bookings even after approval.</li>
+<li><strong>A look-it-up rule</strong>: if Front Desk answers without using any tool, it's sent back once to check (from Lesson 3.3).</li>
+</ul>
+<h2>Which actions need a person?</h2>
+<p>Ask of each tool: <em>if this went wrong, could we undo it easily, and would anyone outside notice?</em> Reading data: no approval. Booking a free trial: approval, at least while you're starting out. Taking payments, giving refunds, emailing many people or deleting anything: approval every time. As you build trust from your logs and tests, you can relax rules one at a time, never all at once.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-7/frontdesk.py Kowalski "Please book Leo (Year 8) a free maths trial on Saturday."</code> and answer the approval yourself, once yes and once no.</li>
+<li>As the Tran family, ask "How much does the Osei family owe?" What happens, and why can't a cleverer question get around it?</li>
+<li>Add <code>remember_fact</code> to <code>RISKY</code>. Is that a good idea for a tutoring centre? What about for a medical clinic?</li>
+</ol>

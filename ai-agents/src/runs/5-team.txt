@@ -1,0 +1,27 @@
+$ python module-5/team.py "Hi, Kwame Osei here. How much do I still owe for Term 1? Also, is there room for Ama (Year 10) in maths on a Wednesday? And I want to complain: Kofi was kept waiting 20 minutes last Saturday."
+[parent] Hi, Kwame Osei here. How much do I still owe for Term 1? Also, is there room for Ama (Year 10) in maths on a Wednesday? And I want to complain: Kofi was kept waiting 20 minutes last Saturday.
+
+[coordinator] -> billing: Calculate the amount still owed by Kwame Osei for Term 1, based on the family's current invoices and payments made so far.
+
+  step 1: check_account({'family': 'Kwame Osei'})
+    -> Kwame Osei (Ama (Year 10), Kofi (Year 7))
+BT-1051 Term 4 2026: $810, paid $810, paid in full
+BT-1112 Term 1 2027: $810, paid $400, $410 owing, due 2027-01-25...
+[billing] Kwame Osei still owes $410 for BT-1112 Term 1 2027, which is due by 2027-01-25. This amount has not been paid and remains outstanding.
+
+[coordinator] -> front_desk: Check availability for Ama (Year 10) in maths on a Wednesday and confirm if there is room for her to join a lesson.
+
+  step 1: find_sessions({'subject': 'maths', 'year': 10})
+    -> M4: maths Years 9-10, Wednesday 5:30 pm with Priya Nair, 1 free place
+[front_desk] Yes, there is a maths lesson for Year 10 on Wednesday at 5:30 pm with Priya Nair, and there is one free place available for Ama to join.
+
+[coordinator] -> person: Address the complaint from Kwame Osei regarding Kofi being kept waiting for 20 minutes last Saturday. Investigate the incident and provide a response.
+
+[reply to parent] Hi Kwame Osei! You still owe $410 for BT-1112 Term 1 2027, due by January 25, 2027.  
+
+Yes, there’s a free spot for Ama in Year 10 maths on Wednesday at 5:30 pm with Priya Nair.  
+
+We’ve noted your concern about Kofi being kept waiting for 20 minutes last Saturday and will look into it — thanks for bringing it to our attention!  
+
+Let us know if you need any help with the payment or scheduling. 😊
+

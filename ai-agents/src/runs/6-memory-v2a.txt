@@ -1,0 +1,6 @@
+$ python module-6/memory_v2.py Kowalski "Good news, Leo has quit soccer, so weekdays are fine now."
+(Loaded 2 remembered facts)
+  step 1: forget_fact({'family': 'Kowalski', 'number': 1})
+    -> Still remembered: 1. Leo does better with a calm tutor.
+
+I've updated the record: Leo no longer needs to attend on Saturdays due to quitting soccer. Weekdays are now available. However, Leo still does better with a calm tutor. This detail remains important for future sessions.

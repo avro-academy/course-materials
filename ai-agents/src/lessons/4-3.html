@@ -1,0 +1,38 @@
+<h2>Write, review, rewrite</h2>
+<p>People rarely send their first draft of an important email. Agents can work the same way: write a draft, review it against a checklist, rewrite, and repeat until it passes. This is <strong>reflection</strong> (Microsoft's course calls the wider idea <em>metacognition</em>: an agent thinking about its own work).</p>
+<p>Lesson 3.2 showed a reviewer approving a wrong sum. Reflection works much better when you follow three rules:</p>
+<ol>
+<li><strong>Check in code whatever code can check</strong>: length, required details, prices.</li>
+<li><strong>Give the model reviewer a short, specific checklist</strong> of things only judgement can assess: tone, clarity, whether there's a next step.</li>
+<li><strong>Cap the rounds</strong>, and hand over to a person if it still isn't right.</li>
+</ol>
+<h2>The Osei email</h2>
+<p><code>module-4/reflect.py</code> gives Front Desk the facts from Lesson 4.2's plan and asks for an email to Kwame Osei. Code checks come first:</p>
+<pre><code>def code_checks(email):
+    """Things code can check for certain, so we don't ask the model."""
+    problems = []
+    if len(email.split()) &gt; 150:
+        problems.append(f"Cut it to 150 words or fewer (it has {len(email.split())}).")
+    for must in ["M4", "Wednesday", "5:30", "free"]:
+        if must.lower() not in email.lower():
+            problems.append(f"Mention {must!r}.")
+    if re.search(r"\$\s?\d", email) and "$450" not in email:
+        problems.append("The only price you may give is $450 per subject per child for a term.")
+    return problems</code></pre>
+<p>Then the model reviewer, with three questions only: is it warm and easy to read, does it offer a next step for each thing that couldn't be booked, and does it ask the parent to confirm. Both lists of fixes go back to the writer. At most three drafts.</p>
+{{run:4-reflect}}
+<h2>What happened</h2>
+<ul>
+<li><strong>Draft 1 → 2: the reviewer helped.</strong> It spotted that draft 1 never asked Kwame to confirm and offered nothing for the full English class. Draft 2 fixed both.</li>
+<li><strong>Draft 2 → 3: code helped.</strong> The rewrite ballooned to 231 words, and the code check caught it.</li>
+<li><strong>Draft 3: the model claimed "(148 words)" at the bottom. It had 152.</strong> Never trust a model's count of anything; that's exactly why the word count is in code.</li>
+<li><strong>The reviewer never stopped asking.</strong> Even on a decent draft it found four more "improvements", and some were bad: it offered a waitlist for <em>Monday</em> science, when the whole point is that Mondays don't work. A reviewer asked to find problems will always find some.</li>
+<li><strong>The cap worked.</strong> After three drafts it gave up and asked for a person instead of looping forever.</li>
+</ul>
+<p>So in practice: use reflection for things like tone and missing next steps, where it really does help; keep facts and numbers in code; tell the reviewer it's fine to say <code>"ok": true</code>; and always have a limit. Here, draft 2 with a trim was good enough. A staff member could fix the Monday waitlist line in ten seconds.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-4/reflect.py</code>. Does your run take three drafts too?</li>
+<li>Add to the reviewer prompt: "If the email is good enough to send, reply ok: true. Don't suggest changes for their own sake." Does it stop sooner?</li>
+<li>Add a code check that the email doesn't contain any emoji (hint: check for characters above <code>"☀"</code>). Why might a tutoring centre want that rule in code rather than in the prompt?</li>
+</ol>

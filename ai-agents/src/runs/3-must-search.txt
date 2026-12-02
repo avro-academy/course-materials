@@ -1,0 +1,17 @@
+$ python module-3/must_search.py "Is there parking near the centre, and do you run lessons on Sundays?"
+  (no tools used: asking it to look things up first)
+  step 1: search_notes({'query': 'parking near the centre'})
+    -> [about.md]
+# About Brightside Tutoring
+
+Brightside Tutoring is a small tutoring centre at 14 Church Street, Parramatta NSW 2150. It opened in 2019 and is run...
+  step 1: search_notes({'query': 'lessons on Sundays'})
+    -> [about.md]
+# About Brightside Tutoring
+
+Brightside Tutoring is a small tutoring centre at 14 Church Street, Parramatta NSW 2150. It opened in 2019 and is run...
+
+- There is no information in the notes about parking near the centre.  
+- Lessons are not run on Sundays, as the centre is closed on Sundays and public holidays during school terms.  
+
+Both answers are derived from the "about.md" file in the notes.

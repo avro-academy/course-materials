@@ -1,0 +1,41 @@
+<h2>The model only knows what's in front of it</h2>
+<p>Each time your code calls the model, it sends everything the model will know for that call. That bundle is the <strong>context</strong>, and the most a model can take at once is its <strong>context window</strong>. For Front Desk, each call's context holds:</p>
+<ul>
+<li>the system prompt (who it is, the rules)</li>
+<li>the description of every tool</li>
+<li>anything you've loaded in, like remembered facts about this family (Lesson 6.2)</li>
+<li>the whole conversation so far, including every tool call and every tool result</li>
+</ul>
+<p>Nothing else. No memory of yesterday, no peek at your files. If it's not in the context, the model doesn't know it.</p>
+<p>Lengths are counted in <strong>tokens</strong>, chunks of a word or so. More tokens make each call slower, cost more with paid models, and once you pass the window size, something has to be cut. Ollama gives each model a context size, and a conversation longer than that can lose its start without any warning.</p>
+<h2>Prompt engineering vs context engineering</h2>
+<p><strong>Prompt engineering</strong> is writing good instructions. <strong>Context engineering</strong> is deciding <em>everything</em> that goes into each call: which notes, which tool results, which memories, how much of the conversation. For agents, which run many calls and pile up tool results, the second matters more.</p>
+<h2>Paste everything, or look it up?</h2>
+<p>Brightside's notes and timetable are small, so you could paste them all into the system prompt and skip tools entirely. <code>module-6/context_size.py</code> tries both ways on the same question:</p>
+<pre><code># A. Everything in the prompt: every note and the whole timetable
+everything = "\n\n".join(p.read_text() for p in sorted((brightside.DATA / "notes").glob("*.md")))
+everything += "\n\nTIMETABLE:\n" + json.dumps(brightside.sessions())
+a = ollama.chat(model=MODEL, ...)
+print(f"A. Everything in the prompt: {a['prompt_eval_count']} tokens read ...")
+
+# B. Look up only what's needed
+answer = run_agent(..., tools=[search_notes, find_sessions, quote_term], trace=trace, quiet=True)</code></pre>
+<p>Ollama reports how many tokens the model read in <code>prompt_eval_count</code>.</p>
+{{run:6-context}}
+<p>Both answers are right. Pasting everything read 1,687 tokens; looking things up read 911, even across two model calls. With five notes the difference doesn't matter much. With 500 pages of policies it decides whether your agent works at all: they won't fit, and even when they nearly fit, a model given a huge context gets slower and more easily <strong>distracted</strong> by things that don't matter to the question.</p>
+<h2>Four ways to manage context</h2>
+<table>
+<thead><tr><th>Strategy</th><th>What it means</th><th>In this course</th></tr></thead>
+<tbody>
+<tr><td><strong>Select</strong></td><td>Put in only what this call needs</td><td>Search tools instead of pasting every note (Module 3)</td></tr>
+<tr><td><strong>Write it down</strong></td><td>Save things outside the context and load them when needed</td><td>Long-term memory (Lesson 6.2)</td></tr>
+<tr><td><strong>Compress</strong></td><td>Replace old parts of a long conversation with a short summary</td><td>Try it below</td></tr>
+<tr><td><strong>Isolate</strong></td><td>Give separate jobs separate agents, each with its own small context</td><td>Front Desk and Billing (Module 5)</td></tr>
+</tbody>
+</table>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-6/context_size.py</code> with a timetable question, like "Which Year 9 sessions have room?" Compare the two token counts and the two answers.</li>
+<li>In <code>loop.py</code>'s results, a tool can return a lot of text. Find the longest tool result Front Desk produced in an earlier lesson. How could the tool return less?</li>
+<li>Write a function <code>trim(messages, keep=6)</code> that keeps the system message and the last 6 messages. What could go wrong if a tool result is kept but the tool call before it is cut?</li>
+</ol>

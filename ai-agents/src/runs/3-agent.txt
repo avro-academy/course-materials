@@ -1,0 +1,19 @@
+$ python module-3/notes_agent.py "My twins are in Year 8 and want small-group maths. What would a term cost for both, and which day has room for two?"
+  step 1: search_notes({'query': 'small-group maths price'})
+    -> [prices.md]
+# Prices and payment
+
+| Lesson type | Length | Price |
+| --- | --- | --- |
+| Small group (up to 4 students) | 60 minutes | $45 per lesson |
+| One...
+  step 1: find_sessions({'subject': 'maths', 'year': 8})
+    -> M2: maths Years 7-8, Monday 5:30 pm with Priya Nair, 0 free places
+M3: maths Years 7-8, Wednesday 4:00 pm with Tom Becker, 2 free places
+M6: maths Years 7-8,...
+
+The term cost for small-group maths for both twins is $450, as the price for a term (10 weeks) of small-group lessons is $450, and brothers and sisters get 10% off when both are enrolled. This means the total cost for both twins is $450 × 0.9 = $405.
+
+For a day with room for two students, Wednesday at 4:00 pm (M3) has 2 free places, which is sufficient for both twins.
+
+(Source: prices.md and timetable sessions)

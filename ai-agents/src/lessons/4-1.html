@@ -1,0 +1,37 @@
+<h2>Two ways to tackle a big task</h2>
+<p>So far Front Desk works <strong>step by step</strong>: the model picks one tool, sees the result, picks the next. This style (often called <em>ReAct</em>, for reason and act) adapts well, but on a long task it can wander, repeat itself or forget part of the request.</p>
+<p>The other style is <strong>plan, then act</strong>:</p>
+<ol>
+<li>The model reads the task and writes a complete plan: every step, which tool, which arguments.</li>
+<li>Your code runs the plan, step by step. No model calls in between.</li>
+<li>The model writes the reply from all the results.</li>
+</ol>
+<table>
+<thead><tr><th></th><th>Step by step</th><th>Plan, then act</th></tr></thead>
+<tbody>
+<tr><td>Good for</td><td>Short tasks, and tasks where each step depends on the last</td><td>Tasks with several independent parts</td></tr>
+<tr><td>Model calls</td><td>One per step</td><td>Two in total: plan and reply</td></tr>
+<tr><td>You can check it</td><td>Only as it goes</td><td>Before anything runs: a person, or code, can read the plan</td></tr>
+<tr><td>Weakness</td><td>Can wander or loop</td><td>Can't change course if a step turns up a surprise</td></tr>
+</tbody>
+</table>
+<h2>Breaking down the Osei family's request</h2>
+<p>Kwame Osei writes: <em>"Free trials for Ama (Year 10, maths and science) and Kofi (Year 7, English). We can't come on Mondays. Find sessions with room and tell me what a term of small-group lessons would cost for both children."</em> That's really five jobs: three timetable look-ups, a price, and a reply that applies the no-Mondays rule. A good plan breaks a goal into small steps like these, each one simple enough to do with one tool.</p>
+<p><code>module-4/plan_v1.py</code> asks the model for a plan in JSON, runs it, then asks for a reply. (Lesson 4.2 explains how the JSON part works.) The planner prompt lists the tools:</p>
+<pre><code>PLANNER = """You plan work for Brightside Tutoring's front desk. Break the task into small steps.
+Each step uses one tool:
+- find_sessions(subject, year): timetable sessions and free places
+- search_notes(query): prices, policies, subjects, opening hours, term dates
+- quote_term(students, lesson_type): the price of a term
+Only plan; don't answer the task. Reply with JSON."""</code></pre>
+{{run:4-plan-v1}}
+<h2>What went wrong</h2>
+<p>The plan <em>looks</em> right: four sensible steps with clear reasons. But three steps passed <code>year: "Year 10"</code>, text instead of the number <code>10</code>, so three of four steps failed. Then the reply told the parent about our "system" problems and offered nothing. The planner had only seen <code>find_sessions(subject, year)</code>, with no hint that <code>year</code> is a number.</p>
+<p>There's a quieter problem too. The plan quoted "2 children", but Ama wants <em>two</em> subjects. That's three enrolments, not two. A plan only covers what the planner understood about the task, and nobody checked.</p>
+<p>Both problems have the same answer: <strong>check the plan before running it.</strong> Code can check the format (Lesson 4.2). A person can check the meaning, which is one of the best reasons to plan first: you can show the plan to a staff member in a few lines before the agent does anything.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-4/plan_v1.py</code> with a task of your own, like "Find Year 8 science and Year 8 maths sessions on the same day."</li>
+<li>Write, by hand, the plan you'd want for the Osei task. How many steps? How would you handle Ama's two subjects in the price?</li>
+<li>Which of your plan's steps could run at the same time, and which have to wait for an earlier one?</li>
+</ol>

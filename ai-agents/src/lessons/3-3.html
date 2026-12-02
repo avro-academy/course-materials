@@ -1,0 +1,32 @@
+<h2>The most useful answer is sometimes "I don't know"</h2>
+<p>Parents ask things Brightside's notes don't cover. A trustworthy assistant says so and points to a person. An untrustworthy one fills the gap with something plausible. Our system prompt already says: <em>"If the tools don't answer it, say you don't know and give the phone number."</em> Let's test it.</p>
+<p><strong>A question the notes can't answer:</strong></p>
+{{run:3-idk-physics}}
+<p>Good. It searched, found that physics isn't offered (it's in <code>subjects.md</code>) and said so plainly. Now a question with two parts, one the notes answer and one they don't:</p>
+{{run:3-idk-parking}}
+<p>Look at the steps: there aren't any. The agent didn't search at all. It decided from memory that it didn't know, and so it got the Sunday part wrong too: <code>about.md</code> says plainly that Brightside is closed on Sundays. It also dropped the bracket from the phone number it was given. "I don't know" was right for parking, but it was a guess, not a finding.</p>
+<h2>A rule in code: look before you answer</h2>
+<p>Prompts are requests. Code is a rule. <code>module-3/must_search.py</code> checks whether any tool ran, and if not, sends the agent back once:</p>
+<pre><code>answer = run_agent(messages, tools=[search_notes, find_sessions, quote_term])
+
+if not any(m["role"] == "tool" for m in messages):  # it answered from memory: send it back once
+    print("  (no tools used: asking it to look things up first)")
+    messages.append({"role": "user", "content": "You answered without using a tool. "
+                     "Search the notes for each part of the question, then answer again."})
+    answer = run_agent(messages, tools=[search_notes, find_sessions, quote_term])</code></pre>
+{{run:3-must-search}}
+<p>Now it searched for each part separately, found that the notes say nothing about parking, found the Sunday closure, and named its source. That's the answer Priya wants: right where the notes are clear, honest where they're not.</p>
+<h2>Ways to make "I don't know" reliable</h2>
+<ul>
+<li><strong>Say it in the prompt</strong>, with exactly what to do instead (give the phone number, offer to pass it to staff). Helps, but isn't enough on its own.</li>
+<li><strong>Make tools say "nothing found" clearly.</strong> Our search returns "Nothing in the notes matches that." rather than an empty string the model might ignore.</li>
+<li><strong>Check in code that the agent looked something up</strong> before answering, like <code>must_search.py</code>.</li>
+<li><strong>Collect the questions it couldn't answer.</strong> They tell you what's missing from your notes. If parents keep asking about parking, add a parking note.</li>
+</ul>
+<p>Front Desk now answers from Brightside's own notes and timetable, does prices in code, and admits what it doesn't know. Next, harder jobs: tasks with several steps.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-3/must_search.py</code> with three questions the notes can't answer (Is there a lift? Do you tutor adults? Can I pay in cash?). Does it ever make something up?</li>
+<li>Add a note <code>data/notes/getting-here.md</code> with a heading and a line about parking. Ask the parking question again.</li>
+<li>Ask "What's 17 times 23?" Should Front Desk answer that? Change the system prompt so it politely sticks to Brightside topics.</li>
+</ol>

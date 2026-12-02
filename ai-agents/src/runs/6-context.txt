@@ -1,0 +1,6 @@
+$ python module-6/context_size.py "What is the refund policy if we leave mid-term?"
+A. Everything in the prompt: 1687 tokens read
+If you leave mid-term, Brightside Tutoring refunds the lessons not yet taken, minus a $30 admin fee. You must ask before week 8 of the term to be eligible for a refund.
+
+B. Tools: 911 tokens read over 2 model calls
+If you leave mid-term at Brightside Tutoring, we refund the lessons not yet taken, minus a $30 admin fee. Please note that this policy applies only if you ask before week 8 of the term.

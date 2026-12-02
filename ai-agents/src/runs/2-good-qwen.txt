@@ -1,0 +1,12 @@
+$ python module-2/good_tool.py "My daughter is in Year 11. Which maths and science sessions still have a free place?"
+  step 1: find_sessions({'subject': 'maths', 'year': 11})
+    -> M5: maths Years 11-12, Thursday 6:00 pm with Priya Nair, 0 free places
+  step 1: find_sessions({'subject': 'science', 'year': 11})
+    -> S3: science Years 11-12, Saturday 10:00 am with Ben Okafor, 0 free places
+There are no free places for maths or science sessions in Year 11. 
+
+- For maths (M5): Thursday at 6:00 pm with Priya Nair — 0 free places.  
+- For science (S3): Saturday at 10:00 am with Ben Okafor — 0 free places.  
+
+Please consider other options or contact Brightside Tutoring for further assistance.
+Tokens sent to the model: 616

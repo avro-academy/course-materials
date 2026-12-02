@@ -1,0 +1,9 @@
+# AI Agents for Beginners (course 43)
+
+Adapted from Microsoft's AI Agents for Beginners (MIT licence, checked at commit 1e79649; notice in `starter/LICENSE-ai-agents-for-beginners.txt`). Brightside Tutoring and its data are made up (shared with course 41).
+
+- `starter/` is what learners use: zipped as `build/AI-Agents-Starter-Files.zip` (course file 128): `cd starter && rm -rf state && bash ../../_tools/pack.sh ../build/AI-Agents-Starter-Files.zip ai-agents-starter README.md LICENSE-ai-agents-for-beginners.txt requirements.txt brightside.py tools.py loop.py data module-1 module-2 module-3 module-4 module-5 module-6 module-7 module-8 front-desk-colab.ipynb`. The Colab link in lesson 1.3 opens `starter/front-desk-colab.ipynb` from **main** and the notebook clones `ai-agents/starter` from main, so keep this folder on main at these paths. `src/make_notebook.py` writes the notebook.
+- `cheat.html` → `build/AI-Agents-Cheat-Sheet.pdf` (course file 129): `python3 _tools/build_cheatsheet.py ai-agents/cheat.html ai-agents/build/AI-Agents-Cheat-Sheet.pdf "AI Agents Cheat Sheet" "AI Agents for Beginners"`
+- Cover: `covers/course-43.jpg` (media 212).
+- `src/runs/` holds the real program runs shown in the lessons (Ollama 0.40.19, ollama library 0.6.4, Python 3.13, qwen3:4b-instruct and llama3.2, temperature 0). Re-record one from `starter/` with `bash ../src/run.sh <name> '<command>'`; several runs depend on the `state/` folder left by the run before (see the lessons).
+- `AVRO_ACADEMY_API_KEY=... python src/upload.py` (from `ai-agents/`) creates the course as a draft and fills it; `--update` rewrites lessons and quizzes; `--render-only` just writes `build/lessons/`. Lesson placeholders: `{{run:NAME}}`, `{{code:PATH}}`, `{{colab}}`, `{{license}}`. Quiz options are shuffled with a fixed seed.

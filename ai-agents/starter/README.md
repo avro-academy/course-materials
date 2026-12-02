@@ -19,6 +19,7 @@ Starter files for the free Avro Academy course **AI Agents for Beginners** (avro
 | `module-6/` | Context size and long-term memory (two versions) |
 | `module-7/` | The finished Front Desk, approvals, prompt injection, signed receipts |
 | `module-8/evaluate.py` | Ten test cases with a score |
+| `front-desk-colab.ipynb` | Runs the programs in Google Colab, if your computer is too slow |
 
 Anything the agents change (bookings, memory, receipts) is saved in a `state/` folder. Delete it to start again.
 

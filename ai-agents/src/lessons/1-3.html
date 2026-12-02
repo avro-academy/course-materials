@@ -1,0 +1,46 @@
+<h2>What you need</h2>
+<ul>
+<li>A Windows, Mac or Linux computer with <strong>at least 8 GB of memory</strong> and about 6 GB of free disk space</li>
+<li>Python 3.10 or newer, and some Python: functions, lists, dictionaries and loops. Our free <a href="/learn/python-foundations">Python Foundations</a> course covers it all.</li>
+<li>No accounts, no API keys and no cost. The models run on your own computer with <strong>Ollama</strong>.</li>
+</ul>
+<p>If your computer is too slow or you can't install software, open the <a href="{{colab}}" rel="noopener noreferrer">Front Desk notebook in Google Colab</a>. It installs everything on a free Google computer and runs the same programs; you only need a Google account.</p>
+<h2>Set up</h2>
+<ol>
+<li>Download the <strong>starter files</strong> (attached to this lesson) and unzip them.</li>
+<li>Install Ollama from <a href="https://ollama.com" rel="noopener noreferrer">ollama.com</a>, then download two free models (about 5 GB together):
+<pre><code>ollama pull qwen3:4b-instruct
+ollama pull llama3.2</code></pre></li>
+<li>Open a terminal in the <code>ai-agents-starter</code> folder and set up Python:
+<pre><code>python -m venv .venv
+source .venv/bin/activate      # Windows PowerShell: .venv\Scripts\activate
+pip install -r requirements.txt</code></pre></li>
+</ol>
+<p>We use <strong>qwen3:4b-instruct</strong> for most of the course: it's small enough for a laptop and good at calling tools. <strong>llama3.2</strong> is smaller and faster, and we use it to compare. To try another model with any program, set <code>MODEL</code> first:</p>
+<pre><code>MODEL=llama3.2 python module-1/no_tools.py          # Mac and Linux
+$env:MODEL="llama3.2"; python module-1/no_tools.py  # Windows PowerShell</code></pre>
+<h2>Meet Brightside Tutoring</h2>
+<p>Brightside is a small tutoring centre in Parramatta run by Priya Nair. It tutors maths, English and science in small groups of up to four. The starter files hold its pretend systems:</p>
+<table>
+<thead><tr><th>File</th><th>What's in it</th></tr></thead>
+<tbody>
+<tr><td><code>data/notes/</code></td><td>Five short notes: about, prices, policies, subjects and tutors, term dates</td></tr>
+<tr><td><code>data/timetable.json</code></td><td>13 sessions, like <em>M3: maths, Years 7 to 8, Wednesday 4:00 pm with Tom Becker</em>, with places taken</td></tr>
+<tr><td><code>data/accounts.json</code></td><td>Invoices for three families: Kowalski, Osei and Tran</td></tr>
+<tr><td><code>brightside.py</code></td><td>Plain Python that searches the notes, works out free places, saves bookings and remembers facts. No AI.</td></tr>
+</tbody>
+</table>
+<p>Brightside gets the same questions all day: "Is there room on Wednesday?", "How much for two kids?", "How much do I owe?" Priya wants an assistant, <strong>Front Desk</strong>, that answers them correctly, books trials when a staff member says yes, and never makes things up.</p>
+<h2>Front Desk, version 0</h2>
+<p>Let's start with no tools at all: a model with a system prompt, like a chat tool.</p>
+{{code:module-1/no_tools.py}}
+<p><strong>Result:</strong></p>
+{{run:1-no-tools}}
+<p>It sounds great, and it's wrong. The model has never seen Brightside's timetable. It said yes because yes is a likely, friendly answer. It also invented a "30-minute session" (Brightside's lessons are 60 minutes) and didn't say which time or tutor, because it doesn't know.</p>
+<p>This is the problem the whole course solves. A language model on its own only knows what was in its training data, and it fills gaps with whatever sounds right. To answer about <em>your</em> business, it needs <strong>tools</strong> that look things up, and a <strong>loop</strong> that uses them. That's Module 2.</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-1/no_tools.py</code> and ask three questions Brightside's notes could answer (prices, opening hours, which tutors teach science). Open the notes in <code>data/notes/</code> and mark each answer right or wrong.</li>
+<li>Run one of the same questions with <code>MODEL=llama3.2</code>. Is it wrong in the same way?</li>
+<li>Add "If you don't know, say so" to the system prompt. Does that fix it? (Usually only partly. Keep that in mind for Module 3.)</li>
+</ol>

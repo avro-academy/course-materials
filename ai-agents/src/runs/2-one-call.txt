@@ -1,0 +1,10 @@
+$ python module-2/one_tool_call.py
+Text reply: ''
+Tool calls:
+{
+  "name": "find_sessions",
+  "arguments": {
+    "subject": "maths",
+    "year": 8
+  }
+}

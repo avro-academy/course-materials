@@ -1,0 +1,58 @@
+<h2>A chatbot answers. An agent does.</h2>
+<p>When you ask a chat tool a question, it writes a reply and stops. Whatever happens next is up to you: you check the timetable, you book the lesson, you send the email.</p>
+<p>An <strong>AI agent</strong> is a program that uses a language model to <em>decide what to do next</em>, does it, looks at what happened, and keeps going until the job is finished. Give it a goal like "Book Leo a free maths trial on a day with room" and it works out the steps itself: look up the timetable, pick a session, make the booking, tell the parent.</p>
+<p>Three things turn a chatbot into an agent:</p>
+<table>
+<thead><tr><th>Part</th><th>What it is</th><th>At a tutoring centre</th></tr></thead>
+<tbody>
+<tr><td><strong>A model</strong></td><td>The language model that reads the situation and decides the next step</td><td>The "brain" that understands "Leo needs a Saturday"</td></tr>
+<tr><td><strong>Tools</strong></td><td>Functions the model can ask your code to run: search, look up, book, send</td><td>Check the timetable, book a trial, look up an invoice</td></tr>
+<tr><td><strong>A loop</strong></td><td>Code that runs the tool, hands the result back to the model, and asks "what next?" until it's done</td><td>Check, then book, then confirm, without a person typing each step</td></tr>
+</tbody>
+</table>
+<p>That's the whole idea. Everything else in this course (search, planning, memory, teams of agents, safety) is built on top of those three parts.</p>
+<h2>The model never runs anything itself</h2>
+<p>This surprises most people. A language model can only produce text. When an agent "books a lesson", what really happens is:</p>
+<ol>
+<li>The model writes a short, structured request: <em>please run <code>book_trial</code> with student Leo, year 8, session M6</em>.</li>
+<li><strong>Your code</strong> reads that request, decides whether to allow it, and runs the function.</li>
+<li>Your code gives the result back to the model as text.</li>
+</ol>
+<p>So you are always in charge of what an agent can actually do. That's good news, and it's the key to keeping agents safe (Module 7).</p>
+<h2>How much freedom?</h2>
+<p>"Agent" covers a range, from barely more than a chatbot to software that runs for hours on its own:</p>
+<table>
+<thead><tr><th>Level</th><th>What the model decides</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Chat</td><td>Only the words of its reply</td><td>Answer "When does Term 2 start?" from what it already knows</td></tr>
+<tr><td>Tool use</td><td>Which tool to call for one question</td><td>Look up the term dates, then answer</td></tr>
+<tr><td>Agent</td><td>The steps, in a loop, until the goal is met</td><td>Find a session with room, book it, write to the parent</td></tr>
+<tr><td>Team of agents</td><td>Which agent handles which part</td><td>A coordinator passes billing questions to a billing agent (Module 5)</td></tr>
+</tbody>
+</table>
+<p>More freedom means more can go wrong. Good agent builders give an agent <strong>as little freedom as the job needs</strong>, and no more.</p>
+<h2>Where agents are used</h2>
+<ul>
+<li><strong>Customer service:</strong> answer questions from a company's own documents, look up an order, start a refund for a person to approve</li>
+<li><strong>Office work:</strong> read incoming emails, sort them, draft replies, add tasks to a calendar</li>
+<li><strong>Coding:</strong> read a codebase, change files, run the tests, fix what failed</li>
+<li><strong>Research:</strong> search several sources, compare them, write a summary with links</li>
+</ul>
+<p>What these have in common: the steps change from case to case, so you can't write them all down in advance. That's where an agent earns its keep. Lesson 1.2 looks at when it doesn't.</p>
+<h2>What you'll build</h2>
+<p>You'll build <strong>Brightside Front Desk</strong>, an assistant for Brightside Tutoring, a made-up tutoring centre in Parramatta (you met it in our <a href="/learn/generative-ai-for-beginners">Generative AI for Beginners</a> course, but you don't need to have taken it). One ability per module, Front Desk will learn to:</p>
+<ul>
+<li>check the timetable and answer from Brightside's notes, with sources</li>
+<li>work out prices in code instead of guessing</li>
+<li>plan several steps, and review its own drafts</li>
+<li>hand billing questions to a second agent</li>
+<li>remember a family's preferences between conversations</li>
+<li>ask a staff member before booking, and keep a signed record of everything it did</li>
+</ul>
+<p>Every program in this course was run for real with the free models you'll use, and the lessons show what really came back, <strong>including the mistakes</strong>. Spotting what an agent got wrong is the most useful skill you'll take away.</p>
+<h3>Try it</h3>
+<ol>
+<li>Think of a job you do that has several steps (booking an appointment, sorting your email, planning a trip). Write down the steps.</li>
+<li>Next to each step, write which <em>tool</em> an agent would need (search the web, read your calendar, send a message).</li>
+<li>Circle the step you'd least want an agent to do without asking you first. Keep this list: you'll come back to it in Module 7.</li>
+</ol>

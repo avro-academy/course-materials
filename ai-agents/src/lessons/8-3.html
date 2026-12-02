@@ -1,0 +1,63 @@
+<h2>Do you need a framework?</h2>
+<p>You built Front Desk in about 150 lines of plain Python, and you know what every line does. <strong>Agent frameworks</strong> are libraries that give you the same building blocks ready-made: the loop, tool descriptions, memory, hand-offs between agents, tracing and approvals. They save time on bigger projects, at the cost of more to learn and less you can see.</p>
+<table>
+<thead><tr><th>Framework</th><th>Known for</th></tr></thead>
+<tbody>
+<tr><td><strong>LangGraph</strong></td><td>Drawing an agent as a graph of steps with branches and loops; saving progress and pausing for a person's approval</td></tr>
+<tr><td><strong>CrewAI</strong></td><td>Teams of agents with roles ("researcher", "writer") working through a list of tasks</td></tr>
+<tr><td><strong>Microsoft Agent Framework</strong></td><td>Agents and multi-agent workflows in Python and .NET, linked to Microsoft's cloud services</td></tr>
+<tr><td><strong>OpenAI Agents SDK</strong></td><td>A small library for agents, tools, hand-offs between agents and safety checks</td></tr>
+</tbody>
+</table>
+<p>They all do what you did in this course: a model, tools and a loop, with planning, memory, teams and approvals on top. Pick one for a real project when you need what it's known for, and you'll understand it quickly, because you've already built every part by hand. New frameworks appear every few months; the ideas don't change.</p>
+<h2>What you've built</h2>
+<p>Brightside Front Desk, in <code>module-7/frontdesk.py</code>:</p>
+<ul>
+<li>Answers from Brightside's notes and timetable with sources, and admits what it doesn't know</li>
+<li>Works out prices in code, so the twins' term is always $810</li>
+<li>Plans multi-step tasks, checks plans in code, and reviews its own drafts with limits</li>
+<li>Works with a Billing specialist through a coordinator (Module 5)</li>
+<li>Remembers each family, and can forget what's out of date</li>
+<li>Only sees the signed-in family's account, asks a staff member before booking, and signs every action into a tamper-evident log</li>
+<li>Passes a ten-question test, with time and token counts</li>
+</ul>
+<h2>What you've learned</h2>
+<ul>
+<li>What an agent is (a model, tools and a loop) and when not to build one</li>
+<li>How tool calling works, and how to design tools a model can use well</li>
+<li>Agentic RAG, checking answers, and moving work from the model into code</li>
+<li>Planning with structured output, and reflection with limits</li>
+<li>Teams of agents, hand-offs, and reading transcripts to find what went wrong between them</li>
+<li>Context engineering, short and long-term memory, and how memory goes wrong</li>
+<li>Prompt injection and other threats, least privilege, human approval and signed receipts</li>
+<li>MCP and A2A, evaluation, tracing, cost, and agent frameworks</li>
+</ul>
+<h2>Make it your own</h2>
+<p>A finished project you can show is worth more than a certificate alone. Pick one:</p>
+<ol>
+<li><strong>Your own business.</strong> Replace Brightside's notes and timetable with a club, shop or family business you know. Rewrite the tools and the ten tests.</li>
+<li><strong>A safer Front Desk.</strong> Add the output check from Lesson 7.1 (every price must come from <code>quote_term</code>), and five injection tests to <code>evaluate.py</code>.</li>
+<li><strong>A staff screen.</strong> Replace the keyboard approval with a small web page that lists waiting bookings with Approve and Decline buttons.</li>
+<li><strong>A framework version.</strong> Rebuild Front Desk in LangGraph and compare the code and the test scores.</li>
+</ol>
+<p>Put it on GitHub with a README that says what it does, how to run it and your test results. Our <a href="/learn/git-github-beginners">Git &amp; GitHub for Beginners</a> course shows you how.</p>
+<h2>Where to go next</h2>
+<table>
+<thead><tr><th>If you want to…</th><th>Take</th></tr></thead>
+<tbody>
+<tr><td>Build agents with a framework, branching, memory and approval steps</td><td><a href="/learn/ai-agents-with-langgraph">AI Agents with LangGraph</a></td></tr>
+<tr><td>Make document search really good</td><td><a href="/learn/rag-in-depth">Search Your Documents with AI: RAG in Depth</a></td></tr>
+<tr><td>Offer your tools to any AI app</td><td><a href="/learn/connect-ai-with-mcp">Connect AI to Anything with MCP</a></td></tr>
+<tr><td>Build a chatbot web app with streaming replies</td><td><a href="/learn/build-an-ai-chatbot">Build Your Own AI Chatbot</a></td></tr>
+<tr><td>Fill gaps in how language models work</td><td><a href="/learn/generative-ai-for-beginners">Generative AI for Beginners</a></td></tr>
+<tr><td>Test your code properly</td><td><a href="/learn/software-testing-foundations">Software Testing Foundations</a></td></tr>
+</tbody>
+</table>
+<h2>About this course</h2>
+<p>This course is adapted from Microsoft's <a href="https://github.com/microsoft/ai-agents-for-beginners" rel="noopener noreferrer">AI Agents for Beginners</a>, used under the MIT licence. We rewrote the lessons, examples, code and quizzes for Avro Academy, and changed the tools to plain Python and free models that run on your own computer. Avro Academy is not affiliated with or endorsed by Microsoft. The original licence notice:</p>
+<pre><code>{{license}}</code></pre>
+<h3>Try it</h3>
+<ol>
+<li>Choose one of the four projects above and finish it.</li>
+<li>Take the final quiz to earn your certificate.</li>
+</ol>

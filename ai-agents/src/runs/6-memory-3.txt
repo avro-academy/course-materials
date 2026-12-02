@@ -1,0 +1,6 @@
+$ python module-6/memory_agent.py Kowalski "Good news, Leo has quit soccer, so weekdays are fine now."
+(Loaded 2 remembered facts)
+  step 1: remember_fact({'family': 'Kowalski', 'fact': 'Leo can now attend weekday sessions'})
+    -> Remembered for Kowalski: Leo is in Year 8 and can only come on Saturdays because of soccer.; Leo does better with a calm tutor.; Leo can now attend weekday s...
+
+Great to hear! Since Leo has quit soccer, he can now attend weekday sessions, which gives him more flexibility. I’ll make sure to schedule sessions on weekdays and ensure the tutor is calm and supportive, as Leo does best with a calm environment. Let me know if you’d like to proceed with booking a session or if there’s anything else you’d like to discuss!

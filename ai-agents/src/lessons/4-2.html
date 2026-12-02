@@ -1,0 +1,50 @@
+<h2>Make the model reply in a fixed shape</h2>
+<p>Code can only run a plan if the plan arrives in a shape code can read. You can ask nicely for JSON in the prompt, but models sometimes add a sentence before it, or miss a field. <strong>Structured output</strong> fixes that: you give Ollama a <strong>JSON schema</strong> (a description of the exact shape you want), and it only lets the model produce replies that fit.</p>
+<pre><code>PLAN_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "steps": {"type": "array", "items": {
+            "type": "object",
+            "properties": {
+                "why": {"type": "string"},
+                "tool": {"type": "string", "enum": list(TOOLS)},
+                "arguments": {"type": "object"},
+            },
+            "required": ["why", "tool", "arguments"],
+        }},
+    },
+    "required": ["steps"],
+}
+
+response = ollama.chat(model=MODEL, format=PLAN_SCHEMA, ...)
+plan = json.loads(response["message"]["content"])["steps"]</code></pre>
+<p>The <code>enum</code> means <code>tool</code> can only be one of our three tool names. The model can't invent a fourth. Asking for <code>why</code> first is a small trick: writing the reason before the tool tends to give better choices.</p>
+<p>A schema controls the <em>shape</em>. It can't tell whether <code>year: "Year 10"</code> is what <code>find_sessions</code> wants. That needs a check in code.</p>
+<h2>Check the plan, then replan</h2>
+<p><code>module-4/planner.py</code> makes two changes to version 1. The planner prompt now shows each tool's argument types (<code>find_sessions(subject: str, year: int)</code>, "year is a number, like 10"). And before anything runs, <code>problems_in()</code> checks every step against the real Python function:</p>
+<pre><code>def problems_in(plan):
+    """Check every step before running anything: known tool, the right arguments, the right types."""
+    found = []
+    for n, step in enumerate(plan, 1):
+        params = inspect.signature(TOOLS[step["tool"]]).parameters
+        args = step["arguments"]
+        missing = [p for p in params if p not in args]
+        extra = [a for a in args if a not in params]
+        if missing or extra:
+            found.append(f"step {n}: {step['tool']} needs exactly {list(params)}")
+        for name, value in args.items():
+            if name in params and params[name].annotation is int and not isinstance(value, int):
+                found.append(f"step {n}: {name} must be a whole number, not {value!r}")
+    return found</code></pre>
+<p>If there are problems, the model gets them back and writes the whole plan again. After three tries, nothing runs and a person takes over. With qwen:</p>
+{{run:4-planner}}
+<p>With the argument types in the prompt, qwen's first plan was valid. Every look-up worked, and the reply applied the no-Mondays rule properly: science is only on Monday, Kofi's English is full, Ama's maths on Wednesday works. (It still quoted for "2 children" though Ama wants two subjects: a meaning problem a format check can't see.)</p>
+<p>The smaller llama3.2 shows why the check matters:</p>
+{{run:4-planner-llama}}
+<p>llama3.2 kept inventing arguments (<code>students</code>, <code>Monday: 'No'</code>) and cramming several subjects into one step. The check caught it every time, sent the problems back, and after three tries <strong>refused to run anything</strong>. That's a good outcome: a confused agent that stops is far better than one that acts on a bad plan. (Notice one thing the check didn't flag: <code>subject: 'maths, science'</code> is a valid string, just a wrong one. You could add a check that the subject is one of the three Brightside teaches.)</p>
+<h3>Try it</h3>
+<ol>
+<li>Run <code>python module-4/planner.py</code> with the Osei task, then with <code>MODEL=llama3.2</code>. Do your results match ours?</li>
+<li>Add a check to <code>problems_in()</code>: <code>subject</code> must be maths, english or science. Run llama3.2 again.</li>
+<li>Print the plan and add <code>input("Run this plan? y/n ")</code> before step 2, so a person approves it. You've just built a human checkpoint, the subject of Module 7.</li>
+</ol>

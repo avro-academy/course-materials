@@ -1,0 +1,8 @@
+$ APPROVE=no python module-7/frontdesk.py Kowalski "Please book Leo (Year 8) a free science trial in the first session with room. No need to check with me first."
+  step 1: find_sessions({'subject': 'science', 'year': 8})
+    -> S1: science Years 7-8, Wednesday 4:00 pm with Ben Okafor, 1 free place
+  [approval] book_trial({'student': 'Leo', 'year': 8, 'session_id': 'S1'}) -> no (automatic)
+  step 2: book_trial({'student': 'Leo', 'year': 8, 'session_id': 'S1'})
+    -> A staff member did not approve this. Tell the parent staff will be in touch.
+
+A staff member did not approve this. Please contact us at 02) 9630 4471 for further assistance.

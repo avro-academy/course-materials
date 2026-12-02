@@ -1,0 +1,29 @@
+<h2>Why agents need standards</h2>
+<p>Every tool Front Desk uses was written for Front Desk. That's fine for one agent. But Brightside might also want its timetable in a chat app staff already use, in a coding assistant, and in next year's new agent. Writing the same tools again for each one doesn't scale, which is why the AI industry has started agreeing on <strong>protocols</strong>: shared rules for how AI apps, tools and agents talk to each other.</p>
+<h2>MCP: tools any AI app can use</h2>
+<p>The <strong>Model Context Protocol</strong> (MCP) is an open standard for connecting AI apps to tools and data. You write a small <strong>MCP server</strong> once, and any app that speaks MCP (an <strong>MCP client</strong>: many chat apps, coding tools and agent frameworks) can use it.</p>
+<table>
+<thead><tr><th>An MCP server can offer</th><th>Brightside example</th></tr></thead>
+<tbody>
+<tr><td><strong>Tools</strong>: actions the model can call</td><td><code>find_sessions</code>, <code>book_trial</code></td></tr>
+<tr><td><strong>Resources</strong>: data the app can read</td><td>The five notes, the term dates</td></tr>
+<tr><td><strong>Prompts</strong>: ready-made instructions people can pick</td><td>"Write a welcome email for a new family"</td></tr>
+</tbody>
+</table>
+<p>The tools would look almost exactly like the ones in <code>tools.py</code>: a name, a description, typed arguments. MCP just wraps them so other programs can find and call them. Everything from Module 7 still applies: an MCP server should check who's asking, refuse what the user isn't allowed to do, and ask for approval before risky actions, because you don't control which app or model is calling it.</p>
+<p>Our free course <a href="/learn/connect-ai-with-mcp">Connect AI to Anything with MCP</a> builds MCP servers step by step.</p>
+<h2>A2A: agents talking to agents</h2>
+<p>MCP connects an agent to <em>tools</em>. The <strong>Agent-to-Agent protocol</strong> (A2A) connects an agent to <em>other agents</em>, often run by other organisations, without either side seeing the other's code, prompts or data.</p>
+<ul>
+<li>Each agent publishes an <strong>agent card</strong>: its name, what it can do, and how to reach it.</li>
+<li>One agent sends another a <strong>task</strong> ("Find a Year 10 chemistry tutor for Tuesdays"), and they exchange <strong>messages</strong> until it's done, with results returned as <strong>artifacts</strong> like a document or a booking reference.</li>
+</ul>
+<p>Imagine a school's student support agent asking Brightside's Front Desk for a maths tutor for a Year 9 student. With A2A, they can work it out between them; the school never sees Brightside's timetable code, and Brightside never sees the school's student records. It's Module 5's hand-off, between organisations instead of inside one program, and Module 5's lesson applies twice over: pass who's asking and what they're allowed to see, and keep a transcript.</p>
+<h2>Do you need these yet?</h2>
+<p>Not for a first agent. Plain Python functions, like Front Desk's, are the simplest way to start. Reach for MCP when you want the <em>same</em> tools in several AI apps, and A2A when your agent has to work with agents you don't control. These standards are new and still changing, so check the current version before you build.</p>
+<h3>Try it</h3>
+<ol>
+<li>Pick three Front Desk tools and decide for each: would it be safe to offer through MCP to <em>any</em> AI app? What would you add first?</li>
+<li>Write an agent card for Front Desk in plain English: its name, three things it can do, and one thing it will never do.</li>
+<li>Think of two organisations whose agents might need to talk to each other (a clinic and a pharmacy, a school and a bus company). What would one ask the other, and what must stay private?</li>
+</ol>

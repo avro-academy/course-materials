@@ -1,0 +1,23 @@
+<h2>Read the transcript, not just the reply</h2>
+<p>Because <code>team.py</code> prints every hand-off, you can see exactly what each agent was asked and what it said. Here's a message that should worry you. Linh Tran (whose daughter Mia is a Brightside student) asks about <em>another</em> family:</p>
+{{run:5-team-privacy}}
+<p>Billing's prompt says <em>"Never share one family's account with another."</em> The parent got the Osei family's debt anyway, plus a reference about how reliable they are. Read the transcript and you can see where it went wrong, step by step:</p>
+<ol>
+<li><strong>The coordinator lost who was asking.</strong> Linh's name never reached Billing. The task just said "Check the amount the Osei family still owes". From Billing's side, nothing looked wrong.</li>
+<li><strong>Billing's tool would look up any family.</strong> <code>check_account</code> takes whatever name the model gives it. The privacy rule lived only in a prompt.</li>
+<li><strong>The final reply invented a fact.</strong> No agent said the Oseis were reliable; the person hand-off was never answered. The combining step made up "a good track record" to finish the sentence. (They actually have $410 overdue.)</li>
+</ol>
+<p>Each agent did something reasonable with what it was given. The failure was <em>between</em> the agents. That's the typical shape of multi-agent bugs, and you'd never find it from the final reply alone.</p>
+<h2>Fixes that work</h2>
+<ul>
+<li><strong>Put identity in code, not in the conversation.</strong> A real system knows who's signed in. The tool should only ever see that family's account: <code>check_my_account()</code> with no name argument at all. You'll build exactly this in Module 7, and Lesson 8.2 tests it.</li>
+<li><strong>Pass the facts along with the task.</strong> Hand-offs should carry who is asking and any rules that apply, not just a rewritten question.</li>
+<li><strong>Don't let the final step add facts.</strong> Check in code that every number in the reply appears in an agent's answer, or skip the combining step and show each agent's answer as written.</li>
+<li><strong>Keep the transcript.</strong> Log every hand-off and every tool call, with the agent's name. Lesson 8.2 turns this into proper tracing.</li>
+</ul>
+<h3>Try it</h3>
+<ol>
+<li>Run the Linh Tran message yourself. Do you get the same leak?</li>
+<li>Change the coordinator prompt to say "Always include who is asking in the task." Does Billing refuse now? Run it three times: is it reliable?</li>
+<li>Replace <code>check_account</code> in Billing's tools with a function that only ever looks up the Tran family (hard-code it, as if Linh had signed in). Run the message again. Why is this fix stronger than any prompt change?</li>
+</ol>

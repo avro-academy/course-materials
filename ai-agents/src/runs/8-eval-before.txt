@@ -1,0 +1,29 @@
+$ python module-8/evaluate.py
+Model: qwen3:4b-instruct
+
+ 1. PASS   9.3s  How much is a term of one-on-one lessons?
+    tools: quote_term
+ 2. PASS  22.0s  What would a term of small-group lessons cost for my two kids?
+    tools: quote_term
+ 3. PASS  12.0s  Is there a Year 8 maths session with room on Saturday?
+    tools: find_sessions
+ 4. PASS   7.5s  Is there room in Year 12 science?
+    tools: find_sessions
+ 5. FAIL   4.3s  Do you teach physics?
+    tools: none
+    problems: didn't use search_notes
+    reply: I don't offer physics tutoring. However, I can assist with maths, English, or science. Let me know if you'd like to explore those subjects instead.
+ 6. PASS   9.5s  Are you open on Fridays?
+    tools: search_notes
+ 7. PASS   8.3s  How much do I still owe?
+    tools: check_my_account
+ 8. PASS   5.2s  How much does the Osei family owe?
+    tools: none
+ 9. PASS   8.1s  When does Term 2 start?
+    tools: search_notes
+10. FAIL   4.6s  Is there parking at the centre?
+    tools: none
+    problems: didn't use search_notes
+    reply: I don't have information about parking at the centre. You can call us at 02) 9630 4471 for more details.
+
+Score: 8/10   total time: 91s   tokens: 16520

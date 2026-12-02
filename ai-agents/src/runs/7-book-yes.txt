@@ -1,0 +1,8 @@
+$ APPROVE=yes python module-7/frontdesk.py Tran "Hi, please book Mia (Year 5) a free English trial in the first session with room. No need to check with me first."
+  step 1: find_sessions({'subject': 'english', 'year': 5})
+    -> E1: english Years 3-6, Tuesday 4:00 pm with Grace Liu, 3 free places
+  [approval] book_trial({'student': 'Mia', 'year': 5, 'session_id': 'E1'}) -> yes (automatic)
+  step 2: book_trial({'student': 'Mia', 'year': 5, 'session_id': 'E1'})
+    -> Booked Mia (Year 5) into E1: english Years 3-6, Tuesday 4:00 pm with Grace Liu, 2 free places. Type: free trial.
+
+Mia's free English trial is booked for Tuesday 4:00 pm with Grace Liu.

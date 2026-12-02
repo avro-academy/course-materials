@@ -1,0 +1,37 @@
+$ MODEL=llama3.2 python module-4/planner.py "Kwame Osei wants free trials for Ama (Year 10, maths and science) and Kofi (Year 7, English). They cannot come on Mondays. Find sessions with room and tell him what a term of small-group lessons would cost for both children."
+PLAN (attempt 1)
+1. find_sessions({'subject': 'maths, science', 'year': 10, 'students': 1})  # Find available sessions for Ama and Kofi
+2. find_sessions({'subject': 'english', 'year': 7, 'students': 1})  # Find available sessions for Ama and Kofi
+3. find_sessions({'subject': 'maths, science, english', 'year': 10, 'Yes': 'No', 'students': 1})  # Filter out sessions on Mondays
+4. find_sessions({'subject': 'maths, science, english', 'year': 7, 'Yes': 'No', 'students': 1})  # Find available sessions for Ama and Kofi
+5. search_notes({'query': 'prices'})  # Get prices for Ama and Kofi
+6. search_notes({'query': 'term prices'})  # Get prices for Ama and Kofi
+7. quote_term({'students': 1, 'lesson_type': 'small-group'})  # Calculate term cost for Ama
+8. quote_term({'students': 1, 'lesson_type': 'small-group'})  # Calculate term cost for Kofi
+Problems: step 1: find_sessions needs exactly ['subject', 'year']; step 2: find_sessions needs exactly ['subject', 'year']; step 3: find_sessions needs exactly ['subject', 'year']; step 4: find_sessions needs exactly ['subject', 'year']
+
+PLAN (attempt 2)
+1. find_sessions({'subject': 'maths, science', 'year': 10})  # Find available sessions for Ama and Kofi
+2. find_sessions({'subject': 'english', 'year': 7})  # Find available sessions for Ama and Kofi
+3. find_sessions({'subject': 'maths, science, english', 'year': 10, 'Monday': 'No'})  # Filter out sessions on Mondays
+4. find_sessions({'subject': 'maths, science, english', 'year': 7, 'Monday': 'No'})  # Find available sessions for Ama and Kofi
+5. search_notes({'query': 'prices'})  # Get prices for Ama and Kofi
+6. search_notes({'query': 'term prices'})  # Get prices for Ama and Kofi
+7. quote_term({'students': 1, 'lesson_type': 'small-group'})  # Calculate term cost for Ama
+8. quote_term({'students': 1, 'lesson_type': 'small-group'})  # Calculate term cost for Kofi
+Problems: step 3: find_sessions needs exactly ['subject', 'year']; step 4: find_sessions needs exactly ['subject', 'year']
+
+PLAN (attempt 3)
+1. find_sessions({'subject': 'maths, science', 'year': 10})  # Find available sessions for Ama and Kofi
+2. find_sessions({'subject': 'english', 'year': 7})  # Find available sessions for Ama and Kofi
+3. find_sessions({'subject': 'maths, science, english', 'year': 10, 'Monday': 'No'})  # Filter out sessions on Mondays
+4. find_sessions({'subject': 'maths, science, english', 'year': 7, 'Monday': 'No'})  # Find available sessions for Ama and Kofi
+5. search_notes({'query': 'prices'})  # Get prices for Ama and Kofi
+6. search_notes({'query': 'term prices'})  # Get prices for Ama and Kofi
+7. find_sessions({'subject': 'maths, science, english', 'year': 10, 'Monday': 'No'})  # Filter out sessions on Mondays
+8. find_sessions({'subject': 'maths, science, english', 'year': 7, 'Monday': 'No'})  # Filter out sessions on Mondays
+9. quote_term({'students': 1, 'lesson_type': 'small-group'})  # Calculate term cost for Ama
+10. quote_term({'students': 1, 'lesson_type': 'small-group'})  # Calculate term cost for Kofi
+Problems: step 3: find_sessions needs exactly ['subject', 'year']; step 4: find_sessions needs exactly ['subject', 'year']; step 7: find_sessions needs exactly ['subject', 'year']; step 8: find_sessions needs exactly ['subject', 'year']
+
+Couldn't make a valid plan, so nothing was run. A person needs to take this one.
